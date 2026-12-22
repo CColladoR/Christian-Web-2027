@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-fast-read="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christian Collado — Periodista tecnológico</title>
+  <meta
+    name="description"
+    content="Christian Collado, periodista tecnológico. Director de Andro4all en La Razón."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Christian Collado — Periodista tecnológico" />
+  <meta
+    property="og:description"
+    content="Pruebo tecnología y te digo si merece la pena. Director de Andro4all en La Razón."
+  />
+  <meta property="og:url" content="https://ccollador.github.io/Christian-Web-2027/" />
+  <meta
+    property="og:image"
+    content="https://ccollador.github.io/Christian-Web-2027/assets/retrato-christian.jpg"
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- Favicon editorial mínimo -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141413'/%3E%3Crect y='28' width='32' height='4' fill='%23F59E0B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial Narrow, sans-serif' font-weight='700' font-size='19' fill='%23F7F6F2'%3EC%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Tipografías Monográfico: Barlow Condensed + Source Serif 4 + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Evita parpadeo de tema antes de pintar -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("christian-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- Barra lateral fija de secciones (escritorio >= 1024px) -->
+  <aside class="section-rail" aria-label="Índice de secciones">
+    <a href="#portada" class="rail-mark" aria-label="Volver a la portada">C</a>
+
+    <nav class="rail-nav" aria-label="Navegación por secciones">
+      <div class="rail-track" aria-hidden="true">
+        <div class="rail-progress" id="rail-progress"></div>
+      </div>
+      <ol class="rail-list">
+        <li>
+          <a href="#portada" class="rail-link is-active" data-section="portada" aria-current="location">
+            <span class="rail-num">I</span>
+            <span class="rail-label">Portada</span>
+          </a>
+        </li>
+        <li>
+          <a href="#trabajo" class="rail-link" data-section="trabajo">
+            <span class="rail-num">II</span>
+            <span class="rail-label">Trabajo destacado</span>
+          </a>
+        </li>
+        <li>
+          <a href="#cobertura" class="rail-link" data-section="cobertura">
+            <span class="rail-num">III</span>
+            <span class="rail-label">Lo que cubro</span>
+          </a>
+        </li>
+        <li>
+          <a href="#mesa" class="rail-link" data-section="mesa">
+            <span class="rail-num">IV</span>
+            <span class="rail-label">En mi mesa</span>
+          </a>
+        </li>
+        <li>
+          <a href="#colaboraciones" class="rail-link" data-section="colaboraciones">
+            <span class="rail-num">V</span>
+            <span class="rail-label">Colaboraciones</span>
+          </a>
+        </li>
+        <li>
+          <a href="#contacto" class="rail-link" data-section="contacto">
+            <span class="rail-num">VI</span>
+            <span class="rail-label">Contacto</span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+
+    <span class="rail-counter" id="rail-counter" aria-hidden="true">I / VI</span>
+  </aside>
+
+  <!-- Barra superior compacta fija (móvil y tablet < 1024px) -->
+  <div class="mobile-bar" role="region" aria-label="Barra de lectura y navegación">
+    <div class="mobile-bar-inner">
+      <a href="#portada" class="mobile-brand">CHRISTIAN <span class="masthead-slash" aria-hidden="true">/</span></a>
+
+      <button
+        type="button"
+        class="mobile-section-trigger"
+        id="mobile-nav-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <span class="mobile-section-active" id="mobile-section-active">I · PORTADA</span>
+        <span class="mobile-caret" aria-hidden="true">↓</span>
+      </button>
+
+      <div class="mobile-bar-actions">
+        <button
+          type="button"
+          class="control-btn"
+          data-action="toggle-fast-read"
+          aria-pressed="false"
+          title="Resaltar los datos esenciales para lectura rápida"
+        >
+          20 s
+        </button>
+        <button
+          type="button"
+          class="control-btn control-btn--icon"
+          data-action="toggle-theme"
+          aria-label="Cambiar entre modo claro y modo oscuro"
+          title="Cambiar tema"
+        >
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+            <path d="M8 2A6 6 0 0 1 8 14V2Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-progress-track" aria-hidden="true">
+      <div class="mobile-progress-fill" id="mobile-progress"></div>
+    </div>
+
+    <nav id="mobile-nav-drawer" class="mobile-drawer" aria-label="Secciones" hidden>
+      <ol class="mobile-drawer-list">
+        <li><a href="#portada" class="mobile-drawer-link is-active" data-section="portada"><span>I</span> Portada</a></li>
+        <li><a href="#trabajo" class="mobile-drawer-link" data-section="trabajo"><span>II</span> Trabajo destacado</a></li>
+        <li><a href="#cobertura" class="mobile-drawer-link" data-section="cobertura"><span>III</span> Lo que cubro</a></li>
+        <li><a href="#mesa" class="mobile-drawer-link" data-section="mesa"><span>IV</span> En mi mesa</a></li>
+        <li><a href="#colaboraciones" class="mobile-drawer-link" data-section="colaboraciones"><span>V</span> Colaboraciones</a></li>
+        <li><a href="#contacto" class="mobile-drawer-link" data-section="contacto"><span>VI</span> Contacto</a></li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- Envoltorio editorial principal -->
+  <div class="page-shell">
+    <!-- Cabecera editorial (escritorio) -->
+    <header class="site-header">
+      <div class="site-header-brand">
+        <a href="#portada" class="masthead-title">
+          <span id="masthead-name">CHRISTIAN</span>
+          <span class="masthead-slash" aria-hidden="true">/</span>
+        </a>
+      </div>
+
+      <div class="site-header-controls">
+        <span class="masthead-date" id="masthead-date"></span>
+
+        <button
+          type="button"
+          class="control-btn"
+          data-action="toggle-fast-read"
+          aria-pressed="false"
+        >
+          Lectura en 20 s
+        </button>
+
+        <button
+          type="button"
+          class="control-btn control-btn--theme"
+          data-action="toggle-theme"
+          aria-label="Cambiar entre modo claro y modo oscuro"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+            <path d="M8 2A6 6 0 0 1 8 14V2Z" fill="currentColor" />
+          </svg>
+          <span data-theme-label>Oscuro</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <!-- I. PORTADA -->
+      <section id="portada" class="section section--hero" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title" class="hero-headline"></h1>
+            <p id="hero-lead" class="hero-lead"></p>
+
+            <div class="hero-actions">
+              <a href="#contacto" class="link-primary" id="hero-cta-primary">
+                <span class="fast-key">Contacto y colaboraciones</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#trabajo" class="link-secondary" id="hero-cta-secondary">
+                Ver trabajo destacado
+              </a>
+            </div>
+          </div>
+
+          <figure class="hero-figure" id="hero-figure"></figure>
+        </div>
+
+        <div class="hero-footer-strip">
+          <span class="mono-meta">SECCIÓN ACTIVA: <strong>I. PORTADA</strong></span>
+          <a href="#trabajo" class="mono-meta mono-link">SIGUIENTE: II. TRABAJO DESTACADO ↓</a>
+        </div>
+      </section>
+
+      <!-- II. TRABAJO DESTACADO -->
+      <section id="trabajo" class="section" aria-labelledby="work-title">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-roman" aria-hidden="true">II</span>
+            <h2 id="work-title" class="section-title">TRABAJO DESTACADO</h2>
+          </div>
+          <p id="work-intro" class="section-intro"></p>
+        </div>
+
+        <div class="work-controls" aria-label="Filtros de trabajo destacado">
+          <div class="filter-group" role="group" aria-label="Filtrar por tema" id="topic-filters"></div>
+          <div class="filter-group filter-group--format" role="group" aria-label="Filtrar por formato" id="format-filters"></div>
+        </div>
+
+        <p class="sr-only" id="work-status" aria-live="polite"></p>
+
+        <div id="work-featured"></div>
+        <ol id="work-list" class="work-list"></ol>
+      </section>
+
+      <!-- III. LO QUE CUBRO -->
+      <section id="cobertura" class="section" aria-labelledby="coverage-title">
+        <div class="coverage-grid">
+          <div class="coverage-aside">
+            <div class="section-head-left">
+              <span class="section-roman" aria-hidden="true">III</span>
+              <h2 id="coverage-title" class="section-title">LO QUE CUBRO</h2>
+            </div>
+            <p id="coverage-note" class="coverage-note"></p>
+          </div>
+
+          <ol id="coverage-list" class="coverage-list"></ol>
+        </div>
+      </section>
+
+      <!-- IV. EN MI MESA -->
+      <section id="mesa" class="section" aria-labelledby="desk-title">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-roman" aria-hidden="true">IV</span>
+            <h2 id="desk-title" class="section-title">EN MI MESA</h2>
+          </div>
+          <p id="desk-intro" class="section-intro"></p>
+        </div>
+
+        <div class="desk-grid">
+          <div class="desk-list" id="desk-list" role="list"></div>
+          <aside class="desk-preview" id="desk-preview" aria-live="polite" aria-label="Detalle del dispositivo seleccionado"></aside>
+        </div>
+      </section>
+
+      <!-- V. COLABORACIONES -->
+      <section id="colaboraciones" class="section" aria-labelledby="collab-title">
+        <div class="collab-grid">
+          <div class="collab-left">
+            <div class="section-head-left">
+              <span class="section-roman" aria-hidden="true">V</span>
+              <h2 id="collab-title" class="section-title">COLABORACIONES</h2>
+            </div>
+
+            <p id="collab-lead" class="collab-lead"></p>
+            <p id="collab-note" class="collab-note"></p>
+
+            <div class="outlets-block">
+              <h3 class="mono-heading">CANALES DE COLABORACIÓN</h3>
+              <dl id="collab-outlets" class="outlets-list"></dl>
+            </div>
+          </div>
+
+          <div class="collab-right">
+            <h3 class="mono-heading">FORMATOS DE TRABAJO</h3>
+            <ol id="collab-formats" class="formats-list"></ol>
+            <p id="collab-mediakit" class="mediakit-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VI. CONTACTO -->
+      <section id="contacto" class="section section--contact" aria-labelledby="contact-title">
+        <div class="contact-grid">
+          <div class="contact-main">
+            <div class="section-head-left">
+              <span class="section-roman" aria-hidden="true">VI</span>
+              <h2 id="contact-title" class="section-title">CONTACTO</h2>
+            </div>
+
+            <p id="contact-headline" class="contact-headline"></p>
+            <p id="contact-description" class="contact-description"></p>
+
+            <div class="contact-email-block">
+              <a id="contact-email-link" href="mailto:christiancolladoruiz@gmail.com" class="contact-email fast-key">
+                christiancolladoruiz@gmail.com
+              </a>
+              <div class="contact-email-actions">
+                <button type="button" id="copy-email-btn" class="action-solid">
+                  Copiar correo
+                </button>
+                <a id="open-mail-btn" href="mailto:christiancolladoruiz@gmail.com" class="link-secondary">
+                  Abrir cliente de correo →
+                </a>
+              </div>
+              <p class="mono-meta" id="copy-feedback" aria-live="polite"></p>
+              <p class="mono-meta" id="contact-response"></p>
+            </div>
+          </div>
+
+          <div class="contact-links-col">
+            <h3 class="mono-heading">MEDIOS Y PERFILES</h3>
+            <ul id="contact-links" class="contact-links-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-col">
+        <span id="footer-colophon" class="mono-meta"></span>
+      </div>
+      <div class="footer-col footer-col--right">
+        <a href="#portada" class="mono-meta mono-link">Volver a portada ↑</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="data/content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

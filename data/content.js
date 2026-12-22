@@ -1,0 +1,483 @@
+/**
+ * CONTENIDO EDITABLE DE LA WEB DE CHRISTIAN
+ * =========================================
+ * Edita únicamente este archivo para actualizar textos, enlaces, artículos,
+ * vídeos, aparatos de tu mesa o tus fotos reales.
+ *
+ * Cómo añadir fotos reales:
+ * 1. Copia tus fotos dentro de la carpeta /assets (por ejemplo: assets/retrato.jpg).
+ * 2. Pon la ruta en el campo "image" correspondiente.
+ * 3. Si un campo "image" está vacío (""), la web muestra un marco técnico limpio
+ *    con el texto de "imagePlaceholder" hasta que subas la foto real.
+ */
+
+window.SITE_CONTENT = {
+  meta: {
+    siteTitle: "Christian Collado — Periodista tecnológico",
+    description:
+      "Christian Collado, periodista tecnológico. Director de Andro4all en La Razón.",
+    brandShort: "CHRISTIAN",
+    colophonName: "CHRISTIAN COLLADO",
+    editionLabel: "",
+    location: "",
+    year: "2026"
+  },
+
+  hero: {
+    headlineLines: ["PRUEBO TECNOLOGÍA", "Y TE DIGO SI", "MERECE LA PENA."],
+    accentLineIndex: 2,
+    /**
+     * Los fragmentos marcados con highlight: true se resaltan al activar
+     * el botón "Lectura en 20 s".
+     */
+    leadSegments: [
+      { text: "Soy ", highlight: false },
+      { text: "Christian Collado, periodista tecnológico", highlight: true },
+      { text: ". Dirijo ", highlight: false },
+      { text: "Andro4all en La Razón", highlight: true },
+      {
+        text: ". Analizo móviles, coches y tecnología lifestyle desde el uso diario, sin adornos ni notas de prensa.",
+        highlight: false
+      }
+    ],
+    primaryCtaLabel: "Contacto y colaboraciones",
+    secondaryCtaLabel: "Ver trabajo destacado",
+    portrait: {
+      image: "assets/retrato-christian.jpg",
+      alt: "Retrato de Christian Collado, periodista tecnológico",
+      caption: "Christian Collado · Periodista tecnológico",
+      placeholderLabel: "LÁMINA 01 · RETRATO REAL",
+      placeholderHint: "Coloca tu foto en assets/retrato-christian.jpg y enlázala en data/content.js"
+    }
+  },
+
+  work: {
+    sectionTitle: "TRABAJO DESTACADO",
+    intro:
+      "Selección de análisis, entrevistas, vídeos de motor y publicaciones de lifestyle. Filtra por tema o por formato para ir directo a lo que buscas.",
+    topics: ["Todos", "Móviles", "Piezas especiales", "Coches", "Lifestyle"],
+    formats: ["Todos", "Artículo", "Vídeo", "Instagram"],
+    initialVisibleCount: 7,
+    items: [
+      // SELECCIÓN DE APERTURA (mezcla de artículos, vídeos y lifestyle)
+      {
+        id: "mov-motorola-signature-27",
+        featured: true,
+        title:
+          "motorola signature 27, análisis: una batería salvaje en un chasis imposible y más personalidad que toda la gama alta junta",
+        summary:
+          "Prueba a fondo del buque insignia de Motorola con batería de 7.000 mAh en 7,99 mm, pantalla Tandem OLED, sonido Bang & Olufsen y soporte para GrapheneOS.",
+        topic: "Móviles",
+        format: "Artículo",
+        outlet: "Andro4all",
+        date: "14 DIC 2026",
+        url: "https://www.larazon.es/tecnologia-consumo/analisis/motorola-signature-27-analisis-bateria-salvaje-chasis-imposible-personalidad-toda-gama-alta-junta_202612146b1fe836a2718e0ca321ad58.html",
+        image: "assets/work/mov-motorola-signature-27.jpg",
+        imageAlt: "Análisis del motorola signature 27"
+      },
+      {
+        id: "coc-toyota-chr-plus",
+        featured: false,
+        title: "Toyota C-HR+",
+        summary: "Prueba en formato corto en YouTube Shorts.",
+        topic: "Coches",
+        format: "Vídeo",
+        outlet: "YouTube",
+        date: "YOUTUBE SHORT",
+        url: "https://www.youtube.com/shorts/fhz_zicj7CY",
+        image: "assets/work/coc-toyota-chr-plus.jpg",
+        imageAlt: "Vídeo de Toyota C-HR+"
+      },
+      {
+        id: "esp-google-ia-resumenes",
+        featured: false,
+        title:
+          "Google borra un post que admitía que «mucha menos gente» entra a las páginas web por culpa de los resúmenes con IA",
+        summary:
+          "Un artículo publicado y retirado en Google Cloud reconocía el impacto directo de los resúmenes con inteligencia artificial sobre las visitas a las webs.",
+        topic: "Piezas especiales",
+        format: "Artículo",
+        outlet: "Andro4all",
+        date: "22 DIC 2026",
+        url: "https://www.larazon.es/tecnologia-consumo/google/google-borra-post-admitia-mucha-menos-gente-entra-paginas-web-culpa-resumenes-ia_202612226b2a3def187d0d4959bd5327.html",
+        image: "assets/work/esp-google-ia-resumenes.jpg",
+        imageAlt: "Google y los resúmenes con IA"
+      },
+      {
+        id: "esp-entrevista-lg-gram",
+        featured: false,
+        title:
+          "Entrevistamos al ingeniero detrás de los LG gram: «Quitarle 100 gramos al chasis sirve de poco si una batería más justa te obliga a cargar con un adaptador pesado»",
+        summary:
+          "Entrevista técnica con Jegal Kwan sobre ingeniería de ultraligeros y el equilibrio real entre peso, autonomía y cargador en la mochila.",
+        topic: "Piezas especiales",
+        format: "Artículo",
+        outlet: "Andro4all",
+        date: "16 DIC 2026",
+        url: "https://www.larazon.es/tecnologia-consumo/lg/entrevistamos-ingeniero-detras-lg-gram-quitarle-100-gramos-chasis-sirve-poco-bateria-justa-te-obliga-cargar-adaptador-corriente-pesado_202612166b2251fc13cce313d612886c.html",
+        image: "assets/work/esp-entrevista-lg-gram.jpg",
+        imageAlt: "Entrevista al ingeniero de LG gram"
+      },
+      {
+        id: "coc-alpine-a290-gts",
+        featured: false,
+        title: "Alpine A290 GTS",
+        summary: "Prueba en formato corto en YouTube Shorts.",
+        topic: "Coches",
+        format: "Vídeo",
+        outlet: "YouTube",
+        date: "YOUTUBE SHORT",
+        url: "https://www.youtube.com/shorts/Dyu1VZz_qFs",
+        image: "assets/work/coc-alpine-a290-gts.jpg",
+        imageAlt: "Vídeo de Alpine A290 GTS"
+      },
+      {
+        id: "mov-xiaomi-18-pro-max",
+        featured: false,
+        title:
+          "He probado el Xiaomi 18 Pro Max y su pantalla trasera me ha hecho mirar distinto al resto de la gama alta",
+        summary:
+          "Experiencia diaria con el buque insignia de Xiaomi y lo que aporta de verdad su pantalla trasera interactiva frente a la gama alta tradicional.",
+        topic: "Móviles",
+        format: "Artículo",
+        outlet: "Andro4all",
+        date: "28 NOV 2026",
+        url: "https://www.larazon.es/tecnologia-consumo/analisis/he-probado-xiaomi-18-pro-max-su-pantalla-trasera-me-ha-hecho-mirar-distinto-resto-gama-alta_202611286b099007ff6fec29219ca092.html",
+        image: "assets/work/mov-xiaomi-18-pro-max.webp",
+        imageAlt: "Análisis del Xiaomi 18 Pro Max"
+      },
+      {
+        id: "life-ikea-varmblixt",
+        featured: false,
+        title: "IKEA VARMBLIXT Hack",
+        summary: "Publicación en Instagram sobre iluminación y personalización en casa.",
+        topic: "Lifestyle",
+        format: "Instagram",
+        outlet: "Instagram",
+        date: "INSTAGRAM",
+        url: "https://www.instagram.com/p/DgkyoFXsF4Q/",
+        image: "",
+        imageAlt: "IKEA VARMBLIXT Hack en Instagram"
+      },
+
+      // RESTO DEL ARCHIVO
+      {
+        id: "mov-oppo-watch-5",
+        featured: false,
+        title:
+          "He probado el OPPO Watch 5, la prueba de que ya no hace falta gastar 300 euros para llevar un buen reloj inteligente",
+        summary:
+          "Análisis tras semanas de uso del smartwatch ligero de OPPO con panel AMOLED de 1,85 pulgadas, resistencia IP69 y hasta 10 días de autonomía.",
+        topic: "Móviles",
+        format: "Artículo",
+        outlet: "Andro4all",
+        date: "03 DIC 2026",
+        url: "https://www.larazon.es/tecnologia-consumo/analisis/he-probado-oppo-watch-5-prueba-ya-no-hace-falta-gastar-300-euros-llevar-buen-reloj-inteligente_202612036b113d8b1a01822aa0b4c3b3.html",
+        image: "assets/work/mov-oppo-watch-5.jpg",
+        imageAlt: "Análisis del OPPO Watch 5"
+      },
+      {
+        id: "esp-fitbit-air",
+        featured: false,
+        title:
+          "Llevo meses sin quitarme la Google Fitbit Air y ya es mi producto favorito de Google (y el mejor regalo por menos de 100 euros)",
+        summary:
+          "Opinión tras meses de uso continuado de la pulsera sin pantalla de Google centrada en salud y seguimiento diario sin distracciones.",
+        topic: "Piezas especiales",
+        format: "Artículo",
+        outlet: "Andro4all",
+        date: "07 DIC 2026",
+        url: "https://www.larazon.es/tecnologia-consumo/google/llevo-meses-quitarme-google-fitbit-air-ya-es-mi-producto-favorito-google-mejor-regalo-tecnologico-menos-100-euros-esta-navidad_202612076b1285327de908406e513f7e.html",
+        image: "assets/work/esp-fitbit-air.webp",
+        imageAlt: "Google Fitbit Air"
+      },
+      {
+        id: "esp-alerta-ia-cifrado",
+        featured: false,
+        title:
+          "No han sido los ordenadores cuánticos, ha sido la IA: la alerta secreta de EE. UU. y ocho gigantes tecnológicos para blindar todo Internet",
+        summary:
+          "Claves de la advertencia de la NSA junto a ocho grandes tecnológicas para acelerar la transición hacia la criptografía postcuántica.",
+        topic: "Piezas especiales",
+        format: "Artículo",
+        outlet: "Andro4all",
+        date: "03 DIC 2026",
+        url: "https://www.larazon.es/tecnologia-consumo/inteligencia-artificial/no-han-sido-ordenadores-cuanticos-ha-sido-ia-alerta-secreta-ee-uu-ocho-gigantes-tecnologicos-blindar-todo-internet_202612036b1143c93ff32874f90aa44b.html",
+        image: "assets/work/esp-alerta-ia-cifrado.jpg",
+        imageAlt: "Alerta de ciberseguridad e IA"
+      },
+      {
+        id: "coc-mg-s9-phev",
+        featured: false,
+        title: "MG S9 PHEV",
+        summary: "Prueba en formato corto en YouTube Shorts.",
+        topic: "Coches",
+        format: "Vídeo",
+        outlet: "YouTube",
+        date: "YOUTUBE SHORT",
+        url: "https://www.youtube.com/shorts/8OjV-88pBWU",
+        image: "assets/work/coc-mg-s9-phev.jpg",
+        imageAlt: "Vídeo de MG S9 PHEV"
+      },
+      {
+        id: "coc-changan-deepal-s07",
+        featured: false,
+        title: "Changan Deepal S07",
+        summary: "Prueba en formato corto en YouTube Shorts.",
+        topic: "Coches",
+        format: "Vídeo",
+        outlet: "YouTube",
+        date: "YOUTUBE SHORT",
+        url: "https://www.youtube.com/shorts/8na8sVszLKc",
+        image: "assets/work/coc-changan-deepal-s07.jpg",
+        imageAlt: "Vídeo de Changan Deepal S07"
+      },
+      {
+        id: "coc-geely-e5",
+        featured: false,
+        title: "Geely E5",
+        summary: "Prueba en formato corto en YouTube Shorts.",
+        topic: "Coches",
+        format: "Vídeo",
+        outlet: "YouTube",
+        date: "YOUTUBE SHORT",
+        url: "https://www.youtube.com/shorts/6DwUcof7TaE",
+        image: "assets/work/coc-geely-e5.jpg",
+        imageAlt: "Vídeo de Geely E5"
+      },
+      {
+        id: "life-free-wallpapers",
+        featured: false,
+        title: "Free Wallpapers",
+        summary: "Selección de fondos de pantalla compartidos en Instagram.",
+        topic: "Lifestyle",
+        format: "Instagram",
+        outlet: "Instagram",
+        date: "INSTAGRAM",
+        url: "https://www.instagram.com/p/DhN5tyyAGPK/?img_index=1",
+        image: "",
+        imageAlt: "Free Wallpapers en Instagram"
+      },
+      {
+        id: "life-regalos-100",
+        featured: false,
+        title: "Ideas tech para regalar por menos de 100 €",
+        summary: "Guía visual de recomendaciones tecnológicas prácticas por debajo de 100 euros.",
+        topic: "Lifestyle",
+        format: "Instagram",
+        outlet: "Instagram",
+        date: "INSTAGRAM",
+        url: "https://www.instagram.com/p/DhAyRMygMnX/?img_index=1",
+        image: "",
+        imageAlt: "Ideas tech para regalar por menos de 100 €"
+      },
+      {
+        id: "life-fav-home-tech-dic26",
+        featured: false,
+        title: "Fav Home Tech Products — Diciembre 2026",
+        summary: "Recopilación mensual de productos de tecnología para casa en Instagram.",
+        topic: "Lifestyle",
+        format: "Instagram",
+        outlet: "Instagram",
+        date: "DIC 2026",
+        url: "https://www.instagram.com/p/DgdAZn-Ata3/?img_index=1",
+        image: "",
+        imageAlt: "Fav Home Tech Products Diciembre 2026"
+      }
+    ]
+  },
+
+  coverage: {
+    sectionTitle: "LO QUE CUBRO",
+    sideNote:
+      "Cubro tecnología de consumo desde el uso real, no desde la nota de prensa. Si un producto no cambia nada en el día a día, lo digo.",
+    areas: [
+      {
+        number: "01",
+        name: "Móviles",
+        highlight: true,
+        description:
+          "Análisis a fondo tras semanas de uso real, comparativas de cámara, autonomía, relojes inteligentes y evolución del mercado móvil.",
+        focus: "Pruebas largas · Cámaras · Wearables"
+      },
+      {
+        number: "02",
+        name: "Piezas especiales",
+        highlight: true,
+        description:
+          "Entrevistas técnicas con ingenieros, reportajes de industria, inteligencia artificial y análisis de cómo cambia la tecnología que usamos.",
+        focus: "Entrevistas · Industria · Inteligencia artificial"
+      },
+      {
+        number: "03",
+        name: "Coches",
+        highlight: true,
+        description:
+          "Movilidad eléctrica e híbrida, asistentes de conducción, software a bordo y pruebas en vídeo y carretera con mirada de usuario.",
+        focus: "Eléctricos e híbridos · Software a bordo · Vídeo"
+      },
+      {
+        number: "04",
+        name: "Lifestyle",
+        highlight: true,
+        description:
+          "Tecnología para casa y escritorio, pequeños trucos, recomendaciones prácticas, iluminación y recursos visuales en vídeo e Instagram.",
+        focus: "Hogar y escritorio · Recomendaciones · Instagram"
+      }
+    ]
+  },
+
+  desk: {
+    sectionTitle: "EN MI MESA",
+    intro:
+      "Los aparatos que uso de verdad cada día para trabajar, escribir y grabar. Sin compromisos: si algo está aquí, es porque me funciona. Selecciona cualquiera para ver la foto, mi opinión y el enlace a Amazon.",
+    items: [
+      {
+        id: "mesa-01",
+        role: "Móvil principal",
+        device: "OPPO Find X10 Pro Max",
+        verdict:
+          "Para mí, el mejor smartphone del año 2026. Un sistema de cámaras impresionante, diseño cuidado y ColorOS 17.",
+        since: "Uso diario",
+        buyUrl: "https://amzn.eu/d/05WeHYnG",
+        buyLabel: "Ver en Amazon",
+        image: "assets/desk/mesa-movil.jpg",
+        imagePosition: "50% 42%",
+        imageAlt: "OPPO Find X10 Pro Max"
+      },
+      {
+        id: "mesa-02",
+        role: "Portátil",
+        device: "Samsung Galaxy Book6 Pro",
+        verdict:
+          "Un portátil de gran formato con una pantalla AMOLED espectacular y una calidad de construcción inmejorable.",
+        since: "Uso diario",
+        buyUrl: "https://amzn.eu/d/05WeHYnG",
+        buyLabel: "Ver en Amazon",
+        image: "assets/desk/mesa-portatil.jpg",
+        imagePosition: "50% 50%",
+        imageAlt: "Samsung Galaxy Book6 Pro sobre el escritorio"
+      },
+      {
+        id: "mesa-03",
+        role: "Cámara",
+        device: "Insta360 Luna Ultra",
+        verdict:
+          "Mi cámara favorita para grabar contenido en vídeo. Compacta, ligera y con una pantalla extraíble que me ha salvado más de una vez.",
+        since: "Uso diario",
+        buyUrl: "https://amzn.eu/d/05WeHYnG",
+        buyLabel: "Ver en Amazon",
+        image: "assets/desk/mesa-camara.jpg",
+        imagePosition: "50% 45%",
+        imageAlt: "Insta360 Luna Ultra en mano"
+      },
+      {
+        id: "mesa-04",
+        role: "Auriculares",
+        device: "Nothing Ear (3)",
+        verdict:
+          "Mis auriculares true wireless favoritos. Gran calidad de sonido e increíblemente cómodos, además de un diseño original.",
+        since: "Uso diario",
+        buyUrl: "https://link.amazon/B0bhaD52z",
+        buyLabel: "Ver en Amazon",
+        image: "assets/desk/mesa-auriculares.jpg",
+        imagePosition: "50% 50%",
+        imageAlt: "Nothing Ear (3) en su estuche"
+      },
+      {
+        id: "mesa-05",
+        role: "Reloj",
+        device: "Citizen Eco Drive Titanium",
+        verdict: "Mi reloj favorito de la colección.",
+        since: "Uso diario",
+        buyUrl: "https://link.amazon/B0hQkj9mt",
+        buyLabel: "Ver en Amazon",
+        image: "assets/desk/mesa-reloj.jpg",
+        imagePosition: "50% 50%",
+        imageAlt: "Citizen Eco Drive Titanium"
+      }
+    ]
+  },
+
+  collaborations: {
+    sectionTitle: "COLABORACIONES",
+    lead:
+      "Colaboro con marcas y agencias a través de mis canales personales en Instagram, TikTok y YouTube, de forma independiente a mi labor editorial en Andro4all.",
+    editorialNote:
+      "Trabajo únicamente con productos que encajan con lo que pruebo a diario. Toda acción comercial se identifica con transparencia y mantiene mi criterio habitual frente a cámara.",
+    outlets: [
+      {
+        name: "Instagram",
+        role: "@ccollado_r",
+        url: "https://www.instagram.com/ccollado_r/",
+        detail: "Reels, carruseles visuales, lifestyle tecnológico y recomendaciones de uso diario."
+      },
+      {
+        name: "TikTok",
+        role: "@ccollador",
+        url: "https://www.tiktok.com/@ccollador",
+        detail: "Vídeos verticales directos sobre móviles, coches, pruebas rápidas y lanzamientos."
+      },
+      {
+        name: "YouTube",
+        role: "@CColladoR",
+        url: "https://www.youtube.com/@CColladoR",
+        detail: "Shorts de motor y tecnología, además de vídeo en formato personal."
+      }
+    ],
+    formats: [
+      {
+        code: "A",
+        title: "Vídeo vertical y publicaciones (Instagram, TikTok y Shorts)",
+        description:
+          "Piezas a medida grabadas y editadas por mí, centradas en casos de uso reales del producto sin guiones rígidos."
+      },
+      {
+        code: "B",
+        title: "Lanzamientos y cobertura en canales propios",
+        description:
+          "Primeras impresiones, pruebas rápidas y piezas desde presentaciones para mis perfiles personales."
+      },
+      {
+        code: "C",
+        title: "Eventos, mesas redondas y moderación",
+        description:
+          "Participación como ponente o moderador en encuentros de tecnología, motor y consumo."
+      }
+    ],
+    mediaKitNote:
+      "Todas las colaboraciones comerciales se gestionan de forma independiente a Andro4all. Tarifas y disponibilidad bajo solicitud."
+  },
+
+  contact: {
+    sectionTitle: "CONTACTO",
+    headline: "Si tienes una propuesta, escríbeme directo.",
+    description:
+      "Para colaboraciones con marcas, envíos de prensa, préstamos de producto o consultas editoriales. Leo y respondo personalmente.",
+    email: "christiancolladoruiz@gmail.com",
+    emailIsPlaceholder: false,
+    responseNote: "Tiempo habitual de respuesta: menos de 2 horas.",
+    links: [
+      {
+        label: "Instagram",
+        handle: "@ccollado_r",
+        url: "https://www.instagram.com/ccollado_r/"
+      },
+      {
+        label: "TikTok",
+        handle: "@ccollador",
+        url: "https://www.tiktok.com/@ccollador"
+      },
+      {
+        label: "YouTube",
+        handle: "@CColladoR",
+        url: "https://www.youtube.com/@CColladoR"
+      },
+      {
+        label: "Andro4all",
+        handle: "larazon.es/tecnologia-consumo",
+        url: "https://larazon.es/tecnologia-consumo/"
+      }
+    ]
+  }
+};

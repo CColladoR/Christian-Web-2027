@@ -1,0 +1,879 @@
+(function () {
+  "use strict";
+
+  const content = window.SITE_CONTENT;
+  if (!content) return;
+
+  const SECTION_META = [
+    { id: "portada", roman: "I", label: "PORTADA" },
+    { id: "trabajo", roman: "II", label: "TRABAJO DESTACADO" },
+    { id: "cobertura", roman: "III", label: "LO QUE CUBRO" },
+    { id: "mesa", roman: "IV", label: "EN MI MESA" },
+    { id: "colaboraciones", roman: "V", label: "COLABORACIONES" },
+    { id: "contacto", roman: "VI", label: "CONTACTO" }
+  ];
+
+  const state = {
+    topic: "Todos",
+    format: "Todos",
+    showAllWork: false,
+    selectedDeskId: content.desk.items[0] ? content.desk.items[0].id : null,
+    fastRead: false
+  };
+
+  function escapeHTML(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatSpanishDate(date) {
+    const months = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"];
+    const dd = String(date.getDate()).padStart(2, "0");
+    return `${dd} ${months[date.getMonth()]} ${date.getFullYear()}`;
+  }
+
+  function renderPhotoBox({ image, alt, ratioClass, imgClass, imagePosition, eager, topLeft, topRight, title, hint }) {
+    if (image) {
+      const loadingAttr = eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+      const extraClass = imgClass ? ` class="${escapeHTML(imgClass)}"` : "";
+      const posStyle = imagePosition ? ` style="object-position:${escapeHTML(imagePosition)}"` : "";
+      return `
+        <div class="photo-box ${ratioClass}">
+          <img src="${escapeHTML(image)}" alt="${escapeHTML(alt)}"${extraClass}${posStyle} ${loadingAttr} />
+        </div>
+      `;
+    }
+
+    return `
+      <div class="photo-box ${ratioClass}">
+        <div class="photo-placeholder">
+          <div class="photo-placeholder-top">
+            <span>${escapeHTML(topLeft)}</span>
+            <span>${escapeHTML(topRight)}</span>
+          </div>
+          <div class="photo-placeholder-center">
+            <div class="photo-placeholder-title">${escapeHTML(title)}</div>
+            ${hint ? `<p class="photo-placeholder-hint">${escapeHTML(hint)}</p>` : ""}
+          </div>
+          <div class="photo-accent-bar" aria-hidden="true"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ========================================================================
+     1. CABECERA, PORTADA Y PIE
+     ======================================================================== */
+  function renderChromeAndHero() {
+    document.title = content.meta.siteTitle;
+
+    const nameEl = document.getElementById("masthead-name");
+    const edEl = document.getElementById("masthead-edition");
+    const dateEl = document.getElementById("masthead-date");
+    const colophonEl = document.getElementById("footer-colophon");
+
+    if (nameEl) nameEl.textContent = content.meta.brandShort;
+    if (edEl) edEl.textContent = content.meta.editionLabel;
+    if (dateEl) dateEl.textContent = formatSpanishDate(new Date());
+    if (colophonEl) {
+      const parts = [
+        content.meta.colophonName || content.meta.brandShort,
+        content.meta.year,
+        content.meta.location
+      ].filter(Boolean);
+      colophonEl.textContent = parts.join(" · ");
+    }
+
+    // Titular de portada
+    const heroTitle = document.getElementById("hero-title");
+    if (heroTitle) {
+      heroTitle.innerHTML = content.hero.headlineLines
+        .map((line, idx) => {
+          const cls = idx === content.hero.accentLineIndex ? ' class="is-accent"' : "";
+          return `<span${cls}>${escapeHTML(line)}</span>`;
+        })
+        .join("<br />");
+    }
+
+    // Entradilla con marcas para «Lectura en 20 s»
+    const heroLead = document.getElementById("hero-lead");
+    if (heroLead) {
+      heroLead.innerHTML = content.hero.leadSegments
+        .map((seg) =>
+          seg.highlight
+            ? `<span class="fast-key">${escapeHTML(seg.text)}</span>`
+            : `<span class="fast-dim">${escapeHTML(seg.text)}</span>`
+        )
+        .join("");
+    }
+
+    const ctaPrimary = document.getElementById("hero-cta-primary");
+    const ctaSecondary = document.getElementById("hero-cta-secondary");
+    if (ctaPrimary) {
+      ctaPrimary.innerHTML = `<span class="fast-key">${escapeHTML(content.hero.primaryCtaLabel)}</span> <span aria-hidden="true">→</span>`;
+    }
+    if (ctaSecondary) {
+      ctaSecondary.textContent = content.hero.secondaryCtaLabel;
+    }
+
+    // Retrato real (o espacio técnico limpio)
+    const portrait = content.hero.portrait;
+    const figureEl = document.getElementById("hero-figure");
+    if (figureEl) {
+      figureEl.innerHTML = `
+        ${renderPhotoBox({
+          image: portrait.image,
+          alt: portrait.alt,
+          ratioClass: "photo-box--portrait",
+          imgClass: "hero-portrait-img",
+          eager: true,
+          topLeft: portrait.placeholderLabel,
+          topRight: "4:5",
+          title: "RETRATO REAL",
+          hint: portrait.placeholderHint
+        })}
+        ${portrait.caption ? `<figcaption class="photo-caption">${escapeHTML(portrait.caption)}</figcaption>` : ""}
+      `;
+    }
+  }
+
+  /* ========================================================================
+     2. TRABAJO DESTACADO + FILTROS
+     ======================================================================== */
+  function renderWorkFilters() {
+    const topicBox = document.getElementById("topic-filters");
+    const formatBox = document.getElementById("format-filters");
+    const introEl = document.getElementById("work-intro");
+    if (introEl) introEl.textContent = content.work.intro;
+
+    if (topicBox) {
+      topicBox.innerHTML = content.work.topics
+        .map(
+          (topic) => `
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter-topic="${escapeHTML(topic)}"
+            aria-pressed="${state.topic === topic ? "true" : "false"}"
+          >
+            ${escapeHTML(topic)}
+          </button>`
+        )
+        .join("");
+
+      topicBox.querySelectorAll("[data-filter-topic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.topic = btn.getAttribute("data-filter-topic");
+          state.showAllWork = false;
+          renderWorkFilters();
+          renderWorkItems();
+        });
+      });
+    }
+
+    if (formatBox) {
+      formatBox.innerHTML = content.work.formats
+        .map(
+          (fmt) => `
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter-format="${escapeHTML(fmt)}"
+            aria-pressed="${state.format === fmt ? "true" : "false"}"
+          >
+            ${escapeHTML(fmt)}
+          </button>`
+        )
+        .join("");
+
+      formatBox.querySelectorAll("[data-filter-format]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.format = btn.getAttribute("data-filter-format");
+          state.showAllWork = false;
+          renderWorkFilters();
+          renderWorkItems();
+        });
+      });
+    }
+  }
+
+  function isExternalUrl(url) {
+    return /^https?:\/\//i.test(url || "");
+  }
+
+  function getActionLabel(format, compact) {
+    if (format === "Vídeo") return compact ? "Ver vídeo ↗" : "Ver vídeo en YouTube ↗";
+    if (format === "Instagram") return compact ? "Instagram ↗" : "Ver en Instagram ↗";
+    return compact ? "Leer ↗" : "Leer artículo ↗";
+  }
+
+  function formatMetaParts(item) {
+    const seen = new Set();
+    const parts = [];
+    [item.topic, item.format, item.outlet, item.date].forEach((raw) => {
+      const val = String(raw || "").trim();
+      if (!val) return;
+      const key = val.toUpperCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      parts.push(val);
+    });
+    return parts;
+  }
+
+  function renderWorkItems() {
+    const featuredBox = document.getElementById("work-featured");
+    const listBox = document.getElementById("work-list");
+    const statusEl = document.getElementById("work-status");
+    if (!featuredBox || !listBox) return;
+
+    const filtered = content.work.items.filter((item) => {
+      const okTopic = state.topic === "Todos" || item.topic === state.topic;
+      const okFormat = state.format === "Todos" || item.format === state.format;
+      return okTopic && okFormat;
+    });
+
+    if (statusEl) {
+      statusEl.textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? "pieza" : "piezas"} (${state.topic}, ${state.format}).`;
+    }
+
+    if (filtered.length === 0) {
+      featuredBox.innerHTML = "";
+      listBox.innerHTML = `<li class="empty-state">No hay piezas con esa combinación de tema y formato todavía.</li>`;
+      return;
+    }
+
+    const isUnfiltered = state.topic === "Todos" && state.format === "Todos";
+    const limit = content.work.initialVisibleCount || 7;
+    const visibleItems =
+      isUnfiltered && !state.showAllWork && filtered.length > limit
+        ? filtered.slice(0, limit)
+        : filtered;
+
+    const [lead, ...rest] = visibleItems;
+    const leadExternal = isExternalUrl(lead.url);
+    const leadActionLabel = getActionLabel(lead.format, false);
+    const hasLeadPhoto = Boolean(lead.image);
+
+    featuredBox.innerHTML = `
+      <article class="work-lead-piece ${hasLeadPhoto ? "" : "work-lead-piece--typographic"}">
+        ${
+          hasLeadPhoto
+            ? `
+          <div>
+            ${renderPhotoBox({
+              image: lead.image,
+              alt: lead.imageAlt,
+              ratioClass: "photo-box--landscape"
+            })}
+          </div>
+        `
+            : ""
+        }
+
+        <div class="work-lead-body">
+          <div>
+            <p class="work-meta-line">
+              ${formatMetaParts(lead)
+                .map((p) => escapeHTML(p))
+                .join('<span class="accent-sep">/</span>')}
+            </p>
+            <h3 class="work-lead-title">
+              <a href="${escapeHTML(lead.url)}" ${leadExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+                ${escapeHTML(lead.title)}
+              </a>
+            </h3>
+            <p class="work-lead-summary fast-dim">${escapeHTML(lead.summary)}</p>
+          </div>
+
+          <div>
+            <a
+              href="${escapeHTML(lead.url)}"
+              class="link-primary"
+              ${leadExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}
+            >
+              ${leadActionLabel}
+            </a>
+          </div>
+        </div>
+      </article>
+    `;
+
+    const rowsHtml = rest
+      .map((item) => {
+        const external = isExternalUrl(item.url);
+        const linkText = getActionLabel(item.format, true);
+        const hasThumb = Boolean(item.image);
+        const subMeta = [item.topic, item.format, item.date]
+          .filter((v) => v && v.toUpperCase() !== String(item.outlet || "").toUpperCase())
+          .filter((v, idx, arr) => arr.findIndex((x) => x.toUpperCase() === v.toUpperCase()) === idx);
+        return `
+          <li class="work-row ${hasThumb ? "work-row--with-thumb" : ""}">
+            <div class="work-row-meta">
+              <strong>${escapeHTML(item.outlet)}</strong><br />
+              ${escapeHTML(subMeta.join(" · "))}
+            </div>
+            <div class="work-row-content">
+              ${
+                hasThumb
+                  ? `
+                <a
+                  href="${escapeHTML(item.url)}"
+                  class="work-thumb-link"
+                  aria-hidden="true"
+                  tabindex="-1"
+                  ${external ? 'target="_blank" rel="noopener noreferrer"' : ""}
+                >
+                  <img src="${escapeHTML(item.image)}" alt="" class="work-thumb-img" loading="lazy" />
+                </a>
+              `
+                  : ""
+              }
+              <div class="work-row-text">
+                <h3 class="work-row-title">
+                  <a href="${escapeHTML(item.url)}" ${external ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+                    ${escapeHTML(item.title)}
+                  </a>
+                </h3>
+                <p class="work-row-summary fast-dim">${escapeHTML(item.summary)}</p>
+              </div>
+            </div>
+            <a
+              href="${escapeHTML(item.url)}"
+              class="work-row-link"
+              ${external ? 'target="_blank" rel="noopener noreferrer"' : ""}
+            >
+              ${linkText}
+            </a>
+          </li>
+        `;
+      })
+      .join("");
+
+    const moreButtonHtml =
+      isUnfiltered && filtered.length > limit
+        ? `
+        <li class="work-more-row">
+          <button type="button" id="toggle-all-work-btn" class="control-btn">
+            ${
+              state.showAllWork
+                ? `Mostrar selección principal (${limit})`
+                : `Ver todas las piezas (${filtered.length}) ↓`
+            }
+          </button>
+        </li>
+      `
+        : "";
+
+    listBox.innerHTML = rowsHtml + moreButtonHtml;
+
+    const toggleBtn = document.getElementById("toggle-all-work-btn");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        state.showAllWork = !state.showAllWork;
+        renderWorkItems();
+      });
+    }
+  }
+
+  /* ========================================================================
+     3. LO QUE CUBRO
+     ======================================================================== */
+  function renderCoverage() {
+    const noteEl = document.getElementById("coverage-note");
+    const listEl = document.getElementById("coverage-list");
+    if (noteEl) noteEl.textContent = content.coverage.sideNote;
+    if (!listEl) return;
+
+    listEl.innerHTML = content.coverage.areas
+      .map(
+        (area) => `
+        <li class="coverage-item">
+          <span class="coverage-num">${escapeHTML(area.number)}</span>
+          <div>
+            <h3 class="coverage-name">
+              <span class="${area.highlight ? "fast-key" : ""}">${escapeHTML(area.name)}</span>
+            </h3>
+            <p class="coverage-desc fast-dim">${escapeHTML(area.description)}</p>
+            <p class="coverage-focus">${escapeHTML(area.focus)}</p>
+          </div>
+        </li>
+      `
+      )
+      .join("");
+  }
+
+  /* ========================================================================
+     4. EN MI MESA (LISTA + VISOR FOTOGRÁFICO + ENLACE AMAZON)
+     ======================================================================== */
+  function renderDeskPreview(item) {
+    const previewEl = document.getElementById("desk-preview");
+    if (!previewEl || !item) return;
+
+    const buyHtml = item.buyUrl
+      ? `
+        <div class="desk-preview-actions">
+          <a
+            href="${escapeHTML(item.buyUrl)}"
+            class="link-primary"
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+          >
+            ${escapeHTML(item.buyLabel || "Ver en Amazon")} ↗
+          </a>
+        </div>
+      `
+      : "";
+
+    previewEl.innerHTML = `
+      <div class="desk-preview-card">
+        ${renderPhotoBox({
+          image: item.image,
+          alt: item.imageAlt,
+          ratioClass: "photo-box--desk",
+          imagePosition: item.imagePosition,
+          topLeft: item.role,
+          topRight: item.since,
+          title: item.device,
+          hint: "Sube una foto real de este aparato en assets/desk/ y enlázala en data/content.js"
+        })}
+        <div class="desk-preview-header">
+          <span class="mono-meta">${escapeHTML(item.role)} · ${escapeHTML(item.since)}</span>
+          <h3 class="desk-preview-title">${escapeHTML(item.device)}</h3>
+        </div>
+        <p class="desk-preview-verdict">${escapeHTML(item.verdict)}</p>
+        ${buyHtml}
+      </div>
+    `;
+  }
+
+  function renderDesk() {
+    const introEl = document.getElementById("desk-intro");
+    const listEl = document.getElementById("desk-list");
+    if (introEl) introEl.textContent = content.desk.intro;
+    if (!listEl) return;
+
+    listEl.innerHTML = content.desk.items
+      .map((item) => {
+        const isSelected = item.id === state.selectedDeskId;
+        const buyLinkInline = item.buyUrl
+          ? `
+            <a
+              href="${escapeHTML(item.buyUrl)}"
+              class="desk-buy-link"
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+            >
+              ${escapeHTML(item.buyLabel || "Ver en Amazon")} ↗
+            </a>
+          `
+          : "";
+        return `
+          <div class="desk-item ${isSelected ? "is-selected" : ""}" role="listitem" data-desk-id="${escapeHTML(item.id)}">
+            <div class="desk-row-shell">
+              <button
+                type="button"
+                class="desk-trigger"
+                aria-expanded="${isSelected ? "true" : "false"}"
+                data-desk-select="${escapeHTML(item.id)}"
+              >
+                <div>
+                  <div class="desk-role">${escapeHTML(item.role)} · ${escapeHTML(item.since)}</div>
+                  <div class="desk-device">${escapeHTML(item.device)}</div>
+                  <p class="desk-verdict-inline fast-dim">${escapeHTML(item.verdict)}</p>
+                </div>
+                <span class="desk-indicator" aria-hidden="true">${isSelected ? "→" : "+"}</span>
+              </button>
+              ${buyLinkInline}
+            </div>
+
+            <div class="desk-mobile-detail" ${isSelected ? "" : "hidden"}>
+              ${renderPhotoBox({
+                image: item.image,
+                alt: item.imageAlt,
+                ratioClass: "photo-box--desk",
+                imagePosition: item.imagePosition,
+                topLeft: item.role,
+                topRight: item.since,
+                title: item.device,
+                hint: "Añade tu foto real en assets/desk/ y enlázala en data/content.js"
+              })}
+              ${
+                item.buyUrl
+                  ? `
+                <div>
+                  <a
+                    href="${escapeHTML(item.buyUrl)}"
+                    class="link-primary"
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                  >
+                    ${escapeHTML(item.buyLabel || "Ver en Amazon")} ↗
+                  </a>
+                </div>
+              `
+                  : ""
+              }
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    const activeItem =
+      content.desk.items.find((i) => i.id === state.selectedDeskId) || content.desk.items[0];
+    renderDeskPreview(activeItem);
+
+    listEl.querySelectorAll("[data-desk-select]").forEach((btn) => {
+      const id = btn.getAttribute("data-desk-select");
+
+      const activate = () => {
+        if (state.selectedDeskId === id) return;
+        state.selectedDeskId = id;
+        updateDeskSelection();
+      };
+
+      btn.addEventListener("click", () => {
+        state.selectedDeskId = id;
+        updateDeskSelection();
+      });
+
+      // En escritorio, cambiar el visor suavemente al pasar el cursor o tabular
+      btn.addEventListener("mouseenter", () => {
+        if (window.innerWidth >= 768) activate();
+      });
+      btn.addEventListener("focus", () => {
+        if (window.innerWidth >= 768) activate();
+      });
+    });
+  }
+
+  function updateDeskSelection() {
+    const listEl = document.getElementById("desk-list");
+    if (!listEl) return;
+
+    listEl.querySelectorAll(".desk-item").forEach((row) => {
+      const id = row.getAttribute("data-desk-id");
+      const selected = id === state.selectedDeskId;
+      row.classList.toggle("is-selected", selected);
+
+      const trigger = row.querySelector(".desk-trigger");
+      const indicator = row.querySelector(".desk-indicator");
+      const mobileDetail = row.querySelector(".desk-mobile-detail");
+      if (trigger) trigger.setAttribute("aria-expanded", selected ? "true" : "false");
+      if (indicator) indicator.textContent = selected ? "→" : "+";
+      if (mobileDetail) mobileDetail.hidden = !selected;
+    });
+
+    const activeItem = content.desk.items.find((i) => i.id === state.selectedDeskId);
+    renderDeskPreview(activeItem);
+  }
+
+  /* ========================================================================
+     5. COLABORACIONES
+     ======================================================================== */
+  function renderCollaborations() {
+    const leadEl = document.getElementById("collab-lead");
+    const noteEl = document.getElementById("collab-note");
+    const outletsEl = document.getElementById("collab-outlets");
+    const formatsEl = document.getElementById("collab-formats");
+    const mediaKitEl = document.getElementById("collab-mediakit");
+
+    if (leadEl) {
+      leadEl.innerHTML = `<span class="fast-key">${escapeHTML(content.collaborations.lead)}</span>`;
+    }
+    if (noteEl) {
+      noteEl.className = "collab-note fast-dim";
+      noteEl.textContent = content.collaborations.editorialNote;
+    }
+    if (outletsEl) {
+      outletsEl.innerHTML = content.collaborations.outlets
+        .map(
+          (o) => `
+          <div class="outlet-entry">
+            <dt>
+              ${
+                o.url
+                  ? `<a href="${escapeHTML(o.url)}" class="outlet-name outlet-link fast-key" target="_blank" rel="noopener noreferrer">${escapeHTML(o.name)} ↗</a>`
+                  : `<span class="outlet-name fast-key">${escapeHTML(o.name)}</span>`
+              }
+              <span class="outlet-role">${escapeHTML(o.role)}</span>
+            </dt>
+            <dd class="outlet-detail fast-dim">${escapeHTML(o.detail)}</dd>
+          </div>
+        `
+        )
+        .join("");
+    }
+    if (formatsEl) {
+      formatsEl.innerHTML = content.collaborations.formats
+        .map(
+          (f) => `
+          <li class="format-item">
+            <span class="format-code">${escapeHTML(f.code)}</span>
+            <div>
+              <h4 class="format-title">${escapeHTML(f.title)}</h4>
+              <p class="format-desc fast-dim">${escapeHTML(f.description)}</p>
+            </div>
+          </li>
+        `
+        )
+        .join("");
+    }
+    if (mediaKitEl) {
+      mediaKitEl.textContent = content.collaborations.mediaKitNote;
+    }
+  }
+
+  /* ========================================================================
+     6. CONTACTO
+     ======================================================================== */
+  function renderContact() {
+    const headlineEl = document.getElementById("contact-headline");
+    const descEl = document.getElementById("contact-description");
+    const emailLink = document.getElementById("contact-email-link");
+    const openMailBtn = document.getElementById("open-mail-btn");
+    const responseEl = document.getElementById("contact-response");
+    const linksEl = document.getElementById("contact-links");
+    const copyBtn = document.getElementById("copy-email-btn");
+    const feedbackEl = document.getElementById("copy-feedback");
+
+    const email = content.contact.email;
+    if (headlineEl) headlineEl.textContent = content.contact.headline;
+    if (descEl) {
+      descEl.className = "contact-description fast-dim";
+      descEl.textContent = content.contact.description;
+    }
+    if (emailLink) {
+      emailLink.textContent = content.contact.emailIsPlaceholder ? `[PENDIENTE: ${email}]` : email;
+      emailLink.href = `mailto:${email}`;
+    }
+    if (openMailBtn) {
+      openMailBtn.href = `mailto:${email}`;
+    }
+    if (responseEl) {
+      responseEl.textContent = content.contact.responseNote;
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(email);
+          } else {
+            const temp = document.createElement("textarea");
+            temp.value = email;
+            temp.setAttribute("readonly", "");
+            temp.style.position = "absolute";
+            temp.style.left = "-9999px";
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+          }
+          if (feedbackEl) {
+            feedbackEl.textContent = `Correo copiado: ${email}`;
+          }
+          copyBtn.textContent = "Copiado";
+          setTimeout(() => {
+            copyBtn.textContent = "Copiar correo";
+          }, 2200);
+        } catch (err) {
+          if (feedbackEl) {
+            feedbackEl.textContent = `No se pudo copiar automáticamente. Correo: ${email}`;
+          }
+        }
+      });
+    }
+
+    if (linksEl) {
+      linksEl.innerHTML = content.contact.links
+        .map((item) => {
+          const hasUrl = Boolean(item.url);
+          if (hasUrl) {
+            return `
+              <li class="contact-link-row">
+                <a href="${escapeHTML(item.url)}" class="contact-link-anchor" target="_blank" rel="noopener noreferrer">
+                  <span class="contact-link-label">${escapeHTML(item.label)}</span>
+                  <span class="contact-link-handle">${escapeHTML(item.handle)} ↗</span>
+                </a>
+              </li>
+            `;
+          }
+          return `
+            <li class="contact-link-row">
+              <span class="contact-link-anchor is-pending">
+                <span class="contact-link-label">${escapeHTML(item.label)}</span>
+                <span class="contact-link-handle">${escapeHTML(item.handle)}</span>
+              </span>
+            </li>
+          `;
+        })
+        .join("");
+    }
+  }
+
+  /* ========================================================================
+     CONTROLES GLOBALES: TEMA CLARO/OSCURO + LECTURA EN 20 S + BARRA SECCIÓN
+     ======================================================================== */
+  function syncThemeUI() {
+    const current = document.documentElement.getAttribute("data-theme") || "light";
+    document.querySelectorAll("[data-theme-label]").forEach((el) => {
+      el.textContent = current === "dark" ? "Claro" : "Oscuro";
+    });
+  }
+
+  function setupGlobalControls() {
+    syncThemeUI();
+
+    document.querySelectorAll('[data-action="toggle-theme"]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem("christian-theme", next);
+        } catch (e) {}
+        syncThemeUI();
+      });
+    });
+
+    document.querySelectorAll('[data-action="toggle-fast-read"]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.fastRead = !state.fastRead;
+        document.documentElement.setAttribute("data-fast-read", String(state.fastRead));
+        document.querySelectorAll('[data-action="toggle-fast-read"]').forEach((b) => {
+          b.setAttribute("aria-pressed", String(state.fastRead));
+          if (b.textContent.trim().startsWith("Lectura")) {
+            b.textContent = state.fastRead ? "Lectura 20 s: activa" : "Lectura en 20 s";
+          }
+        });
+      });
+    });
+
+    // Menú desplegable de secciones en móvil
+    const mobileToggle = document.getElementById("mobile-nav-toggle");
+    const mobileDrawer = document.getElementById("mobile-nav-drawer");
+
+    function closeMobileDrawer() {
+      if (!mobileToggle || !mobileDrawer) return;
+      mobileToggle.setAttribute("aria-expanded", "false");
+      mobileDrawer.hidden = true;
+    }
+
+    if (mobileToggle && mobileDrawer) {
+      mobileToggle.addEventListener("click", () => {
+        const expanded = mobileToggle.getAttribute("aria-expanded") === "true";
+        mobileToggle.setAttribute("aria-expanded", String(!expanded));
+        mobileDrawer.hidden = expanded;
+      });
+
+      mobileDrawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMobileDrawer);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMobileDrawer();
+      });
+    }
+  }
+
+  function setupSectionTracking() {
+    const railProgress = document.getElementById("rail-progress");
+    const mobileProgress = document.getElementById("mobile-progress");
+    const railCounter = document.getElementById("rail-counter");
+    const mobileActiveLabel = document.getElementById("mobile-section-active");
+
+    function setActiveSection(sectionId) {
+      const meta = SECTION_META.find((s) => s.id === sectionId) || SECTION_META[0];
+
+      document.querySelectorAll(".rail-link").forEach((link) => {
+        const active = link.getAttribute("data-section") === meta.id;
+        link.classList.toggle("is-active", active);
+        if (active) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+
+      document.querySelectorAll(".mobile-drawer-link").forEach((link) => {
+        const active = link.getAttribute("data-section") === meta.id;
+        link.classList.toggle("is-active", active);
+        if (active) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+
+      if (railCounter) railCounter.textContent = `${meta.roman} / VI`;
+      if (mobileActiveLabel) mobileActiveLabel.textContent = `${meta.roman} · ${meta.label}`;
+    }
+
+    let ticking = false;
+    function updateScrollMetrics() {
+      ticking = false;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+
+      if (railProgress) railProgress.style.height = `${Math.max(10, pct)}%`;
+      if (mobileProgress) mobileProgress.style.width = `${pct}%`;
+
+      // Detecta la sección activa según posición real en viewport
+      const offset = window.innerHeight * 0.3;
+      let currentId = SECTION_META[0].id;
+      for (const s of SECTION_META) {
+        const el = document.getElementById(s.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= offset) {
+          currentId = s.id;
+        }
+      }
+      // Si llegamos al final del documento, marcar VI. Contacto
+      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 24) {
+        currentId = "contacto";
+      }
+      setActiveSection(currentId);
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateScrollMetrics);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("resize", () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateScrollMetrics);
+        ticking = true;
+      }
+    });
+
+    updateScrollMetrics();
+  }
+
+  /* ========================================================================
+     ARRANQUE
+     ======================================================================== */
+  renderChromeAndHero();
+  renderWorkFilters();
+  renderWorkItems();
+  renderCoverage();
+  renderDesk();
+  renderCollaborations();
+  renderContact();
+  setupGlobalControls();
+  setupSectionTracking();
+})();

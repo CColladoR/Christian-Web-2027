@@ -1,0 +1,2 @@
+Guarda aquí tus fotografías reales (retrato de portada, fotos de tus artículos/vídeos y fotos de los aparatos en tu mesa).
+Después, enlaza cada archivo en data/content.js (por ejemplo: "assets/retrato-christian.jpg").
