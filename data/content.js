@@ -61,8 +61,23 @@ window.SITE_CONTENT = {
     items: [
       // SELECCIÓN DE APERTURA (mezcla de artículos, vídeos y lifestyle)
       {
-        id: "mov-motorola-signature-27",
+        id: "mov-honor-magic9-pro-max",
         featured: true,
+        title:
+          "HONOR Magic9 Pro Max, análisis: 8.000 mAh, Face ID en Android y alma de cine ARRI en uno de los mejores móviles del año",
+        summary:
+          "HONOR está de vuelta un año más por todo lo alto, con un claro candidato a mejor smartphone de 2026.",
+        topic: "Móviles",
+        format: "Artículo",
+        outlet: "Andro4all",
+        date: "23 DIC 2026",
+        url: "https://www.larazon.es/tecnologia-consumo/analisis/honor-magic9-pro-max-analisis-8000-mah-face-id-android-alma-cine-arri-uno-mejores-moviles-ano_202612236b2a6ce0187d0d4959bd7db5.html",
+        image: "assets/work/mov-honor-magic9-pro-max.webp",
+        imageAlt: "Parte trasera del HONOR Magic9 Pro Max en color verde musgo"
+      },
+      {
+        id: "mov-motorola-signature-27",
+        featured: false,
         title:
           "motorola signature 27, análisis: una batería salvaje en un chasis imposible y más personalidad que toda la gama alta junta",
         summary:
