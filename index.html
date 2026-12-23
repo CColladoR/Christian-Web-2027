@@ -27,7 +27,7 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141413'/%3E%3Crect y='28' width='32' height='4' fill='%23F59E0B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial Narrow, sans-serif' font-weight='700' font-size='19' fill='%23F7F6F2'%3EC%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141413'/%3E%3Crect y='27' width='32' height='5' fill='%23FF6B2B'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial Narrow, sans-serif' font-weight='700' font-size='19' fill='%23F7F6F2'%3EC%3C/text%3E%3C/svg%3E"
   />
 
   <!-- Tipografías Monográfico: Barlow Condensed + Source Serif 4 + IBM Plex Mono -->
@@ -50,7 +50,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -210,16 +210,16 @@
 
     <main id="contenido">
       <!-- I. PORTADA -->
-      <section id="portada" class="section section--hero" aria-labelledby="hero-title">
+      <section id="portada" class="section section--hero" data-watermark="/" aria-labelledby="hero-title">
         <div class="hero-grid">
           <div class="hero-copy">
             <h1 id="hero-title" class="hero-headline"></h1>
             <p id="hero-lead" class="hero-lead"></p>
 
             <div class="hero-actions">
-              <a href="#contacto" class="link-primary" id="hero-cta-primary">
+              <a href="#contacto" class="hero-cta-solid" id="hero-cta-primary">
                 <span class="fast-key">Contacto y colaboraciones</span>
-                <span aria-hidden="true">→</span>
+                <span class="cta-arrow" aria-hidden="true">→</span>
               </a>
               <a href="#trabajo" class="link-secondary" id="hero-cta-secondary">
                 Ver trabajo destacado
@@ -237,11 +237,11 @@
       </section>
 
       <!-- II. TRABAJO DESTACADO -->
-      <section id="trabajo" class="section" aria-labelledby="work-title">
+      <section id="trabajo" class="section" data-watermark="II" aria-labelledby="work-title">
         <div class="section-head">
           <div class="section-head-left">
             <span class="section-roman" aria-hidden="true">II</span>
-            <h2 id="work-title" class="section-title">TRABAJO DESTACADO</h2>
+            <h2 id="work-title" class="section-title"><span>TRABAJO DESTACADO</span></h2>
           </div>
           <p id="work-intro" class="section-intro"></p>
         </div>
@@ -269,12 +269,12 @@
       </section>
 
       <!-- III. LO QUE CUBRO -->
-      <section id="cobertura" class="section" aria-labelledby="coverage-title">
+      <section id="cobertura" class="section" data-watermark="III" aria-labelledby="coverage-title">
         <div class="coverage-grid">
           <div class="coverage-aside">
             <div class="section-head-left">
               <span class="section-roman" aria-hidden="true">III</span>
-              <h2 id="coverage-title" class="section-title">LO QUE CUBRO</h2>
+              <h2 id="coverage-title" class="section-title"><span>LO QUE CUBRO</span></h2>
             </div>
             <p id="coverage-note" class="coverage-note"></p>
           </div>
@@ -297,11 +297,11 @@
       </section>
 
       <!-- IV. EN MI MESA -->
-      <section id="mesa" class="section" aria-labelledby="desk-title">
+      <section id="mesa" class="section section--tinted" data-watermark="IV" aria-labelledby="desk-title">
         <div class="section-head">
           <div class="section-head-left">
             <span class="section-roman" aria-hidden="true">IV</span>
-            <h2 id="desk-title" class="section-title">EN MI MESA</h2>
+            <h2 id="desk-title" class="section-title"><span>EN MI MESA</span></h2>
           </div>
           <p id="desk-intro" class="section-intro"></p>
         </div>
@@ -326,11 +326,11 @@
       </section>
 
       <!-- V. WALLPAPERS -->
-      <section id="wallpapers" class="section" aria-labelledby="wallpapers-title">
+      <section id="wallpapers" class="section" data-watermark="V" aria-labelledby="wallpapers-title">
         <div class="section-head">
           <div class="section-head-left">
             <span class="section-roman" aria-hidden="true">V</span>
-            <h2 id="wallpapers-title" class="section-title">WALLPAPERS</h2>
+            <h2 id="wallpapers-title" class="section-title"><span>WALLPAPERS</span></h2>
           </div>
           <p id="wallpapers-intro" class="section-intro"></p>
         </div>
@@ -359,12 +359,12 @@
       </section>
 
       <!-- VI. COLABORACIONES -->
-      <section id="colaboraciones" class="section" aria-labelledby="collab-title">
+      <section id="colaboraciones" class="section" data-watermark="VI" aria-labelledby="collab-title">
         <div class="collab-grid">
           <div class="collab-left">
             <div class="section-head-left">
               <span class="section-roman" aria-hidden="true">VI</span>
-              <h2 id="collab-title" class="section-title">COLABORACIONES</h2>
+              <h2 id="collab-title" class="section-title"><span>COLABORACIONES</span></h2>
             </div>
 
             <p id="collab-lead" class="collab-lead"></p>
@@ -385,12 +385,12 @@
       </section>
 
       <!-- VII. CONTACTO -->
-      <section id="contacto" class="section section--contact" aria-labelledby="contact-title">
+      <section id="contacto" class="section section--contact" data-watermark="VII" aria-labelledby="contact-title">
         <div class="contact-grid">
           <div class="contact-main">
             <div class="section-head-left">
               <span class="section-roman" aria-hidden="true">VII</span>
-              <h2 id="contact-title" class="section-title">CONTACTO</h2>
+              <h2 id="contact-title" class="section-title"><span>CONTACTO</span></h2>
             </div>
 
             <p id="contact-headline" class="contact-headline"></p>
@@ -446,6 +446,6 @@
   </div>
 
   <script src="data/content.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

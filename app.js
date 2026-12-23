@@ -126,7 +126,7 @@
     const ctaPrimary = document.getElementById("hero-cta-primary");
     const ctaSecondary = document.getElementById("hero-cta-secondary");
     if (ctaPrimary) {
-      ctaPrimary.innerHTML = `<span class="fast-key">${escapeHTML(content.hero.primaryCtaLabel)}</span> <span aria-hidden="true">→</span>`;
+      ctaPrimary.innerHTML = `<span class="fast-key">${escapeHTML(content.hero.primaryCtaLabel)}</span> <span class="cta-arrow" aria-hidden="true">→</span>`;
     }
     if (ctaSecondary) {
       ctaSecondary.textContent = content.hero.secondaryCtaLabel;
