@@ -354,7 +354,7 @@ window.SITE_CONTENT = {
         verdict:
           "Para mí, el mejor smartphone del año 2026. Un sistema de cámaras impresionante, diseño cuidado y ColorOS 17.",
         since: "Uso diario",
-        buyUrl: "https://amzn.eu/d/05WeHYnG",
+        buyUrl: "https://link.amazon/B02t1dqti",
         buyLabel: "Ver en Amazon",
         image: "assets/desk/mesa-movil.jpg",
         imagePosition: "50% 42%",
@@ -367,7 +367,7 @@ window.SITE_CONTENT = {
         verdict:
           "Un portátil de gran formato con una pantalla AMOLED espectacular y una calidad de construcción inmejorable.",
         since: "Uso diario",
-        buyUrl: "https://amzn.eu/d/05WeHYnG",
+        buyUrl: "https://link.amazon/B0g5QCLdh",
         buyLabel: "Ver en Amazon",
         image: "assets/desk/mesa-portatil.jpg",
         imagePosition: "50% 50%",
@@ -380,7 +380,7 @@ window.SITE_CONTENT = {
         verdict:
           "Mi cámara favorita para grabar contenido en vídeo. Compacta, ligera y con una pantalla extraíble que me ha salvado más de una vez.",
         since: "Uso diario",
-        buyUrl: "https://amzn.eu/d/05WeHYnG",
+        buyUrl: "https://link.amazon/B06UsCpxJ",
         buyLabel: "Ver en Amazon",
         image: "assets/desk/mesa-camara.jpg",
         imagePosition: "50% 45%",
@@ -393,7 +393,7 @@ window.SITE_CONTENT = {
         verdict:
           "Mis auriculares true wireless favoritos. Gran calidad de sonido e increíblemente cómodos, además de un diseño original.",
         since: "Uso diario",
-        buyUrl: "https://link.amazon/B0bhaD52z",
+        buyUrl: "https://link.amazon/B07rZYks1",
         buyLabel: "Ver en Amazon",
         image: "assets/desk/mesa-auriculares.jpg",
         imagePosition: "50% 50%",
@@ -402,14 +402,14 @@ window.SITE_CONTENT = {
       {
         id: "mesa-05",
         role: "Reloj",
-        device: "Citizen Eco Drive Titanium",
+        device: "Citizen Eco-Drive Titanium",
         verdict: "Mi reloj favorito de la colección.",
         since: "Uso diario",
-        buyUrl: "https://link.amazon/B0hQkj9mt",
+        buyUrl: "https://link.amazon/B07bCLlxf",
         buyLabel: "Ver en Amazon",
         image: "assets/desk/mesa-reloj.jpg",
         imagePosition: "50% 50%",
-        imageAlt: "Citizen Eco Drive Titanium"
+        imageAlt: "Citizen Eco-Drive Titanium"
       }
     ]
   },
