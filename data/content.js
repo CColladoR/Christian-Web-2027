@@ -207,6 +207,21 @@ window.SITE_CONTENT = {
         imageAlt: "Alerta de ciberseguridad e IA"
       },
       {
+        id: "esp-revolut-pagos-futuro",
+        featured: false,
+        title:
+          "De desafiar a la banca a retar a Apple y Google: así planea Revolut dominar los pagos del futuro",
+        summary:
+          "Charlamos con Álex Codina, General Manager de Acquiring en Revolut, sobre cómo la plataforma se está convirtiendo en una alternativa europea a los servicios de pago habituales.",
+        topic: "Piezas especiales",
+        format: "Artículo",
+        outlet: "Andro4all",
+        date: "08 JUN 2026",
+        url: "https://www.larazon.es/tecnologia-consumo/aplicaciones/desafiar-banca-retar-apple-google-asi-planea-revolut-dominar-pagos-futuro_202606086a266692ddbf36750d46cda1.html",
+        image: "assets/work/esp-revolut-pagos-futuro.jpg",
+        imageAlt: "Álex Codina, General Manager de Acquiring en Revolut"
+      },
+      {
         id: "coc-mg-s9-phev",
         featured: false,
         title: "MG S9 PHEV",
