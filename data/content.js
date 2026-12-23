@@ -402,58 +402,65 @@ window.SITE_CONTENT = {
   collaborations: {
     sectionTitle: "COLABORACIONES",
     lead:
-      "Colaboro con marcas y agencias a través de mis canales personales en Instagram, TikTok y YouTube, de forma independiente a mi labor editorial en Andro4all.",
+      "Abierto a colaboraciones a título personal en mis canales y también a campañas junto a Difoosion (Andro4all y Urban Tecno).",
     editorialNote:
-      "Trabajo únicamente con productos que encajan con lo que pruebo a diario. Toda acción comercial se identifica con transparencia y mantiene mi criterio habitual frente a cámara.",
+      "Ambas vías se gestionan con total claridad: acciones personales en mis redes propias, o proyectos de medio canalizados directamente con el equipo de Difoosion.",
     outlets: [
       {
         name: "Instagram",
-        role: "@ccollado_r",
+        role: "@ccollado_r · A título personal",
         url: "https://www.instagram.com/ccollado_r/",
-        detail: "Reels, carruseles visuales, lifestyle tecnológico y recomendaciones de uso diario."
+        detail: "Reels, carruseles y lifestyle tecnológico en mi perfil personal."
       },
       {
         name: "TikTok",
-        role: "@ccollador",
+        role: "@ccollador · A título personal",
         url: "https://www.tiktok.com/@ccollador",
-        detail: "Vídeos verticales directos sobre móviles, coches, pruebas rápidas y lanzamientos."
+        detail: "Vídeo corto sobre móviles, coches y lanzamientos en mi perfil personal."
       },
       {
         name: "YouTube",
-        role: "@CColladoR",
+        role: "@CColladoR · A título personal",
         url: "https://www.youtube.com/@CColladoR",
-        detail: "Shorts de motor y tecnología, además de vídeo en formato personal."
+        detail: "Shorts de motor y contenido propio en mi canal personal."
+      },
+      {
+        name: "Difoosion",
+        role: "Andro4all · Urban Tecno",
+        url: "",
+        detail:
+          "Si buscas una campaña editorial o comercial en Andro4all o Urban Tecno, escríbeme y lo coordinamos con el equipo."
       }
     ],
     formats: [
       {
         code: "A",
-        title: "Vídeo vertical y publicaciones (Instagram, TikTok y Shorts)",
+        title: "Acciones a título personal",
         description:
-          "Piezas a medida grabadas y editadas por mí, centradas en casos de uso reales del producto sin guiones rígidos."
+          "Piezas de vídeo corto y publicaciones grabadas por mí para mis perfiles de Instagram, TikTok y YouTube."
       },
       {
         code: "B",
-        title: "Lanzamientos y cobertura en canales propios",
+        title: "Campañas con Difoosion",
         description:
-          "Primeras impresiones, pruebas rápidas y piezas desde presentaciones para mis perfiles personales."
+          "Colaboraciones comerciales, branded content o vídeo en Andro4all y Urban Tecno, gestionadas junto a la empresa."
       },
       {
         code: "C",
-        title: "Eventos, mesas redondas y moderación",
+        title: "Eventos y ponencias",
         description:
-          "Participación como ponente o moderador en encuentros de tecnología, motor y consumo."
+          "Charlas, mesas redondas, presentaciones de producto y moderación en encuentros de tecnología y motor."
       }
     ],
     mediaKitNote:
-      "Todas las colaboraciones comerciales se gestionan de forma independiente a Andro4all. Tarifas y disponibilidad bajo solicitud."
+      "Cuéntame qué tenéis en mente y vemos qué vía encaja mejor."
   },
 
   contact: {
     sectionTitle: "CONTACTO",
     headline: "Si tienes una propuesta, escríbeme directo.",
     description:
-      "Para colaboraciones con marcas, envíos de prensa, préstamos de producto o consultas editoriales. Leo y respondo personalmente.",
+      "Para colaboraciones a título personal, campañas con Difoosion (Andro4all y Urban Tecno), envíos de prensa o préstamos de producto. Leo y respondo personalmente.",
     email: "christiancolladoruiz@gmail.com",
     emailIsPlaceholder: false,
     responseNote: "Tiempo habitual de respuesta: menos de 2 horas.",
