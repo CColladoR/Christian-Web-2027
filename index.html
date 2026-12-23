@@ -50,7 +50,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -89,21 +89,27 @@
           </a>
         </li>
         <li>
-          <a href="#colaboraciones" class="rail-link" data-section="colaboraciones">
+          <a href="#wallpapers" class="rail-link" data-section="wallpapers">
             <span class="rail-num">V</span>
+            <span class="rail-label">Wallpapers</span>
+          </a>
+        </li>
+        <li>
+          <a href="#colaboraciones" class="rail-link" data-section="colaboraciones">
+            <span class="rail-num">VI</span>
             <span class="rail-label">Colaboraciones</span>
           </a>
         </li>
         <li>
           <a href="#contacto" class="rail-link" data-section="contacto">
-            <span class="rail-num">VI</span>
+            <span class="rail-num">VII</span>
             <span class="rail-label">Contacto</span>
           </a>
         </li>
       </ol>
     </nav>
 
-    <span class="rail-counter" id="rail-counter" aria-hidden="true">I / VI</span>
+    <span class="rail-counter" id="rail-counter" aria-hidden="true">I / VII</span>
   </aside>
 
   <!-- Barra superior compacta fija (móvil y tablet < 1024px) -->
@@ -157,8 +163,9 @@
         <li><a href="#trabajo" class="mobile-drawer-link" data-section="trabajo"><span>II</span> Trabajo destacado</a></li>
         <li><a href="#cobertura" class="mobile-drawer-link" data-section="cobertura"><span>III</span> Lo que cubro</a></li>
         <li><a href="#mesa" class="mobile-drawer-link" data-section="mesa"><span>IV</span> En mi mesa</a></li>
-        <li><a href="#colaboraciones" class="mobile-drawer-link" data-section="colaboraciones"><span>V</span> Colaboraciones</a></li>
-        <li><a href="#contacto" class="mobile-drawer-link" data-section="contacto"><span>VI</span> Contacto</a></li>
+        <li><a href="#wallpapers" class="mobile-drawer-link" data-section="wallpapers"><span>V</span> Wallpapers</a></li>
+        <li><a href="#colaboraciones" class="mobile-drawer-link" data-section="colaboraciones"><span>VI</span> Colaboraciones</a></li>
+        <li><a href="#contacto" class="mobile-drawer-link" data-section="contacto"><span>VII</span> Contacto</a></li>
       </ol>
     </nav>
   </div>
@@ -318,12 +325,45 @@
         </div>
       </section>
 
-      <!-- V. COLABORACIONES -->
+      <!-- V. WALLPAPERS -->
+      <section id="wallpapers" class="section" aria-labelledby="wallpapers-title">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-roman" aria-hidden="true">V</span>
+            <h2 id="wallpapers-title" class="section-title">WALLPAPERS</h2>
+          </div>
+          <p id="wallpapers-intro" class="section-intro"></p>
+        </div>
+
+        <div class="wallpapers-grid">
+          <div class="wallpapers-catalog">
+            <div class="wallpapers-filters" role="group" aria-label="Filtrar wallpapers por categoría" id="wallpaper-filters"></div>
+            <p class="sr-only" id="wallpapers-status" aria-live="polite"></p>
+
+            <div class="carousel-bar" data-carousel-for="wallpapers-list" aria-label="Controles de carrusel de wallpapers">
+              <span class="carousel-meta">
+                <strong class="carousel-counter">01 / 12</strong>
+                <span class="carousel-hint">DESLIZA</span>
+              </span>
+              <div class="carousel-actions">
+                <button type="button" class="carousel-btn" data-carousel-dir="prev" aria-label="Fondo anterior">←</button>
+                <button type="button" class="carousel-btn" data-carousel-dir="next" aria-label="Siguiente fondo">→</button>
+              </div>
+            </div>
+
+            <ol id="wallpapers-list" class="wallpapers-list"></ol>
+          </div>
+
+          <aside class="wallpaper-stage" id="wallpaper-stage" aria-live="polite" aria-label="Vista previa en pantalla de bloqueo"></aside>
+        </div>
+      </section>
+
+      <!-- VI. COLABORACIONES -->
       <section id="colaboraciones" class="section" aria-labelledby="collab-title">
         <div class="collab-grid">
           <div class="collab-left">
             <div class="section-head-left">
-              <span class="section-roman" aria-hidden="true">V</span>
+              <span class="section-roman" aria-hidden="true">VI</span>
               <h2 id="collab-title" class="section-title">COLABORACIONES</h2>
             </div>
 
@@ -344,12 +384,12 @@
         </div>
       </section>
 
-      <!-- VI. CONTACTO -->
+      <!-- VII. CONTACTO -->
       <section id="contacto" class="section section--contact" aria-labelledby="contact-title">
         <div class="contact-grid">
           <div class="contact-main">
             <div class="section-head-left">
-              <span class="section-roman" aria-hidden="true">VI</span>
+              <span class="section-roman" aria-hidden="true">VII</span>
               <h2 id="contact-title" class="section-title">CONTACTO</h2>
             </div>
 
@@ -391,7 +431,21 @@
     </footer>
   </div>
 
-  <script src="data/content.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <!-- Lightbox a pantalla completa para Wallpapers -->
+  <div id="wallpaper-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Vista completa del fondo de pantalla" hidden>
+    <div class="lightbox-bar">
+      <span id="lightbox-caption" class="mono-meta"></span>
+      <div class="lightbox-actions">
+        <a id="lightbox-download" href="#" download class="action-solid">Descargar original ↓</a>
+        <button type="button" id="lightbox-close" class="control-btn">Cerrar ×</button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" class="lightbox-img" />
+    </div>
+  </div>
+
+  <script src="data/content.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

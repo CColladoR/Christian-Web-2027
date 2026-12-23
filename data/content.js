@@ -414,6 +414,159 @@ window.SITE_CONTENT = {
     ]
   },
 
+  wallpapers: {
+    sectionTitle: "WALLPAPERS",
+    intro:
+      "Selección de fotografías propias listas para usar como fondo en el móvil. Pruébalos en la pantalla de bloqueo y descarga el archivo original sin compresión.",
+    categories: ["Todos", "Paisaje", "Monocromo", "Naturaleza", "Urbano"],
+    items: [
+      {
+        id: "wall-01",
+        number: "01",
+        title: "Horizonte azul",
+        category: "Paisaje",
+        resolution: "1500 × 2000 px",
+        size: "61 KB",
+        clockTone: "light",
+        thumb: "assets/wallpapers/thumbs/wall-01.jpg",
+        full: "assets/wallpapers/full/wall-01.jpg",
+        filename: "christian-collado-01-horizonte-azul.jpg"
+      },
+      {
+        id: "wall-02",
+        number: "02",
+        title: "Costa dorada",
+        category: "Paisaje",
+        resolution: "1404 × 2000 px",
+        size: "350 KB",
+        clockTone: "light",
+        thumb: "assets/wallpapers/thumbs/wall-02.jpg",
+        full: "assets/wallpapers/full/wall-02.jpg",
+        filename: "christian-collado-02-costa-dorada.jpg"
+      },
+      {
+        id: "wall-03",
+        number: "03",
+        title: "Cumbre nevada",
+        category: "Paisaje",
+        resolution: "1500 × 2000 px",
+        size: "434 KB",
+        clockTone: "dark",
+        thumb: "assets/wallpapers/thumbs/wall-03.jpg",
+        full: "assets/wallpapers/full/wall-03.jpg",
+        filename: "christian-collado-03-cumbre-nevada.jpg"
+      },
+      {
+        id: "wall-04",
+        number: "04",
+        title: "Oleaje oscuro",
+        category: "Paisaje",
+        resolution: "1503 × 2000 px",
+        size: "637 KB",
+        clockTone: "light",
+        thumb: "assets/wallpapers/thumbs/wall-04.jpg",
+        full: "assets/wallpapers/full/wall-04.jpg",
+        filename: "christian-collado-04-oleaje-oscuro.jpg"
+      },
+      {
+        id: "wall-05",
+        number: "05",
+        title: "Minibús en Hong Kong",
+        category: "Urbano",
+        resolution: "1503 × 2000 px",
+        size: "602 KB",
+        clockTone: "light",
+        thumb: "assets/wallpapers/thumbs/wall-05.jpg",
+        full: "assets/wallpapers/full/wall-05.jpg",
+        filename: "christian-collado-05-minibus-hong-kong.jpg"
+      },
+      {
+        id: "wall-06",
+        number: "06",
+        title: "Última luz en montaña",
+        category: "Paisaje",
+        resolution: "1500 × 2000 px",
+        size: "518 KB",
+        clockTone: "dark",
+        thumb: "assets/wallpapers/thumbs/wall-06.jpg",
+        full: "assets/wallpapers/full/wall-06.jpg",
+        filename: "christian-collado-06-ultima-luz-montana.jpg"
+      },
+      {
+        id: "wall-07",
+        number: "07",
+        title: "Espuma y arena",
+        category: "Monocromo",
+        resolution: "1500 × 2000 px",
+        size: "1,4 MB",
+        clockTone: "light",
+        thumb: "assets/wallpapers/thumbs/wall-07.jpg",
+        full: "assets/wallpapers/full/wall-07.jpg",
+        filename: "christian-collado-07-espuma-arena.jpg"
+      },
+      {
+        id: "wall-08",
+        number: "08",
+        title: "Hojas tropicales",
+        category: "Naturaleza",
+        resolution: "1500 × 2000 px",
+        size: "430 KB",
+        clockTone: "light",
+        thumb: "assets/wallpapers/thumbs/wall-08.jpg",
+        full: "assets/wallpapers/full/wall-08.jpg",
+        filename: "christian-collado-08-hojas-tropicales.jpg"
+      },
+      {
+        id: "wall-09",
+        number: "09",
+        title: "Ave del paraíso",
+        category: "Naturaleza",
+        resolution: "1500 × 2000 px",
+        size: "568 KB",
+        clockTone: "light",
+        thumb: "assets/wallpapers/thumbs/wall-09.jpg",
+        full: "assets/wallpapers/full/wall-09.jpg",
+        filename: "christian-collado-09-ave-del-paraiso.jpg"
+      },
+      {
+        id: "wall-10",
+        number: "10",
+        title: "Ferrari en rojo",
+        category: "Urbano",
+        resolution: "1500 × 2000 px",
+        size: "542 KB",
+        clockTone: "light",
+        thumb: "assets/wallpapers/thumbs/wall-10.jpg",
+        full: "assets/wallpapers/full/wall-10.jpg",
+        filename: "christian-collado-10-ferrari-rojo.jpg"
+      },
+      {
+        id: "wall-11",
+        number: "11",
+        title: "Islote en blanco y negro",
+        category: "Monocromo",
+        resolution: "1500 × 2000 px",
+        size: "1,0 MB",
+        clockTone: "dark",
+        thumb: "assets/wallpapers/thumbs/wall-11.jpg",
+        full: "assets/wallpapers/full/wall-11.jpg",
+        filename: "christian-collado-11-islote-bn.jpg"
+      },
+      {
+        id: "wall-12",
+        number: "12",
+        title: "Arena negra",
+        category: "Monocromo",
+        resolution: "1500 × 2000 px",
+        size: "1,2 MB",
+        clockTone: "light",
+        thumb: "assets/wallpapers/thumbs/wall-12.jpg",
+        full: "assets/wallpapers/full/wall-12.jpg",
+        filename: "christian-collado-12-arena-negra.jpg"
+      }
+    ]
+  },
+
   collaborations: {
     sectionTitle: "COLABORACIONES",
     lead:

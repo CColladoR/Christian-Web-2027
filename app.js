@@ -9,8 +9,9 @@
     { id: "trabajo", roman: "II", label: "TRABAJO DESTACADO" },
     { id: "cobertura", roman: "III", label: "LO QUE CUBRO" },
     { id: "mesa", roman: "IV", label: "EN MI MESA" },
-    { id: "colaboraciones", roman: "V", label: "COLABORACIONES" },
-    { id: "contacto", roman: "VI", label: "CONTACTO" }
+    { id: "wallpapers", roman: "V", label: "WALLPAPERS" },
+    { id: "colaboraciones", roman: "VI", label: "COLABORACIONES" },
+    { id: "contacto", roman: "VII", label: "CONTACTO" }
   ];
 
   const state = {
@@ -19,6 +20,14 @@
     showAllWork: false,
     isMobile: window.innerWidth < 768,
     selectedDeskId: content.desk.items[0] ? content.desk.items[0].id : null,
+    wallpaperCategory: "Todos",
+    selectedWallpaperId:
+      content.wallpapers && content.wallpapers.items[0] ? content.wallpapers.items[0].id : null,
+    wallpaperClockTone:
+      content.wallpapers && content.wallpapers.items[0]
+        ? content.wallpapers.items[0].clockTone
+        : "light",
+    wallpaperNotifications: false,
     fastRead: false
   };
 
@@ -567,7 +576,292 @@
   }
 
   /* ========================================================================
-     5. COLABORACIONES
+     5. WALLPAPERS (HOJA DE CONTACTOS + PANTALLA DE BLOQUEO + LIGHTBOX)
+     ======================================================================== */
+  function getLockscreenTimeParts() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    const days = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+    const months = [
+      "enero", "febrero", "marzo", "abril", "mayo", "junio",
+      "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+    ];
+    return {
+      time: `${hh}:${mm}`,
+      date: `${days[now.getDay()]}, ${now.getDate()} de ${months[now.getMonth()]}`
+    };
+  }
+
+  function openWallpaperLightbox(item) {
+    const modal = document.getElementById("wallpaper-lightbox");
+    const img = document.getElementById("lightbox-img");
+    const caption = document.getElementById("lightbox-caption");
+    const dl = document.getElementById("lightbox-download");
+    if (!modal || !img || !item) return;
+
+    img.src = item.full;
+    img.alt = item.title;
+    if (caption) {
+      caption.textContent = `${item.number} · ${item.title} · ${item.resolution} · ${item.size}`;
+    }
+    if (dl) {
+      dl.href = item.full;
+      dl.setAttribute("download", item.filename);
+    }
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    const closeBtn = document.getElementById("lightbox-close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeWallpaperLightbox() {
+    const modal = document.getElementById("wallpaper-lightbox");
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function renderWallpaperStage() {
+    const stageEl = document.getElementById("wallpaper-stage");
+    if (!stageEl || !content.wallpapers) return;
+
+    const item =
+      content.wallpapers.items.find((w) => w.id === state.selectedWallpaperId) ||
+      content.wallpapers.items[0];
+    if (!item) return;
+
+    const clock = getLockscreenTimeParts();
+    const toneClass = state.wallpaperClockTone === "dark" ? "is-clock-dark" : "is-clock-light";
+
+    const notificationsHtml = state.wallpaperNotifications
+      ? `
+        <div class="phone-notifs" aria-hidden="true">
+          <div class="phone-notif">
+            <span class="phone-notif-app">ANDRO4ALL</span>
+            <span class="phone-notif-text">Nuevo análisis publicado · Hace 4 min</span>
+          </div>
+          <div class="phone-notif">
+            <span class="phone-notif-app">MENSAJE</span>
+            <span class="phone-notif-text">¿Qué tal la cámara de noche?</span>
+          </div>
+        </div>
+      `
+      : "";
+
+    stageEl.innerHTML = `
+      <div class="wallpaper-stage-card">
+        <div class="phone-stage-frame">
+          <div class="phone-mockup ${toneClass}">
+            <img
+              src="${escapeHTML(item.full)}"
+              alt="Vista previa de ${escapeHTML(item.title)} en pantalla de bloqueo"
+              class="phone-bg-img"
+            />
+            <div class="phone-island" aria-hidden="true"></div>
+            <div class="phone-lock-ui">
+              <div class="phone-date" data-lock-date>${escapeHTML(clock.date)}</div>
+              <div class="phone-time" data-lock-time>${escapeHTML(clock.time)}</div>
+            </div>
+            ${notificationsHtml}
+            <div class="phone-home-bar" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="wallpaper-stage-meta">
+          <div class="wallpaper-stage-top">
+            <span class="mono-meta">${escapeHTML(item.number)} / ${formatPad(content.wallpapers.items.length)} · ${escapeHTML(item.category)}</span>
+            <span class="mono-meta">${escapeHTML(item.resolution)} · ${escapeHTML(item.size)}</span>
+          </div>
+          <h3 class="wallpaper-stage-title">${escapeHTML(item.title)}</h3>
+
+          <div class="wallpaper-toggles">
+            <button
+              type="button"
+              class="control-btn"
+              id="wp-toggle-clock"
+              aria-pressed="${state.wallpaperClockTone === "dark" ? "true" : "false"}"
+            >
+              Reloj: ${state.wallpaperClockTone === "dark" ? "Oscuro" : "Claro"}
+            </button>
+            <button
+              type="button"
+              class="control-btn"
+              id="wp-toggle-notifs"
+              aria-pressed="${state.wallpaperNotifications ? "true" : "false"}"
+            >
+              ${state.wallpaperNotifications ? "Notificaciones: ON" : "Simular avisos"}
+            </button>
+          </div>
+
+          <div class="wallpaper-stage-actions">
+            <a
+              href="${escapeHTML(item.full)}"
+              download="${escapeHTML(item.filename)}"
+              class="action-solid"
+            >
+              Descargar original ↓
+            </a>
+            <button type="button" id="wp-open-lightbox" class="link-secondary">
+              Ver completo
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const clockBtn = document.getElementById("wp-toggle-clock");
+    if (clockBtn) {
+      clockBtn.addEventListener("click", () => {
+        state.wallpaperClockTone = state.wallpaperClockTone === "dark" ? "light" : "dark";
+        renderWallpaperStage();
+      });
+    }
+
+    const notifsBtn = document.getElementById("wp-toggle-notifs");
+    if (notifsBtn) {
+      notifsBtn.addEventListener("click", () => {
+        state.wallpaperNotifications = !state.wallpaperNotifications;
+        renderWallpaperStage();
+      });
+    }
+
+    const fullBtn = document.getElementById("wp-open-lightbox");
+    if (fullBtn) {
+      fullBtn.addEventListener("click", () => openWallpaperLightbox(item));
+    }
+  }
+
+  function renderWallpaperFilters() {
+    const filterBox = document.getElementById("wallpaper-filters");
+    const introEl = document.getElementById("wallpapers-intro");
+    if (!content.wallpapers) return;
+    if (introEl) introEl.textContent = content.wallpapers.intro;
+    if (!filterBox) return;
+
+    filterBox.innerHTML = content.wallpapers.categories
+      .map((cat) => {
+        const count =
+          cat === "Todos"
+            ? content.wallpapers.items.length
+            : content.wallpapers.items.filter((i) => i.category === cat).length;
+        return `
+          <button
+            type="button"
+            class="filter-btn"
+            data-wp-cat="${escapeHTML(cat)}"
+            aria-pressed="${state.wallpaperCategory === cat ? "true" : "false"}"
+          >
+            ${escapeHTML(cat)} <span class="filter-count">${count}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    filterBox.querySelectorAll("[data-wp-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.wallpaperCategory = btn.getAttribute("data-wp-cat");
+        renderWallpaperFilters();
+        renderWallpapersList();
+      });
+    });
+  }
+
+  function renderWallpapersList() {
+    const listEl = document.getElementById("wallpapers-list");
+    const statusEl = document.getElementById("wallpapers-status");
+    if (!listEl || !content.wallpapers) return;
+
+    const filtered = content.wallpapers.items.filter(
+      (item) => state.wallpaperCategory === "Todos" || item.category === state.wallpaperCategory
+    );
+
+    if (!filtered.some((i) => i.id === state.selectedWallpaperId) && filtered[0]) {
+      state.selectedWallpaperId = filtered[0].id;
+      state.wallpaperClockTone = filtered[0].clockTone;
+    }
+
+    if (statusEl) {
+      statusEl.textContent = `Mostrando ${filtered.length} fondos en ${state.wallpaperCategory}.`;
+    }
+
+    listEl.innerHTML = filtered
+      .map((item) => {
+        const selected = item.id === state.selectedWallpaperId;
+        return `
+          <li class="wp-tile ${selected ? "is-selected" : ""}">
+            <button
+              type="button"
+              class="wp-tile-btn"
+              data-wp-select="${escapeHTML(item.id)}"
+              aria-pressed="${selected ? "true" : "false"}"
+              aria-label="Previsualizar fondo ${escapeHTML(item.number)}: ${escapeHTML(item.title)}"
+            >
+              <span class="wp-thumb-wrap">
+                <img
+                  src="${escapeHTML(item.thumb)}"
+                  alt="${escapeHTML(item.title)}"
+                  class="wp-thumb-img"
+                  loading="lazy"
+                />
+              </span>
+              <span class="wp-tile-meta">
+                <span class="wp-tile-num">${escapeHTML(item.number)}</span>
+                <span class="wp-tile-title">${escapeHTML(item.title)}</span>
+              </span>
+            </button>
+          </li>
+        `;
+      })
+      .join("");
+
+    listEl.querySelectorAll("[data-wp-select]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-wp-select");
+        const found = content.wallpapers.items.find((i) => i.id === id);
+        if (!found) return;
+        state.selectedWallpaperId = found.id;
+        state.wallpaperClockTone = found.clockTone;
+
+        listEl.querySelectorAll(".wp-tile").forEach((tile) => {
+          const b = tile.querySelector("[data-wp-select]");
+          const isMatch = b && b.getAttribute("data-wp-select") === id;
+          tile.classList.toggle("is-selected", Boolean(isMatch));
+          if (b) b.setAttribute("aria-pressed", isMatch ? "true" : "false");
+        });
+        renderWallpaperStage();
+      });
+    });
+
+    renderWallpaperStage();
+    refreshCarousel("wallpapers-list", true);
+  }
+
+  function setupWallpaperLightboxAndClock() {
+    const closeBtn = document.getElementById("lightbox-close");
+    const modal = document.getElementById("wallpaper-lightbox");
+    if (closeBtn) closeBtn.addEventListener("click", closeWallpaperLightbox);
+    if (modal) {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal || e.target.classList.contains("lightbox-stage")) {
+          closeWallpaperLightbox();
+        }
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeWallpaperLightbox();
+    });
+
+    // Actualiza la hora del simulador de pantalla de bloqueo cada 30 s
+    setInterval(() => {
+      const clock = getLockscreenTimeParts();
+      document.querySelectorAll("[data-lock-time]").forEach((el) => (el.textContent = clock.time));
+      document.querySelectorAll("[data-lock-date]").forEach((el) => (el.textContent = clock.date));
+    }, 30000);
+  }
+
+  /* ========================================================================
+     6. COLABORACIONES
      ======================================================================== */
   function renderCollaborations() {
     const leadEl = document.getElementById("collab-lead");
@@ -804,7 +1098,7 @@
         }
       });
 
-      if (railCounter) railCounter.textContent = `${meta.roman} / VI`;
+      if (railCounter) railCounter.textContent = `${meta.roman} / VII`;
       if (mobileActiveLabel) mobileActiveLabel.textContent = `${meta.roman} · ${meta.label}`;
     }
 
@@ -975,6 +1269,9 @@
   renderWorkItems();
   renderCoverage();
   renderDesk();
+  renderWallpaperFilters();
+  renderWallpapersList();
+  setupWallpaperLightboxAndClock();
   renderCollaborations();
   renderContact();
   setupGlobalControls();
