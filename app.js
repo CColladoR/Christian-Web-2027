@@ -17,9 +17,12 @@
     topic: "Todos",
     format: "Todos",
     showAllWork: false,
+    isMobile: window.innerWidth < 768,
     selectedDeskId: content.desk.items[0] ? content.desk.items[0].id : null,
     fastRead: false
   };
+
+  const carouselControllers = {};
 
   function escapeHTML(str) {
     return String(str || "")
@@ -226,10 +229,10 @@
   }
 
   function renderWorkItems() {
-    const featuredBox = document.getElementById("work-featured");
     const listBox = document.getElementById("work-list");
+    const moreWrap = document.getElementById("work-more-wrap");
     const statusEl = document.getElementById("work-status");
-    if (!featuredBox || !listBox) return;
+    if (!listBox) return;
 
     const filtered = content.work.items.filter((item) => {
       const okTopic = state.topic === "Todos" || item.topic === state.topic;
@@ -242,15 +245,17 @@
     }
 
     if (filtered.length === 0) {
-      featuredBox.innerHTML = "";
       listBox.innerHTML = `<li class="empty-state">No hay piezas con esa combinación de tema y formato todavía.</li>`;
+      if (moreWrap) moreWrap.innerHTML = "";
+      refreshCarousel("work-list", true);
       return;
     }
 
     const isUnfiltered = state.topic === "Todos" && state.format === "Todos";
     const limit = content.work.initialVisibleCount || 7;
+    const isMobileView = window.innerWidth < 768;
     const visibleItems =
-      isUnfiltered && !state.showAllWork && filtered.length > limit
+      !isMobileView && isUnfiltered && !state.showAllWork && filtered.length > limit
         ? filtered.slice(0, limit)
         : filtered;
 
@@ -259,48 +264,50 @@
     const leadActionLabel = getActionLabel(lead.format, false);
     const hasLeadPhoto = Boolean(lead.image);
 
-    featuredBox.innerHTML = `
-      <article class="work-lead-piece ${hasLeadPhoto ? "" : "work-lead-piece--typographic"}">
-        ${
-          hasLeadPhoto
-            ? `
-          <div>
-            ${renderPhotoBox({
-              image: lead.image,
-              alt: lead.imageAlt,
-              ratioClass: "photo-box--landscape"
-            })}
-          </div>
-        `
-            : ""
-        }
+    const leadHtml = `
+      <li class="work-item work-item--lead ${hasLeadPhoto ? "" : "work-lead-piece--typographic"}">
+        <article class="work-lead-piece ${hasLeadPhoto ? "" : "work-lead-piece--typographic"}">
+          ${
+            hasLeadPhoto
+              ? `
+            <div class="work-lead-media">
+              ${renderPhotoBox({
+                image: lead.image,
+                alt: lead.imageAlt,
+                ratioClass: "photo-box--landscape"
+              })}
+            </div>
+          `
+              : ""
+          }
 
-        <div class="work-lead-body">
-          <div>
-            <p class="work-meta-line">
-              ${formatMetaParts(lead)
-                .map((p) => escapeHTML(p))
-                .join('<span class="accent-sep">/</span>')}
-            </p>
-            <h3 class="work-lead-title">
-              <a href="${escapeHTML(lead.url)}" ${leadExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}>
-                ${escapeHTML(lead.title)}
+          <div class="work-lead-body">
+            <div>
+              <p class="work-meta-line">
+                ${formatMetaParts(lead)
+                  .map((p) => escapeHTML(p))
+                  .join('<span class="accent-sep">/</span>')}
+              </p>
+              <h3 class="work-lead-title">
+                <a href="${escapeHTML(lead.url)}" ${leadExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+                  ${escapeHTML(lead.title)}
+                </a>
+              </h3>
+              <p class="work-lead-summary fast-dim">${escapeHTML(lead.summary)}</p>
+            </div>
+
+            <div class="work-lead-cta">
+              <a
+                href="${escapeHTML(lead.url)}"
+                class="link-primary"
+                ${leadExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}
+              >
+                ${leadActionLabel}
               </a>
-            </h3>
-            <p class="work-lead-summary fast-dim">${escapeHTML(lead.summary)}</p>
+            </div>
           </div>
-
-          <div>
-            <a
-              href="${escapeHTML(lead.url)}"
-              class="link-primary"
-              ${leadExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}
-            >
-              ${leadActionLabel}
-            </a>
-          </div>
-        </div>
-      </article>
+        </article>
+      </li>
     `;
 
     const rowsHtml = rest
@@ -312,7 +319,7 @@
           .filter((v) => v && v.toUpperCase() !== String(item.outlet || "").toUpperCase())
           .filter((v, idx, arr) => arr.findIndex((x) => x.toUpperCase() === v.toUpperCase()) === idx);
         return `
-          <li class="work-row ${hasThumb ? "work-row--with-thumb" : ""}">
+          <li class="work-item work-row ${hasThumb ? "work-row--with-thumb" : ""}">
             <div class="work-row-meta">
               <strong>${escapeHTML(item.outlet)}</strong><br />
               ${escapeHTML(subMeta.join(" · "))}
@@ -354,10 +361,11 @@
       })
       .join("");
 
-    const moreButtonHtml =
-      isUnfiltered && filtered.length > limit
-        ? `
-        <li class="work-more-row">
+    listBox.innerHTML = leadHtml + rowsHtml;
+
+    if (moreWrap) {
+      if (!isMobileView && isUnfiltered && filtered.length > limit) {
+        moreWrap.innerHTML = `
           <button type="button" id="toggle-all-work-btn" class="control-btn">
             ${
               state.showAllWork
@@ -365,19 +373,20 @@
                 : `Ver todas las piezas (${filtered.length}) ↓`
             }
           </button>
-        </li>
-      `
-        : "";
-
-    listBox.innerHTML = rowsHtml + moreButtonHtml;
-
-    const toggleBtn = document.getElementById("toggle-all-work-btn");
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", () => {
-        state.showAllWork = !state.showAllWork;
-        renderWorkItems();
-      });
+        `;
+        const toggleBtn = document.getElementById("toggle-all-work-btn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            state.showAllWork = !state.showAllWork;
+            renderWorkItems();
+          });
+        }
+      } else {
+        moreWrap.innerHTML = "";
+      }
     }
+
+    refreshCarousel("work-list", true);
   }
 
   /* ========================================================================
@@ -502,22 +511,6 @@
                 title: item.device,
                 hint: "Añade tu foto real en assets/desk/ y enlázala en data/content.js"
               })}
-              ${
-                item.buyUrl
-                  ? `
-                <div>
-                  <a
-                    href="${escapeHTML(item.buyUrl)}"
-                    class="link-primary"
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                  >
-                    ${escapeHTML(item.buyLabel || "Ver en Amazon")} ↗
-                  </a>
-                </div>
-              `
-                  : ""
-              }
             </div>
           </div>
         `;
@@ -865,6 +858,116 @@
   }
 
   /* ========================================================================
+     CARRUSELES HORIZONTALES EN MÓVIL (< 768px)
+     ======================================================================== */
+  function formatPad(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function refreshCarousel(listId, resetScroll) {
+    const ctrl = carouselControllers[listId];
+    if (!ctrl) return;
+    if (resetScroll && ctrl.track) {
+      ctrl.track.scrollLeft = 0;
+    }
+    ctrl.update();
+  }
+
+  function setupMobileCarousels() {
+    document.querySelectorAll(".carousel-bar[data-carousel-for]").forEach((bar) => {
+      const listId = bar.getAttribute("data-carousel-for");
+      const track = document.getElementById(listId);
+      const counterEl = bar.querySelector(".carousel-counter");
+      const prevBtn = bar.querySelector('[data-carousel-dir="prev"]');
+      const nextBtn = bar.querySelector('[data-carousel-dir="next"]');
+      if (!track) return;
+
+      function getSlides() {
+        return Array.from(track.children).filter((el) => !el.classList.contains("empty-state"));
+      }
+
+      function getActiveIndex(slides) {
+        if (slides.length <= 1) return 0;
+        const padLeft = parseFloat(window.getComputedStyle(track).paddingLeft) || 0;
+        const refLeft = track.scrollLeft + padLeft + 8;
+        let closest = 0;
+        let minDist = Infinity;
+        slides.forEach((slide, idx) => {
+          const dist = Math.abs(slide.offsetLeft - refLeft);
+          if (dist < minDist) {
+            minDist = dist;
+            closest = idx;
+          }
+        });
+        // Si estamos pegados al final del carrusel, marcar la última slide
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 8) {
+          return slides.length - 1;
+        }
+        return closest;
+      }
+
+      function update() {
+        const slides = getSlides();
+        const total = slides.length;
+        bar.hidden = total <= 1;
+        if (total <= 1) return;
+
+        const idx = getActiveIndex(slides);
+        if (counterEl) {
+          counterEl.textContent = `${formatPad(idx + 1)} / ${formatPad(total)}`;
+        }
+        if (prevBtn) prevBtn.disabled = idx <= 0;
+        if (nextBtn) nextBtn.disabled = idx >= total - 1;
+      }
+
+      function step(delta) {
+        const slides = getSlides();
+        if (slides.length <= 1) return;
+        const current = getActiveIndex(slides);
+        const targetIdx = Math.max(0, Math.min(slides.length - 1, current + delta));
+        const target = slides[targetIdx];
+        if (!target) return;
+        const padLeft = parseFloat(window.getComputedStyle(track).paddingLeft) || 0;
+        track.scrollTo({
+          left: Math.max(0, target.offsetLeft - padLeft),
+          behavior: "smooth"
+        });
+      }
+
+      let rafPending = false;
+      track.addEventListener(
+        "scroll",
+        () => {
+          if (!rafPending) {
+            rafPending = true;
+            window.requestAnimationFrame(() => {
+              rafPending = false;
+              update();
+            });
+          }
+        },
+        { passive: true }
+      );
+
+      if (prevBtn) prevBtn.addEventListener("click", () => step(-1));
+      if (nextBtn) nextBtn.addEventListener("click", () => step(1));
+
+      carouselControllers[listId] = { track, update };
+      update();
+    });
+
+    // Al cruzar el breakpoint móvil/escritorio, re-renderizar Trabajo destacado
+    window.addEventListener("resize", () => {
+      const nowMobile = window.innerWidth < 768;
+      if (nowMobile !== state.isMobile) {
+        state.isMobile = nowMobile;
+        renderWorkItems();
+      }
+      Object.keys(carouselControllers).forEach((id) => refreshCarousel(id, false));
+    });
+  }
+
+  /* ========================================================================
      ARRANQUE
      ======================================================================== */
   renderChromeAndHero();
@@ -876,4 +979,5 @@
   renderContact();
   setupGlobalControls();
   setupSectionTracking();
+  setupMobileCarousels();
 })();

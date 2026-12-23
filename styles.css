@@ -789,8 +789,268 @@ dd {
   color: var(--accent);
 }
 
-.work-more-row {
+.work-more-wrap {
   padding-top: 28px;
+}
+
+.work-more-wrap:empty {
+  display: none;
+}
+
+/* ==========================================================================
+   CONTROLES DE CARRUSEL MÓVIL (< 768px)
+   ========================================================================== */
+.carousel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.carousel-bar[hidden] {
+  display: none;
+}
+
+.carousel-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.carousel-counter {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.carousel-hint {
+  color: var(--accent);
+}
+
+.carousel-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.carousel-btn {
+  width: 34px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  transition: border-color 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+
+.carousel-btn:hover:not(:disabled) {
+  border-color: var(--fg);
+  color: var(--accent);
+}
+
+.carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 767px) {
+  /* Pistas de carrusel horizontal con scroll-snap (sangre lateral limpia) */
+  .work-list,
+  .coverage-list,
+  .desk-list {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    margin-inline: -20px;
+    padding: 4px 20px 10px;
+    scroll-padding-inline: 20px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-top: 0;
+  }
+
+  .work-list::-webkit-scrollbar,
+  .coverage-list::-webkit-scrollbar,
+  .desk-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Slides de Trabajo destacado */
+  .work-item {
+    flex: 0 0 84%;
+    max-width: 340px;
+    scroll-snap-align: start;
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--fg);
+    background-color: var(--bg);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .work-item--lead .work-lead-piece {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    height: 100%;
+  }
+
+  .work-item--lead.work-lead-piece--typographic,
+  .work-item--lead .work-lead-piece--typographic {
+    border-left: 1px solid var(--line);
+    padding: 16px;
+  }
+
+  .work-item--lead .work-lead-piece--typographic {
+    border: 0;
+    padding: 0;
+  }
+
+  .work-item--lead .work-lead-body {
+    flex: 1;
+    gap: 16px;
+  }
+
+  .work-item--lead .work-lead-title {
+    font-size: 1.65rem;
+    line-height: 1.02;
+  }
+
+  .work-item--lead .work-lead-summary {
+    font-size: 0.94rem;
+    margin-top: 8px;
+  }
+
+  .work-item.work-row {
+    grid-template-columns: none;
+    align-items: stretch;
+  }
+
+  .work-item.work-row .work-row-content {
+    display: contents;
+  }
+
+  .work-item.work-row .work-thumb-link {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    order: 1;
+  }
+
+  .work-item.work-row .work-row-meta {
+    order: 2;
+  }
+
+  .work-item.work-row .work-row-text {
+    order: 3;
+    flex: 1;
+  }
+
+  .work-item.work-row .work-row-title {
+    font-size: 1.55rem;
+    line-height: 1.04;
+  }
+
+  .work-item.work-row .work-row-summary {
+    font-size: 0.94rem;
+  }
+
+  .work-item.work-row .work-row-link {
+    order: 4;
+    margin-top: auto;
+    align-self: flex-start;
+  }
+
+  /* Slides de Lo que cubro */
+  .coverage-item {
+    flex: 0 0 84%;
+    max-width: 340px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--fg);
+    background-color: var(--bg);
+    padding: 20px 18px;
+  }
+
+  .coverage-item > div {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .coverage-focus {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Slides de En mi mesa (foto siempre visible arriba + opinión + enlace Amazon) */
+  .desk-item {
+    flex: 0 0 84%;
+    max-width: 340px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--fg);
+    background-color: var(--bg);
+    padding: 16px;
+  }
+
+  .desk-mobile-detail {
+    display: block !important;
+    order: -1;
+    padding-bottom: 14px;
+  }
+
+  .desk-row-shell {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .desk-trigger {
+    grid-template-columns: 1fr;
+    cursor: default;
+  }
+
+  .desk-indicator {
+    display: none;
+  }
+
+  .desk-item.is-selected .desk-device {
+    color: var(--fg);
+  }
+
+  .desk-verdict-inline {
+    font-size: 0.94rem;
+  }
+
+  .desk-buy-link {
+    margin-top: auto;
+    padding-top: 14px;
+    align-self: flex-start;
+  }
 }
 
 .empty-state {
@@ -805,8 +1065,13 @@ dd {
    ========================================================================== */
 .coverage-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 36px;
+}
+
+.coverage-aside,
+.coverage-list-wrap {
+  min-width: 0;
 }
 
 .coverage-note {
@@ -865,9 +1130,14 @@ dd {
    ========================================================================== */
 .desk-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
   align-items: start;
+}
+
+.desk-list-wrap,
+.desk-preview {
+  min-width: 0;
 }
 
 .desk-list {
@@ -1268,6 +1538,14 @@ dd {
 
   .hero-figure {
     justify-self: end;
+  }
+
+  .carousel-bar {
+    display: none;
+  }
+
+  .work-item--lead {
+    list-style: none;
   }
 
   .work-lead-piece {
