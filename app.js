@@ -1517,6 +1517,184 @@
   }
 
   /* ========================================================================
+     EFECTO DE NIEVE NAVIDEÑA (SOLO MODO OSCURO, HASTA EL 6 DE ENERO DE 2027)
+     ======================================================================== */
+  function setupHolidaySnow() {
+    // Desaparece automáticamente a partir del 7 de enero de 2027 a las 00:00
+    const SNOW_EXPIRY = new Date(2027, 0, 7, 0, 0, 0).getTime();
+    if (Date.now() >= SNOW_EXPIRY) return;
+
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const canvas = document.createElement("canvas");
+    canvas.className = "snow-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let flakes = [];
+    let rafId = null;
+    let lastTime = 0;
+    let windPhase = 0;
+
+    function createFlake(randomY) {
+      // 3 planos de profundidad: 0 fondo, 1 medio, 2 primer plano desenfocado
+      const r = Math.random();
+      const layer = r < 0.55 ? 0 : r < 0.87 ? 1 : 2;
+      const radius =
+        layer === 0
+          ? 0.7 + Math.random() * 0.7
+          : layer === 1
+            ? 1.4 + Math.random() * 0.9
+            : 2.4 + Math.random() * 1.4;
+      const speedY =
+        layer === 0
+          ? 14 + Math.random() * 12
+          : layer === 1
+            ? 28 + Math.random() * 18
+            : 44 + Math.random() * 22;
+      const opacity =
+        layer === 0
+          ? 0.16 + Math.random() * 0.16
+          : layer === 1
+            ? 0.3 + Math.random() * 0.22
+            : 0.42 + Math.random() * 0.22;
+
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -radius * 3,
+        radius,
+        speedY,
+        driftAmp: (layer + 1) * (4 + Math.random() * 6),
+        driftFreq: 0.35 + Math.random() * 0.55,
+        phase: Math.random() * Math.PI * 2,
+        opacity,
+        soft: layer === 2
+      };
+    }
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const targetCount = width < 640 ? 46 : width < 1100 ? 68 : 86;
+      if (flakes.length === 0) {
+        flakes = Array.from({ length: targetCount }, () => createFlake(true));
+      } else if (flakes.length < targetCount) {
+        while (flakes.length < targetCount) flakes.push(createFlake(true));
+      } else if (flakes.length > targetCount) {
+        flakes.length = targetCount;
+      }
+    }
+
+    function isDarkTheme() {
+      return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    function stop() {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      canvas.classList.remove("is-active");
+      ctx.clearRect(0, 0, width, height);
+    }
+
+    function tick(now) {
+      if (Date.now() >= SNOW_EXPIRY) {
+        stop();
+        canvas.remove();
+        return;
+      }
+      if (!isDarkTheme() || document.hidden) {
+        stop();
+        return;
+      }
+
+      const dt = Math.min(0.05, lastTime ? (now - lastTime) / 1000 : 0.016);
+      lastTime = now;
+      windPhase += dt * 0.25;
+      const globalWind = Math.sin(windPhase) * 9 + Math.sin(windPhase * 0.43) * 5;
+
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.phase += dt * f.driftFreq;
+        f.y += f.speedY * dt;
+        f.x += (globalWind + Math.sin(f.phase) * f.driftAmp) * dt;
+
+        if (f.y > height + f.radius * 3) {
+          f.y = -f.radius * 3;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width + 12) f.x = -12;
+        if (f.x < -12) f.x = width + 12;
+
+        if (f.soft) {
+          const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius * 1.45);
+          grad.addColorStop(0, `rgba(247, 246, 242, ${f.opacity.toFixed(3)})`);
+          grad.addColorStop(0.55, `rgba(247, 246, 242, ${(f.opacity * 0.45).toFixed(3)})`);
+          grad.addColorStop(1, "rgba(247, 246, 242, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.radius * 1.45, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = `rgba(247, 246, 242, ${f.opacity.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function syncSnowState() {
+      if (Date.now() >= SNOW_EXPIRY) {
+        stop();
+        canvas.remove();
+        return;
+      }
+      if (isDarkTheme() && !document.hidden) {
+        if (rafId === null) {
+          lastTime = 0;
+          canvas.classList.add("is-active");
+          rafId = window.requestAnimationFrame(tick);
+        }
+      } else {
+        stop();
+      }
+    }
+
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+    document.addEventListener("visibilitychange", syncSnowState);
+
+    if ("MutationObserver" in window) {
+      const themeObserver = new MutationObserver(syncSnowState);
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
+      });
+    }
+
+    syncSnowState();
+  }
+
+  /* ========================================================================
      ARRANQUE
      ======================================================================== */
   renderChromeAndHero();
@@ -1533,4 +1711,5 @@
   setupGlobalControls();
   setupSectionTracking();
   setupMobileCarousels();
+  setupHolidaySnow();
 })();

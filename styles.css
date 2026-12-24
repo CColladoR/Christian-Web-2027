@@ -139,6 +139,22 @@ dd {
   top: 16px;
 }
 
+/* Efecto de nieve navideña (solo en modo oscuro, hasta el 6 de enero inclusive) */
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+[data-theme="dark"] .snow-canvas.is-active {
+  opacity: 1;
+}
+
 /* ==========================================================================
    MODO «LECTURA EN 20 S» (Detalle interactivo editorial)
    ========================================================================== */
