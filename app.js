@@ -10,8 +10,9 @@
     { id: "cobertura", roman: "III", label: "LO QUE CUBRO" },
     { id: "mesa", roman: "IV", label: "EN MI MESA" },
     { id: "wallpapers", roman: "V", label: "WALLPAPERS" },
-    { id: "colaboraciones", roman: "VI", label: "COLABORACIONES" },
-    { id: "contacto", roman: "VII", label: "CONTACTO" }
+    { id: "instagram", roman: "VI", label: "EN INSTAGRAM" },
+    { id: "colaboraciones", roman: "VII", label: "COLABORACIONES" },
+    { id: "contacto", roman: "VIII", label: "CONTACTO" }
   ];
 
   const state = {
@@ -28,6 +29,9 @@
         ? content.wallpapers.items[0].clockTone
         : "light",
     wallpaperNotifications: false,
+    selectedIgId:
+      content.instagram && content.instagram.items[0] ? content.instagram.items[0].id : null,
+    igEmbedActivated: false,
     fastRead: false
   };
 
@@ -861,7 +865,258 @@
   }
 
   /* ========================================================================
-     6. COLABORACIONES
+     6. EN INSTAGRAM (VISOR DE REELS / POSTS + SELECTOR / CARRUSEL MÓVIL)
+     ======================================================================== */
+  function getInstagramEmbedUrl(url) {
+    const m = String(url || "").match(/instagram\.com\/(p|reel|tv)\/([A-Za-z0-9_-]+)/i);
+    if (!m) return "";
+    return `https://www.instagram.com/${m[1].toLowerCase()}/${m[2]}/embed/`;
+  }
+
+  function renderInstagramStage() {
+    const stageEl = document.getElementById("ig-stage");
+    if (!stageEl || !content.instagram) return;
+
+    const items = content.instagram.items;
+    const activeIdx = Math.max(
+      0,
+      items.findIndex((item) => item.id === state.selectedIgId)
+    );
+    const item = items[activeIdx];
+    if (!item) return;
+
+    const embedUrl = getInstagramEmbedUrl(item.url);
+    const hasNativeVideo = Boolean(item.video);
+
+    let playerHtml = "";
+    if (hasNativeVideo) {
+      playerHtml = `
+        <div class="ig-native-wrap">
+          <video
+            class="ig-native-video"
+            src="${escapeHTML(item.video)}"
+            ${item.poster ? `poster="${escapeHTML(item.poster)}"` : ""}
+            controls
+            playsinline
+            preload="metadata"
+          ></video>
+        </div>
+      `;
+    } else if (state.igEmbedActivated && embedUrl) {
+      playerHtml = `
+        <div class="ig-embed-wrap">
+          <iframe
+            id="ig-embed-frame"
+            class="ig-embed-frame"
+            src="${escapeHTML(embedUrl)}"
+            title="Publicación de Instagram: ${escapeHTML(item.title)}"
+            scrolling="no"
+            frameborder="0"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      `;
+    } else {
+      playerHtml = `
+        <div class="ig-lazy-cover">
+          ${
+            item.poster
+              ? `<img src="${escapeHTML(item.poster)}" alt="${escapeHTML(item.title)}" class="ig-lazy-img" />`
+              : ""
+          }
+          <div class="ig-lazy-overlay">
+            <span class="mono-meta">${escapeHTML(item.number)} · ${escapeHTML(item.type)}</span>
+            <h3 class="ig-lazy-title">${escapeHTML(item.title)}</h3>
+            <button type="button" id="ig-load-embed-btn" class="action-solid">
+              Cargar y reproducir aquí ▶
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    stageEl.innerHTML = `
+      <div class="ig-stage-card">
+        <div class="ig-stage-bar">
+          <span class="mono-meta"><strong>${escapeHTML(item.number)} / ${formatPad(items.length)}</strong> · ${escapeHTML(item.type)}</span>
+          <a
+            href="${escapeHTML(item.url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mono-meta mono-link"
+          >
+            Abrir en Instagram ↗
+          </a>
+        </div>
+
+        ${playerHtml}
+
+        <div class="ig-stage-foot">
+          <div class="ig-stage-nav">
+            <button
+              type="button"
+              class="carousel-btn"
+              id="ig-stage-prev"
+              aria-label="Publicación anterior"
+              ${activeIdx <= 0 ? "disabled" : ""}
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              class="carousel-btn"
+              id="ig-stage-next"
+              aria-label="Siguiente publicación"
+              ${activeIdx >= items.length - 1 ? "disabled" : ""}
+            >
+              →
+            </button>
+          </div>
+          <span class="mono-meta">${escapeHTML(item.title)}</span>
+        </div>
+      </div>
+    `;
+
+    const loadBtn = document.getElementById("ig-load-embed-btn");
+    if (loadBtn) {
+      loadBtn.addEventListener("click", () => {
+        state.igEmbedActivated = true;
+        renderInstagramStage();
+      });
+    }
+
+    const prevBtn = document.getElementById("ig-stage-prev");
+    const nextBtn = document.getElementById("ig-stage-next");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        if (activeIdx > 0) selectInstagramItem(items[activeIdx - 1].id, true);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        if (activeIdx < items.length - 1) selectInstagramItem(items[activeIdx + 1].id, true);
+      });
+    }
+  }
+
+  function selectInstagramItem(id, activateEmbed) {
+    state.selectedIgId = id;
+    if (activateEmbed) state.igEmbedActivated = true;
+
+    const listEl = document.getElementById("ig-list");
+    if (listEl) {
+      listEl.querySelectorAll(".ig-card").forEach((card) => {
+        const btn = card.querySelector("[data-ig-select]");
+        const match = btn && btn.getAttribute("data-ig-select") === id;
+        card.classList.toggle("is-selected", Boolean(match));
+        if (btn) btn.setAttribute("aria-pressed", match ? "true" : "false");
+      });
+    }
+    renderInstagramStage();
+  }
+
+  function renderInstagram() {
+    if (!content.instagram) return;
+
+    const introEl = document.getElementById("instagram-intro");
+    const handleEl = document.getElementById("ig-handle");
+    const profileLink = document.getElementById("ig-profile-link");
+    const listEl = document.getElementById("ig-list");
+
+    if (introEl) introEl.textContent = content.instagram.intro;
+    if (handleEl) handleEl.textContent = content.instagram.handle;
+    if (profileLink) profileLink.href = content.instagram.profileUrl;
+    if (!listEl) return;
+
+    listEl.innerHTML = content.instagram.items
+      .map((item) => {
+        const selected = item.id === state.selectedIgId;
+        return `
+          <li class="ig-card ${selected ? "is-selected" : ""}">
+            <button
+              type="button"
+              class="ig-card-btn"
+              data-ig-select="${escapeHTML(item.id)}"
+              aria-pressed="${selected ? "true" : "false"}"
+            >
+              ${
+                item.poster
+                  ? `
+                <span class="ig-card-poster">
+                  <img src="${escapeHTML(item.poster)}" alt="${escapeHTML(item.title)}" loading="lazy" />
+                </span>
+              `
+                  : ""
+              }
+              <span class="ig-card-top">
+                <span class="ig-card-num">${escapeHTML(item.number)}</span>
+                <span class="ig-card-type">${escapeHTML(item.type)} · ${escapeHTML(item.date)}</span>
+              </span>
+              <span class="ig-card-title">${escapeHTML(item.title)}</span>
+              <span class="ig-card-caption fast-dim">${escapeHTML(item.caption)}</span>
+              <span class="ig-card-cta">${selected ? "Mostrando en el visor →" : "Ver en el visor →"}</span>
+            </button>
+          </li>
+        `;
+      })
+      .join("");
+
+    listEl.querySelectorAll("[data-ig-select]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectInstagramItem(btn.getAttribute("data-ig-select"), true);
+      });
+    });
+
+    renderInstagramStage();
+    refreshCarousel("ig-list", true);
+
+    // Escucha el evento MEASURE oficial de los embeds de Instagram para ajustar la altura exacta sin scroll
+    if (!window.__igMeasureBound) {
+      window.__igMeasureBound = true;
+      window.addEventListener("message", (event) => {
+        if (!event.origin || !/instagram\.com$/i.test(event.origin)) return;
+        let data = event.data;
+        if (typeof data === "string") {
+          try {
+            data = JSON.parse(data);
+          } catch (e) {
+            return;
+          }
+        }
+        if (data && data.type === "MEASURE" && data.details && typeof data.details.height === "number") {
+          const frame = document.getElementById("ig-embed-frame");
+          if (frame) {
+            const clamped = Math.max(480, Math.min(1050, Math.ceil(data.details.height)));
+            frame.style.height = `${clamped}px`;
+          }
+        }
+      });
+    }
+
+    // Activa automáticamente el embed oficial solo cuando el visitante se acerca a la sección
+    const igSection = document.getElementById("instagram");
+    if (igSection && "IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting) && !state.igEmbedActivated) {
+            state.igEmbedActivated = true;
+            renderInstagramStage();
+            obs.disconnect();
+          }
+        },
+        { rootMargin: "320px 0px" }
+      );
+      obs.observe(igSection);
+    } else {
+      state.igEmbedActivated = true;
+      renderInstagramStage();
+    }
+  }
+
+  /* ========================================================================
+     7. COLABORACIONES
      ======================================================================== */
   function renderCollaborations() {
     const leadEl = document.getElementById("collab-lead");
@@ -1098,7 +1353,7 @@
         }
       });
 
-      if (railCounter) railCounter.textContent = `${meta.roman} / VII`;
+      if (railCounter) railCounter.textContent = `${meta.roman} / VIII`;
       if (mobileActiveLabel) mobileActiveLabel.textContent = `${meta.roman} · ${meta.label}`;
     }
 
@@ -1272,6 +1527,7 @@
   renderWallpaperFilters();
   renderWallpapersList();
   setupWallpaperLightboxAndClock();
+  renderInstagram();
   renderCollaborations();
   renderContact();
   setupGlobalControls();

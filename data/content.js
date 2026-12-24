@@ -582,6 +582,65 @@ window.SITE_CONTENT = {
     ]
   },
 
+  instagram: {
+    sectionTitle: "EN INSTAGRAM",
+    handle: "@ccollado_r",
+    profileUrl: "https://www.instagram.com/ccollado_r/",
+    intro:
+      "Selección de publicaciones y Reels de mi perfil personal. Selecciona cualquier pieza para verla o reproducirla directamente aquí sin salir de la web.",
+    /**
+     * Para añadir un nuevo Reel o publicación:
+     * Solo pega la URL real de Instagram (https://www.instagram.com/reel/... o /p/...).
+     * Opcionalmente puedes añadir "poster" (imagen en assets/) o "video" (.mp4 local).
+     */
+    items: [
+      {
+        id: "ig-01",
+        number: "01",
+        type: "Publicación",
+        title: "IKEA VARMBLIXT Hack",
+        caption: "Iluminación y personalización sencilla para integrar tecnología en casa.",
+        date: "LIFESTYLE",
+        url: "https://www.instagram.com/p/DgkyoFXsF4Q/",
+        poster: "",
+        video: ""
+      },
+      {
+        id: "ig-02",
+        number: "02",
+        type: "Carrusel",
+        title: "Free Wallpapers",
+        caption: "Selección de fondos de pantalla compartidos con la comunidad en Instagram.",
+        date: "WALLPAPERS",
+        url: "https://www.instagram.com/p/DhN5tyyAGPK/?img_index=1",
+        poster: "",
+        video: ""
+      },
+      {
+        id: "ig-03",
+        number: "03",
+        type: "Carrusel",
+        title: "Ideas tech para regalar por menos de 100 €",
+        caption: "Recomendaciones prácticas de tecnología de consumo por debajo de 100 euros.",
+        date: "GUÍA",
+        url: "https://www.instagram.com/p/DhAyRMygMnX/?img_index=1",
+        poster: "",
+        video: ""
+      },
+      {
+        id: "ig-04",
+        number: "04",
+        type: "Carrusel",
+        title: "Fav Home Tech Products — Diciembre 2026",
+        caption: "Recopilación mensual de productos de tecnología para el hogar y el escritorio.",
+        date: "DIC 2026",
+        url: "https://www.instagram.com/p/DgdAZn-Ata3/?img_index=1",
+        poster: "",
+        video: ""
+      }
+    ]
+  },
+
   collaborations: {
     sectionTitle: "COLABORACIONES",
     lead:

@@ -50,7 +50,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -95,21 +95,27 @@
           </a>
         </li>
         <li>
-          <a href="#colaboraciones" class="rail-link" data-section="colaboraciones">
+          <a href="#instagram" class="rail-link" data-section="instagram">
             <span class="rail-num">VI</span>
+            <span class="rail-label">En Instagram</span>
+          </a>
+        </li>
+        <li>
+          <a href="#colaboraciones" class="rail-link" data-section="colaboraciones">
+            <span class="rail-num">VII</span>
             <span class="rail-label">Colaboraciones</span>
           </a>
         </li>
         <li>
           <a href="#contacto" class="rail-link" data-section="contacto">
-            <span class="rail-num">VII</span>
+            <span class="rail-num">VIII</span>
             <span class="rail-label">Contacto</span>
           </a>
         </li>
       </ol>
     </nav>
 
-    <span class="rail-counter" id="rail-counter" aria-hidden="true">I / VII</span>
+    <span class="rail-counter" id="rail-counter" aria-hidden="true">I / VIII</span>
   </aside>
 
   <!-- Barra superior compacta fija (móvil y tablet < 1024px) -->
@@ -164,8 +170,9 @@
         <li><a href="#cobertura" class="mobile-drawer-link" data-section="cobertura"><span>III</span> Lo que cubro</a></li>
         <li><a href="#mesa" class="mobile-drawer-link" data-section="mesa"><span>IV</span> En mi mesa</a></li>
         <li><a href="#wallpapers" class="mobile-drawer-link" data-section="wallpapers"><span>V</span> Wallpapers</a></li>
-        <li><a href="#colaboraciones" class="mobile-drawer-link" data-section="colaboraciones"><span>VI</span> Colaboraciones</a></li>
-        <li><a href="#contacto" class="mobile-drawer-link" data-section="contacto"><span>VII</span> Contacto</a></li>
+        <li><a href="#instagram" class="mobile-drawer-link" data-section="instagram"><span>VI</span> En Instagram</a></li>
+        <li><a href="#colaboraciones" class="mobile-drawer-link" data-section="colaboraciones"><span>VII</span> Colaboraciones</a></li>
+        <li><a href="#contacto" class="mobile-drawer-link" data-section="contacto"><span>VIII</span> Contacto</a></li>
       </ol>
     </nav>
   </div>
@@ -358,12 +365,49 @@
         </div>
       </section>
 
-      <!-- VI. COLABORACIONES -->
-      <section id="colaboraciones" class="section" data-watermark="VI" aria-labelledby="collab-title">
+      <!-- VI. EN INSTAGRAM -->
+      <section id="instagram" class="section section--tinted" data-watermark="VI" aria-labelledby="instagram-title">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-roman" aria-hidden="true">VI</span>
+            <h2 id="instagram-title" class="section-title"><span>EN INSTAGRAM</span></h2>
+          </div>
+          <p id="instagram-intro" class="section-intro"></p>
+        </div>
+
+        <div class="ig-grid">
+          <div class="ig-stage" id="ig-stage" aria-live="polite" aria-label="Reproductor de publicación de Instagram"></div>
+
+          <div class="ig-catalog">
+            <div class="ig-catalog-head">
+              <span class="mono-meta">PERFIL PERSONAL · <strong id="ig-handle">@ccollado_r</strong></span>
+              <a id="ig-profile-link" href="https://www.instagram.com/ccollado_r/" target="_blank" rel="noopener noreferrer" class="mono-meta mono-link">
+                Seguir en Instagram ↗
+              </a>
+            </div>
+
+            <div class="carousel-bar" data-carousel-for="ig-list" aria-label="Controles de carrusel de Instagram">
+              <span class="carousel-meta">
+                <strong class="carousel-counter">01 / 04</strong>
+                <span class="carousel-hint">DESLIZA</span>
+              </span>
+              <div class="carousel-actions">
+                <button type="button" class="carousel-btn" data-carousel-dir="prev" aria-label="Publicación anterior">←</button>
+                <button type="button" class="carousel-btn" data-carousel-dir="next" aria-label="Siguiente publicación">→</button>
+              </div>
+            </div>
+
+            <ol id="ig-list" class="ig-list"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- VII. COLABORACIONES -->
+      <section id="colaboraciones" class="section" data-watermark="VII" aria-labelledby="collab-title">
         <div class="collab-grid">
           <div class="collab-left">
             <div class="section-head-left">
-              <span class="section-roman" aria-hidden="true">VI</span>
+              <span class="section-roman" aria-hidden="true">VII</span>
               <h2 id="collab-title" class="section-title"><span>COLABORACIONES</span></h2>
             </div>
 
@@ -384,12 +428,12 @@
         </div>
       </section>
 
-      <!-- VII. CONTACTO -->
-      <section id="contacto" class="section section--contact" data-watermark="VII" aria-labelledby="contact-title">
+      <!-- VIII. CONTACTO -->
+      <section id="contacto" class="section section--contact" data-watermark="VIII" aria-labelledby="contact-title">
         <div class="contact-grid">
           <div class="contact-main">
             <div class="section-head-left">
-              <span class="section-roman" aria-hidden="true">VII</span>
+              <span class="section-roman" aria-hidden="true">VIII</span>
               <h2 id="contact-title" class="section-title"><span>CONTACTO</span></h2>
             </div>
 
@@ -446,6 +490,6 @@
   </div>
 
   <script src="data/content.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

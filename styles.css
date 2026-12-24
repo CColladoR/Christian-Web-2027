@@ -1746,6 +1746,278 @@ dd {
 }
 
 /* ==========================================================================
+   VI. EN INSTAGRAM (VISOR DE REELS/POSTS + SELECTOR / CARRUSEL MÓVIL)
+   ========================================================================== */
+.ig-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.ig-stage,
+.ig-catalog {
+  min-width: 0;
+}
+
+.ig-stage-card {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.ig-stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ig-embed-wrap {
+  position: relative;
+  width: 100%;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.ig-embed-frame {
+  display: block;
+  width: 100%;
+  height: 740px;
+  border: 0;
+  overflow: hidden;
+  background-color: #ffffff;
+  transition: height 180ms ease;
+}
+
+.ig-native-wrap {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 580px;
+  background-color: #0e0e0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ig-native-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ig-lazy-cover {
+  position: relative;
+  width: 100%;
+  min-height: 440px;
+  background-color: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+.ig-lazy-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.25;
+}
+
+.ig-lazy-overlay {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 300px;
+}
+
+.ig-lazy-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.ig-stage-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.ig-stage-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ig-catalog-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ig-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.ig-card {
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--fg);
+  background-color: var(--bg);
+  transition: border-color 150ms ease;
+}
+
+.ig-card.is-selected {
+  border-color: var(--accent);
+  border-top-color: var(--accent);
+}
+
+.ig-card-btn {
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ig-card-poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background-color: var(--surface);
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.ig-card-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ig-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ig-card-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background-color: var(--fg);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ig-card.is-selected .ig-card-num {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.ig-card-type {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ig-card-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+
+.ig-card.is-selected .ig-card-title {
+  color: var(--accent);
+}
+
+.ig-card-caption {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.ig-card-cta {
+  margin-top: auto;
+  padding-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+
+.ig-card.is-selected .ig-card-cta {
+  color: var(--accent);
+}
+
+@media (max-width: 767px) {
+  .ig-embed-frame {
+    height: 640px;
+  }
+
+  .ig-list {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    margin-inline: -20px;
+    padding: 4px 20px 10px;
+    scroll-padding-inline: 20px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .ig-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ig-card {
+    flex: 0 0 82%;
+    max-width: 320px;
+    scroll-snap-align: start;
+  }
+}
+
+/* ==========================================================================
    V. COLABORACIONES
    ========================================================================== */
 .collab-grid {
@@ -2125,6 +2397,20 @@ dd {
   .wallpaper-stage {
     position: sticky;
     top: 32px;
+  }
+
+  .ig-grid {
+    grid-template-columns: 5fr 7fr;
+    gap: 44px;
+  }
+
+  .ig-stage {
+    position: sticky;
+    top: 32px;
+  }
+
+  .ig-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .collab-grid {
