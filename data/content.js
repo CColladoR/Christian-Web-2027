@@ -91,6 +91,19 @@ window.SITE_CONTENT = {
         imageAlt: "Análisis del motorola signature 27"
       },
       {
+        id: "coc-geely-e2",
+        featured: false,
+        title: "Geely E2 y Flyme Auto",
+        summary: "El mejor software en un coche chino · YouTube Short.",
+        topic: "Coches",
+        format: "Vídeo",
+        outlet: "YouTube",
+        date: "YOUTUBE SHORT",
+        url: "https://www.youtube.com/shorts/OyyrJcf6kNg",
+        image: "assets/work/coc-geely-e2.jpg",
+        imageAlt: "Vídeo de Geely E2 y Flyme Auto"
+      },
+      {
         id: "coc-toyota-chr-plus",
         featured: false,
         title: "Toyota C-HR+",
