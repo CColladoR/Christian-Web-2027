@@ -162,6 +162,21 @@ window.SITE_CONTENT = {
         imageAlt: "Análisis del Xiaomi 18 Pro Max"
       },
       {
+        id: "life-dreo-air-purifier-530s",
+        featured: false,
+        title:
+          "He probado el DREO Air Purifier 530S: en cuanto apagas sus luces «gaming», descubres uno de los mejores purificadores por menos de 150 euros",
+        summary:
+          "Probamos un purificador de aire de menos de 150 euros pensado para estancias de hasta 90 metros cuadrados.",
+        topic: "Lifestyle",
+        format: "Artículo",
+        outlet: "Andro4all",
+        date: "25 DIC 2026",
+        url: "https://www.larazon.es/tecnologia-consumo/analisis/he-probado-dreo-air-purifier-530s-cuanto-apagas-sus-luces-gaming-descubres-uno-mejores-purificadores-menos-150-euros_202612256b2b8d5bca3ee244ee0a464f.html",
+        image: "assets/work/life-dreo-air-purifier-530s.webp",
+        imageAlt: "Purificador DREO Air Purifier 530S"
+      },
+      {
         id: "life-ikea-varmblixt",
         featured: false,
         title: "IKEA VARMBLIXT Hack",
