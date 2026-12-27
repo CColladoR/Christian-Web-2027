@@ -11,8 +11,9 @@
     { id: "mesa", roman: "IV", label: "EN MI MESA" },
     { id: "wallpapers", roman: "V", label: "WALLPAPERS" },
     { id: "instagram", roman: "VI", label: "EN INSTAGRAM" },
-    { id: "colaboraciones", roman: "VII", label: "COLABORACIONES" },
-    { id: "contacto", roman: "VIII", label: "CONTACTO" }
+    { id: "newsletter", roman: "VII", label: "APPSTRACT" },
+    { id: "colaboraciones", roman: "VIII", label: "COLABORACIONES" },
+    { id: "contacto", roman: "IX", label: "CONTACTO" }
   ];
 
   const state = {
@@ -1116,7 +1117,154 @@
   }
 
   /* ========================================================================
-     7. COLABORACIONES
+     7. NEWSLETTER APPSTRACT (SUBSTACK)
+     ======================================================================== */
+  function bindNewsletterForm(formEl, emailInput, feedbackEl, subscribeBaseUrl) {
+    if (!formEl || !emailInput) return;
+    formEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      if (!isValid) {
+        emailInput.focus();
+        if (feedbackEl) {
+          feedbackEl.textContent = "Introduce un correo electrónico válido.";
+          feedbackEl.classList.add("is-error");
+        }
+        return;
+      }
+
+      if (feedbackEl) {
+        feedbackEl.classList.remove("is-error");
+        feedbackEl.textContent =
+          "Abriendo Substack con tu correo pre-rellenado para confirmar…";
+      }
+
+      const targetUrl = `${subscribeBaseUrl}?email=${encodeURIComponent(email)}`;
+      const opened = window.open(targetUrl, "_blank", "noopener,noreferrer");
+      if (!opened) {
+        window.location.href = targetUrl;
+      }
+    });
+  }
+
+  function renderNewsletter() {
+    const nl = content.newsletter;
+    if (!nl) return;
+
+    const subtitleEl = document.getElementById("newsletter-subtitle");
+    const leadEl = document.getElementById("newsletter-lead");
+    const pillarsEl = document.getElementById("newsletter-pillars");
+    const cadenceEl = document.getElementById("newsletter-cadence");
+    const boxHeadEl = document.getElementById("newsletter-box-headline");
+    const boxNoteEl = document.getElementById("newsletter-box-note");
+    const pubLinkEl = document.getElementById("newsletter-pub-link");
+    const formEl = document.getElementById("newsletter-form");
+    const emailInput = document.getElementById("newsletter-email");
+    const feedbackEl = document.getElementById("newsletter-feedback");
+
+    if (subtitleEl) {
+      subtitleEl.innerHTML = `<span class="fast-key">${escapeHTML(nl.subtitle)}</span>`;
+    }
+    if (leadEl) {
+      leadEl.className = "newsletter-lead fast-dim";
+      leadEl.textContent = nl.lead;
+    }
+    if (cadenceEl) cadenceEl.textContent = nl.cadence;
+    if (boxHeadEl) boxHeadEl.textContent = nl.boxHeadline;
+    if (boxNoteEl) boxNoteEl.textContent = nl.boxNote;
+    if (pubLinkEl) {
+      pubLinkEl.href = nl.publicationUrl;
+      pubLinkEl.textContent = `${nl.publicationLabel} ↗`;
+    }
+
+    if (pillarsEl) {
+      pillarsEl.innerHTML = nl.pillars
+        .map(
+          (p) => `
+          <li class="newsletter-pillar">
+            <span class="newsletter-pillar-num">${escapeHTML(p.num)}</span>
+            <div>
+              <h3 class="newsletter-pillar-title">${escapeHTML(p.title)}</h3>
+              <p class="newsletter-pillar-text fast-dim">${escapeHTML(p.text)}</p>
+            </div>
+          </li>
+        `
+        )
+        .join("");
+    }
+
+    bindNewsletterForm(formEl, emailInput, feedbackEl, nl.subscribeBaseUrl);
+
+    // Dock flotante rápido de suscripción (no intrusivo, visible en cualquier scroll salvo en #newsletter)
+    const dock = document.getElementById("newsletter-dock");
+    const trigger = document.getElementById("nl-dock-trigger");
+    const panel = document.getElementById("nl-dock-panel");
+    const closeBtn = document.getElementById("nl-dock-close");
+    const pitchEl = document.getElementById("nl-dock-pitch");
+    const dockForm = document.getElementById("nl-dock-form");
+    const dockEmail = document.getElementById("nl-dock-email");
+    const dockFeedback = document.getElementById("nl-dock-feedback");
+    const dockMore = document.getElementById("nl-dock-more");
+    const dockSubstack = document.getElementById("nl-dock-substack");
+
+    if (pitchEl && nl.dockPitch) pitchEl.textContent = nl.dockPitch;
+    if (dockSubstack) dockSubstack.href = nl.publicationUrl;
+    bindNewsletterForm(dockForm, dockEmail, dockFeedback, nl.subscribeBaseUrl);
+
+    function setDockOpen(open) {
+      if (!panel || !trigger) return;
+      panel.hidden = !open;
+      trigger.setAttribute("aria-expanded", String(open));
+      if (dock) dock.classList.toggle("is-open", open);
+      if (open && dockEmail) {
+        setTimeout(() => dockEmail.focus(), 40);
+      }
+    }
+
+    if (trigger && panel) {
+      trigger.addEventListener("click", () => {
+        setDockOpen(panel.hidden);
+      });
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => setDockOpen(false));
+    }
+    if (dockMore) {
+      dockMore.addEventListener("click", () => setDockOpen(false));
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && panel && !panel.hidden) {
+        setDockOpen(false);
+        if (trigger) trigger.focus();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (dock && panel && !panel.hidden && !dock.contains(e.target)) {
+        setDockOpen(false);
+      }
+    });
+
+    // Oculta el botón flotante automáticamente cuando la sección #newsletter está en pantalla
+    const nlSection = document.getElementById("newsletter");
+    if (dock && nlSection && "IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          const inView = entries.some((entry) => entry.isIntersecting);
+          dock.classList.toggle("is-section-visible", inView);
+          if (inView) setDockOpen(false);
+        },
+        { threshold: 0.2 }
+      );
+      obs.observe(nlSection);
+    }
+  }
+
+  /* ========================================================================
+     8. COLABORACIONES
      ======================================================================== */
   function renderCollaborations() {
     const leadEl = document.getElementById("collab-lead");
@@ -1353,7 +1501,7 @@
         }
       });
 
-      if (railCounter) railCounter.textContent = `${meta.roman} / VIII`;
+      if (railCounter) railCounter.textContent = `${meta.roman} / IX`;
       if (mobileActiveLabel) mobileActiveLabel.textContent = `${meta.roman} · ${meta.label}`;
     }
 
@@ -1706,6 +1854,7 @@
   renderWallpapersList();
   setupWallpaperLightboxAndClock();
   renderInstagram();
+  renderNewsletter();
   renderCollaborations();
   renderContact();
   setupGlobalControls();

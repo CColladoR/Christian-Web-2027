@@ -669,6 +669,44 @@ window.SITE_CONTENT = {
     ]
   },
 
+  newsletter: {
+    sectionTitle: "APPSTRACT",
+    subtitle: "Una newsletter mensual de Christian Collado.",
+    lead:
+      "Cada mes comparto reflexiones, ideas, proyectos en marcha y descubrimientos de hardware y software que me han parecido realmente interesantes.",
+    cadence: "SUBSTACK · EDICIÓN MENSUAL · GRATUITA",
+    boxHeadline: "Recíbela cada mes en tu correo.",
+    boxNote: "Un envío al mes. Sin relleno y te das de baja cuando quieras.",
+    dockPitch:
+      "Reflexiones, proyectos y descubrimientos de hardware y software. Un correo al mes.",
+    subscribeBaseUrl: "https://appstract.substack.com/subscribe",
+    publicationUrl:
+      "https://appstract.substack.com/p/coming-soon?utm_source=share&utm_medium=android&r=2nga6",
+    publicationLabel: "Ver Appstract en Substack",
+    pillars: [
+      {
+        num: "01",
+        title: "Reflexiones",
+        text: "Ideas sin prisa sobre el sector, el uso real de la tecnología y hacia dónde se mueve la industria."
+      },
+      {
+        num: "02",
+        title: "Proyectos e ideas",
+        text: "En qué estoy trabajando, experimentos propios y procesos detrás de lo que publico."
+      },
+      {
+        num: "03",
+        title: "Hardware",
+        text: "Dispositivos, accesorios y detalles que llaman la atención más allá de la ficha técnica."
+      },
+      {
+        num: "04",
+        title: "Software",
+        text: "Apps, utilidades y hallazgos prácticos que merece la pena probar en móvil y ordenador."
+      }
+    ]
+  },
+
   collaborations: {
     sectionTitle: "COLABORACIONES",
     lead:
@@ -749,6 +787,11 @@ window.SITE_CONTENT = {
         label: "YouTube",
         handle: "@CColladoR",
         url: "https://www.youtube.com/@CColladoR"
+      },
+      {
+        label: "Appstract",
+        handle: "Newsletter mensual · Substack",
+        url: "https://appstract.substack.com/p/coming-soon?utm_source=share&utm_medium=android&r=2nga6"
       },
       {
         label: "Andro4all",
