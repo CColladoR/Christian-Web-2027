@@ -24,7 +24,7 @@ window.SITE_CONTENT = {
   },
 
   hero: {
-    headlineLines: ["PRUEBO TECNOLOGÍA", "Y TE DIGO SI", "MERECE LA PENA."],
+    headlineLines: ["Pruebo tecnología", "y te digo si", "merece la pena."],
     accentLineIndex: 2,
     /**
      * Los fragmentos marcados con highlight: true se resaltan al activar
