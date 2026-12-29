@@ -453,6 +453,32 @@ window.SITE_CONTENT = {
         image: "assets/desk/mesa-reloj.jpg",
         imagePosition: "50% 50%",
         imageAlt: "Citizen Eco-Drive Titanium"
+      },
+      {
+        id: "mesa-06",
+        role: "Cámara vídeo y foto",
+        device: "Sony ZV-E10",
+        verdict:
+          "La cámara con la que grabaré vídeo y haré foto a lo largo de 2027.",
+        since: "Uso diario",
+        buyUrl: "https://link.amazon/B0d2fyW2M",
+        buyLabel: "Ver en Amazon",
+        image: "",
+        imagePosition: "50% 50%",
+        imageAlt: "Sony ZV-E10"
+      },
+      {
+        id: "mesa-07",
+        role: "Objetivo",
+        device: "Sigma 30 mm f/1.7 DC DN Contemporary",
+        verdict:
+          "El objetivo que utilizo junto a mi cámara Sony. Increíblemente nítido y luminoso.",
+        since: "Uso diario",
+        buyUrl: "https://link.amazon/B0jlRU139",
+        buyLabel: "Ver en Amazon",
+        image: "",
+        imagePosition: "50% 50%",
+        imageAlt: "Sigma 30 mm f/1.7 DC DN Contemporary"
       }
     ]
   },
