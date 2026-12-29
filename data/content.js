@@ -117,6 +117,21 @@ window.SITE_CONTENT = {
         imageAlt: "Vídeo de Toyota C-HR+"
       },
       {
+        id: "esp-oppo-integra-ventas-realme",
+        featured: false,
+        title:
+          "OPPO integra las ventas de realme en España: un solo mando comercial y el salto a los 500 euros para llenar el vacío de OnePlus",
+        summary:
+          "Seis meses después de confirmar el repliegue de OnePlus en Europa, la reorganización de OPlus aterriza en los despachos españoles con Guillermo Jinbiao Bao al frente de las ventas de ambas marcas.",
+        topic: "Piezas especiales",
+        format: "Artículo",
+        outlet: "Andro4all",
+        date: "29 DIC 2026",
+        url: "https://www.larazon.es/tecnologia-consumo/realme/oppo-integra-ventas-realme-espana-solo-mando-comercial-salto-500-euros-llenar-vacio-oneplus_202612296b337379a7447d0a78cd8ee3.html",
+        image: "assets/work/esp-oppo-integra-ventas-realme.webp",
+        imageAlt: "Logo de realme en un móvil de la marca"
+      },
+      {
         id: "esp-google-ia-resumenes",
         featured: false,
         title:
