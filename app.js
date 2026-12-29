@@ -53,13 +53,14 @@
     return `${dd} ${months[date.getMonth()]} ${date.getFullYear()}`;
   }
 
-  function renderPhotoBox({ image, alt, ratioClass, imgClass, imagePosition, eager, topLeft, topRight, title, hint }) {
+  function renderPhotoBox({ image, alt, ratioClass, imgClass, imageFit, imagePosition, eager, topLeft, topRight, title, hint }) {
     if (image) {
       const loadingAttr = eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
       const extraClass = imgClass ? ` class="${escapeHTML(imgClass)}"` : "";
       const posStyle = imagePosition ? ` style="object-position:${escapeHTML(imagePosition)}"` : "";
+      const fitClass = imageFit === "contain" ? " photo-box--contain" : "";
       return `
-        <div class="photo-box ${ratioClass}">
+        <div class="photo-box ${ratioClass}${fitClass}">
           <img src="${escapeHTML(image)}" alt="${escapeHTML(alt)}"${extraClass}${posStyle} ${loadingAttr} />
         </div>
       `;
@@ -458,6 +459,7 @@
           image: item.image,
           alt: item.imageAlt,
           ratioClass: "photo-box--desk",
+          imageFit: item.imageFit,
           imagePosition: item.imagePosition,
           topLeft: item.role,
           topRight: item.since,
@@ -519,6 +521,7 @@
                 image: item.image,
                 alt: item.imageAlt,
                 ratioClass: "photo-box--desk",
+                imageFit: item.imageFit,
                 imagePosition: item.imagePosition,
                 topLeft: item.role,
                 topRight: item.since,

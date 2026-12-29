@@ -463,22 +463,24 @@ window.SITE_CONTENT = {
         since: "Uso diario",
         buyUrl: "https://link.amazon/B0d2fyW2M",
         buyLabel: "Ver en Amazon",
-        image: "",
+        image: "assets/desk/mesa-sony-zve10.png",
+        imageFit: "contain",
         imagePosition: "50% 50%",
         imageAlt: "Sony ZV-E10"
       },
       {
         id: "mesa-07",
         role: "Objetivo",
-        device: "Sigma 30 mm f/1.7 DC DN Contemporary",
+        device: "Sigma 30 mm f/1.4 DC DN Contemporary",
         verdict:
           "El objetivo que utilizo junto a mi cámara Sony. Increíblemente nítido y luminoso.",
         since: "Uso diario",
         buyUrl: "https://link.amazon/B0jlRU139",
         buyLabel: "Ver en Amazon",
-        image: "",
+        image: "assets/desk/mesa-sigma-30mm.png",
+        imageFit: "contain",
         imagePosition: "50% 50%",
-        imageAlt: "Sigma 30 mm f/1.7 DC DN Contemporary"
+        imageAlt: "Sigma 30 mm f/1.4 DC DN Contemporary"
       }
     ]
   },

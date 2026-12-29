@@ -767,6 +767,21 @@ dd {
   object-fit: cover;
 }
 
+.photo-box--contain {
+  padding: 16px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+}
+
+[data-theme="dark"] .photo-box--contain {
+  background-color: #262522;
+}
+
+.photo-box--contain img {
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.16));
+}
+
 /* Marco limpio para cuando todavía no se ha colocado la foto real */
 .photo-placeholder {
   position: relative;
