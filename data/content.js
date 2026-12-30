@@ -76,6 +76,21 @@ window.SITE_CONTENT = {
         imageAlt: "Parte trasera del HONOR Magic9 Pro Max en color verde musgo"
       },
       {
+        id: "mov-oppo-a7-pro-5g",
+        featured: false,
+        title:
+          "OPPO A7 Pro 5G, análisis: el gama media que se atreve a poner su mejor cámara mirando hacia ti",
+        summary:
+          "Si estás buscando un móvil económico con un diseño reconocible, puede que te interese.",
+        topic: "Móviles",
+        format: "Artículo",
+        outlet: "Andro4all",
+        date: "30 DIC 2026",
+        url: "https://www.larazon.es/tecnologia-consumo/analisis/oppo-a7-pro-5g-analisis-gama-media-se-atreve-poner-su-mejor-camara-mirando-ti_202612306b34d559e379b114e4e8970e.html",
+        image: "assets/work/mov-oppo-a7-pro-5g.jpg",
+        imageAlt: "Parte trasera del OPPO A7 Pro 5G en color Shine Titanium"
+      },
+      {
         id: "mov-motorola-signature-27",
         featured: false,
         title:
