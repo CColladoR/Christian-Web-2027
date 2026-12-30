@@ -295,6 +295,21 @@ window.SITE_CONTENT = {
         imageAlt: "Álex Codina, General Manager de Acquiring en Revolut"
       },
       {
+        id: "esp-opinion-ia-iphone-18",
+        featured: false,
+        title:
+          "Si la IA nos quita el trabajo, ¿quién demonios va a comprar el iPhone 18?",
+        summary:
+          "Nos obsesionamos con que los robots nos van a robar el empleo, pero nadie parece preguntarse qué pasará con las empresas cuando sus clientes no tengan nómina para pagar la suscripción a Netflix.",
+        topic: "Piezas especiales",
+        format: "Artículo",
+        outlet: "Andro4all",
+        date: "25 ENE 2026",
+        url: "https://www.larazon.es/tecnologia-consumo/si-la-ia-nos-quita-el-trabajo-quien-demonios-va-a-comprar-el-iphone-18_202601256971f53ec48f6b4ee3698f7b.html",
+        image: "assets/work/opi-ia-trabajo-iphone-18.jpg",
+        imageAlt: "Un robot humanoide usando un iPhone"
+      },
+      {
         id: "coc-mg-s9-phev",
         featured: false,
         title: "MG S9 PHEV",
@@ -371,6 +386,37 @@ window.SITE_CONTENT = {
         url: "https://www.instagram.com/p/DgdAZn-Ata3/?img_index=1",
         image: "",
         imageAlt: "Fav Home Tech Products Diciembre 2026"
+      }
+    ]
+  },
+
+  opinion: {
+    sectionTitle: "LA OPINIÓN DE CHRISTIAN",
+    intro:
+      "Columnas y artículos de opinión donde voy más allá del producto concreto para pensar en hacia dónde se mueve la industria tecnológica.",
+    newsletterCallout: {
+      kicker: "MÁS REFLEXIONES EN APPSTRACT · MENSUAL",
+      headline: "¿Te interesan estas reflexiones?",
+      body:
+        "En mi newsletter mensual Appstract comparto ideas personales con más calma, proyectos propios y descubrimientos de hardware y software que no siempre caben en un artículo.",
+      note: "Un envío al mes en Substack. Gratuita y sin ruido."
+    },
+    items: [
+      {
+        id: "opi-ia-trabajo-iphone-18",
+        featured: true,
+        label: "Columna destacada",
+        title:
+          "Si la IA nos quita el trabajo, ¿quién demonios va a comprar el iPhone 18?",
+        summary:
+          "Nos obsesionamos con que los robots nos van a robar el empleo, pero nadie parece preguntarse qué pasará con las empresas cuando sus clientes no tengan nómina para pagar la suscripción a Netflix.",
+        quote:
+          "«Las empresas se están disparando en el pie. Están automatizando a sus propios clientes.»",
+        outlet: "Andro4all",
+        date: "25 ENE 2026",
+        url: "https://www.larazon.es/tecnologia-consumo/si-la-ia-nos-quita-el-trabajo-quien-demonios-va-a-comprar-el-iphone-18_202601256971f53ec48f6b4ee3698f7b.html",
+        image: "assets/work/opi-ia-trabajo-iphone-18.jpg",
+        imageAlt: "Un robot humanoide usando un iPhone"
       }
     ]
   },

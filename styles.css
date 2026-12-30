@@ -1327,7 +1327,163 @@ dd {
 }
 
 /* ==========================================================================
-   III. LO QUE CUBRO
+   III. LA OPINIÓN DE CHRISTIAN (COLUMNA DESTACADA + INVITACIÓN A APPSTRACT)
+   ========================================================================== */
+.opinion-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.opinion-main,
+.opinion-nl-card {
+  min-width: 0;
+}
+
+.opinion-lead {
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--fg);
+  display: flex;
+  flex-direction: column;
+}
+
+.opinion-lead-media {
+  display: block;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.opinion-lead-media img {
+  transition: opacity 150ms ease;
+}
+
+.opinion-lead-media:hover img {
+  opacity: 0.9;
+}
+
+.opinion-lead-body {
+  padding: 24px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.opinion-lead-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3.4vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  color: var(--fg);
+}
+
+.opinion-lead-title a:hover {
+  color: var(--accent);
+}
+
+.opinion-lead-summary {
+  font-size: 1.04rem;
+  line-height: 1.58;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+.opinion-quote {
+  margin: 4px 0 2px;
+  padding: 12px 0 12px 18px;
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-serif-display);
+  font-style: italic;
+  font-size: clamp(1.18rem, 2.3vw, 1.42rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+
+.opinion-lead-actions {
+  padding-top: 4px;
+}
+
+.opinion-archive {
+  margin-top: 28px;
+  border-top: 1px solid var(--fg);
+}
+
+.opinion-archive[hidden] {
+  display: none;
+}
+
+.opinion-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.opinion-row-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.16rem, 2.1vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.opinion-row-title a:hover {
+  color: var(--accent);
+}
+
+.opinion-row-summary {
+  font-size: 0.96rem;
+  color: var(--muted);
+}
+
+.opinion-nl-card {
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.opinion-nl-kicker {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.opinion-nl-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.8vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--fg);
+}
+
+.opinion-nl-body {
+  font-size: 0.98rem;
+  line-height: 1.56;
+  color: var(--muted);
+}
+
+.opinion-nl-foot {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   IV. LO QUE CUBRO
    ========================================================================== */
 .coverage-grid {
   display: grid;
@@ -2860,6 +3016,25 @@ dd {
 
   .work-row-link {
     justify-self: end;
+  }
+
+  .opinion-grid {
+    grid-template-columns: 7fr 5fr;
+    gap: 44px;
+  }
+
+  .opinion-lead-body {
+    padding: 28px 28px 30px;
+  }
+
+  .opinion-nl-card {
+    position: sticky;
+    top: 40px;
+    padding: 28px 26px;
+  }
+
+  .opinion-row {
+    grid-template-columns: 160px 1fr auto;
   }
 
   .coverage-grid {

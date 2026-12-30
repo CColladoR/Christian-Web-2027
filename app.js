@@ -7,13 +7,14 @@
   const SECTION_META = [
     { id: "portada", roman: "I", label: "PORTADA" },
     { id: "trabajo", roman: "II", label: "TRABAJO DESTACADO" },
-    { id: "cobertura", roman: "III", label: "LO QUE CUBRO" },
-    { id: "mesa", roman: "IV", label: "EN MI MESA" },
-    { id: "wallpapers", roman: "V", label: "WALLPAPERS" },
-    { id: "instagram", roman: "VI", label: "EN INSTAGRAM" },
-    { id: "newsletter", roman: "VII", label: "APPSTRACT" },
-    { id: "colaboraciones", roman: "VIII", label: "COLABORACIONES" },
-    { id: "contacto", roman: "IX", label: "CONTACTO" }
+    { id: "opinion", roman: "III", label: "LA OPINIÓN" },
+    { id: "cobertura", roman: "IV", label: "LO QUE CUBRO" },
+    { id: "mesa", roman: "V", label: "EN MI MESA" },
+    { id: "wallpapers", roman: "VI", label: "WALLPAPERS" },
+    { id: "instagram", roman: "VII", label: "EN INSTAGRAM" },
+    { id: "newsletter", roman: "VIII", label: "APPSTRACT" },
+    { id: "colaboraciones", roman: "IX", label: "COLABORACIONES" },
+    { id: "contacto", roman: "X", label: "CONTACTO" }
   ];
 
   const state = {
@@ -1267,6 +1268,118 @@
   }
 
   /* ========================================================================
+     3. LA OPINIÓN DE CHRISTIAN (COLUMNA DESTACADA + INVITACIÓN A APPSTRACT)
+     ======================================================================== */
+  function renderOpinion() {
+    const op = content.opinion;
+    if (!op) return;
+
+    const introEl = document.getElementById("opinion-intro");
+    const leadEl = document.getElementById("opinion-lead");
+    const archiveEl = document.getElementById("opinion-archive");
+    const nlKickerEl = document.getElementById("opinion-nl-kicker");
+    const nlHeadEl = document.getElementById("opinion-nl-headline");
+    const nlBodyEl = document.getElementById("opinion-nl-body");
+    const nlNoteEl = document.getElementById("opinion-nl-note");
+    const nlForm = document.getElementById("opinion-nl-form");
+    const nlEmail = document.getElementById("opinion-nl-email");
+    const nlFeedback = document.getElementById("opinion-nl-feedback");
+
+    if (introEl) introEl.textContent = op.intro || "";
+
+    const items = Array.isArray(op.items) ? op.items : [];
+    const leadItem = items.find((i) => i.featured) || items[0];
+    const restItems = items.filter((i) => i !== leadItem);
+
+    if (leadEl && leadItem) {
+      const photoHtml = leadItem.image
+        ? `
+          <a href="${escapeHTML(leadItem.url)}" target="_blank" rel="noopener noreferrer" class="opinion-lead-media">
+            ${renderPhotoBox({
+              image: leadItem.image,
+              alt: leadItem.imageAlt || leadItem.title,
+              ratioClass: "photo-box--landscape"
+            })}
+          </a>
+        `
+        : "";
+
+      const quoteHtml = leadItem.quote
+        ? `<blockquote class="opinion-quote">${escapeHTML(leadItem.quote)}</blockquote>`
+        : "";
+
+      leadEl.innerHTML = `
+        ${photoHtml}
+        <div class="opinion-lead-body">
+          <div class="work-meta-line">
+            <span>${escapeHTML(leadItem.label || "Opinión")}</span>
+            <span class="accent-sep">/</span>
+            <span>${escapeHTML(leadItem.outlet)}</span>
+            <span class="accent-sep">/</span>
+            <span>${escapeHTML(leadItem.date)}</span>
+          </div>
+          <h3 class="opinion-lead-title">
+            <a href="${escapeHTML(leadItem.url)}" target="_blank" rel="noopener noreferrer" class="fast-key">
+              ${escapeHTML(leadItem.title)}
+            </a>
+          </h3>
+          <p class="opinion-lead-summary fast-dim">${escapeHTML(leadItem.summary)}</p>
+          ${quoteHtml}
+          <div class="opinion-lead-actions">
+            <a href="${escapeHTML(leadItem.url)}" target="_blank" rel="noopener noreferrer" class="link-primary">
+              Leer columna completa en ${escapeHTML(leadItem.outlet)} ↗
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    if (archiveEl) {
+      if (restItems.length > 0) {
+        archiveEl.hidden = false;
+        archiveEl.innerHTML = restItems
+          .map(
+            (item) => `
+            <li class="opinion-row">
+              <div class="work-row-meta">
+                <strong>${escapeHTML(item.outlet)}</strong> · ${escapeHTML(item.date)}
+              </div>
+              <div class="opinion-row-body">
+                <h4 class="opinion-row-title">
+                  <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="fast-key">
+                    ${escapeHTML(item.title)}
+                  </a>
+                </h4>
+                <p class="opinion-row-summary fast-dim">${escapeHTML(item.summary)}</p>
+              </div>
+              <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="work-row-link">
+                Leer ↗
+              </a>
+            </li>
+          `
+          )
+          .join("");
+      } else {
+        archiveEl.hidden = true;
+      }
+    }
+
+    if (op.newsletterCallout) {
+      if (nlKickerEl) nlKickerEl.textContent = op.newsletterCallout.kicker;
+      if (nlHeadEl) nlHeadEl.textContent = op.newsletterCallout.headline;
+      if (nlBodyEl) {
+        nlBodyEl.className = "opinion-nl-body fast-dim";
+        nlBodyEl.textContent = op.newsletterCallout.body;
+      }
+      if (nlNoteEl) nlNoteEl.textContent = op.newsletterCallout.note;
+    }
+
+    if (content.newsletter && content.newsletter.subscribeBaseUrl) {
+      bindNewsletterForm(nlForm, nlEmail, nlFeedback, content.newsletter.subscribeBaseUrl);
+    }
+  }
+
+  /* ========================================================================
      8. COLABORACIONES
      ======================================================================== */
   function renderCollaborations() {
@@ -1504,7 +1617,7 @@
         }
       });
 
-      if (railCounter) railCounter.textContent = `${meta.roman} / IX`;
+      if (railCounter) railCounter.textContent = `${meta.roman} / X`;
       if (mobileActiveLabel) mobileActiveLabel.textContent = `${meta.roman} · ${meta.label}`;
     }
 
@@ -1851,6 +1964,7 @@
   renderChromeAndHero();
   renderWorkFilters();
   renderWorkItems();
+  renderOpinion();
   renderCoverage();
   renderDesk();
   renderWallpaperFilters();
