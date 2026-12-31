@@ -727,8 +727,20 @@ window.SITE_CONTENT = {
      */
     items: [
       {
-        id: "ig-01",
+        id: "ig-sonos-ace-ultra",
         number: "01",
+        type: "Reel",
+        title: "Sonos Ace Ultra — Unboxing",
+        caption:
+          "Primer vistazo y unboxing de los nuevos Sonos Ace Ultra, los auriculares buque insignia de Sonos.",
+        date: "31 DIC 2026",
+        url: "https://www.instagram.com/reel/DhnGL0tKXRu/",
+        poster: "",
+        video: ""
+      },
+      {
+        id: "ig-01",
+        number: "02",
         type: "Publicación",
         title: "IKEA VARMBLIXT Hack",
         caption: "Iluminación y personalización sencilla para integrar tecnología en casa.",
@@ -739,7 +751,7 @@ window.SITE_CONTENT = {
       },
       {
         id: "ig-02",
-        number: "02",
+        number: "03",
         type: "Carrusel",
         title: "Free Wallpapers",
         caption: "Selección de fondos de pantalla compartidos con la comunidad en Instagram.",
@@ -750,7 +762,7 @@ window.SITE_CONTENT = {
       },
       {
         id: "ig-03",
-        number: "03",
+        number: "04",
         type: "Carrusel",
         title: "Ideas tech para regalar por menos de 100 €",
         caption: "Recomendaciones prácticas de tecnología de consumo por debajo de 100 euros.",
@@ -761,7 +773,7 @@ window.SITE_CONTENT = {
       },
       {
         id: "ig-04",
-        number: "04",
+        number: "05",
         type: "Carrusel",
         title: "Fav Home Tech Products — Diciembre 2026",
         caption: "Recopilación mensual de productos de tecnología para el hogar y el escritorio.",
