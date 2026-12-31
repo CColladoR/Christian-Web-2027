@@ -105,7 +105,7 @@
    SISTEMA VISUAL «MONOGRÁFICO»
    - Blanco y negro editorial + un único color de acento (naranja editorial)
    - Modo claro y modo oscuro
-   - Cero redondeos decorativos, cero degradados, cero efecto cristal
+   - Cero redondeos decorativos, frosted glass sutil en tarjetas seleccionadas
    - Mobile-first, retículas asimétricas
    ========================================================================== */
 
@@ -120,7 +120,15 @@
   --accent-ink: #ffffff;
   --accent-tint: rgba(223, 75, 12, 0.22);
   --highlight-bg: rgba(223, 75, 12, 0.16);
-  --watermark-opacity: 0.085;
+  --watermark-opacity: 0.14;
+  --watermark-glass-opacity: 0.24;
+
+  /* Superficie Frosted Glass editorial */
+  --glass-bg: rgba(252, 250, 245, 0.56);
+  --glass-bg-elevated: rgba(250, 248, 243, 0.62);
+  --glass-border: rgba(20, 20, 19, 0.13);
+  --glass-shadow: 0 18px 40px -18px rgba(20, 20, 19, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --glass-ambient-opacity: 0.14;
 
   --font-display: "Timeless Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-serif-display: "Timeless Serif", Georgia, "Times New Roman", serif;
@@ -143,7 +151,14 @@
   --accent-ink: #121211;
   --accent-tint: rgba(255, 107, 43, 0.26);
   --highlight-bg: rgba(255, 107, 43, 0.22);
-  --watermark-opacity: 0.11;
+  --watermark-opacity: 0.19;
+  --watermark-glass-opacity: 0.3;
+
+  --glass-bg: rgba(24, 23, 21, 0.52);
+  --glass-bg-elevated: rgba(22, 21, 19, 0.58);
+  --glass-border: rgba(242, 240, 234, 0.13);
+  --glass-shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  --glass-ambient-opacity: 0.18;
 }
 
 /* Reset limpio */
@@ -492,22 +507,36 @@ dd {
   overflow-x: clip;
 }
 
-/* Filigrana tipográfica de sección en naranja sutil */
+/* Filigrana tipográfica de sección en naranja editorial (tamaño unificado) */
 .section[data-watermark]::before {
   content: attr(data-watermark);
   position: absolute;
   top: 14px;
-  right: 16px;
+  right: 4px;
   font-family: var(--font-display);
-  font-size: clamp(5rem, 13.5vw, 11.5rem);
+  font-size: clamp(8rem, 19vw, 17.5rem);
   font-weight: 800;
-  line-height: 0.82;
-  letter-spacing: -0.04em;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
   color: var(--accent);
   opacity: var(--watermark-opacity);
   pointer-events: none;
   user-select: none;
   z-index: 0;
+}
+
+/* En las secciones con tarjetas Frosted Glass, ajustamos posición y opacidad
+   para que una esquina del número romano brille detrás del cristal */
+#opinion[data-watermark]::before,
+#mesa[data-watermark]::before,
+#wallpapers[data-watermark]::before {
+  top: 44px;
+  opacity: var(--watermark-glass-opacity);
+}
+
+#newsletter[data-watermark]::before {
+  top: 18px;
+  opacity: var(--watermark-glass-opacity);
 }
 
 .section > * {
@@ -529,7 +558,7 @@ dd {
 .section--hero[data-watermark]::before {
   top: -8px;
   right: 10px;
-  font-size: clamp(8.5rem, 22vw, 18.5rem);
+  font-size: clamp(8rem, 19vw, 17.5rem);
 }
 
 .section-head {
@@ -1271,15 +1300,38 @@ dd {
 
   /* Slides de En mi mesa (foto siempre visible arriba + opinión + enlace Amazon) */
   .desk-item {
+    position: relative;
+    overflow: hidden;
     flex: 0 0 84%;
     max-width: 340px;
     scroll-snap-align: start;
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--line);
-    border-top: 2px solid var(--fg);
-    background-color: var(--bg);
+    border: 1px solid var(--glass-border);
+    border-top: 2px solid var(--accent);
+    background-color: var(--glass-bg);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: var(--glass-shadow);
     padding: 16px;
+  }
+
+  .desk-item::before {
+    content: "";
+    position: absolute;
+    inset: -28px;
+    background-image: var(--ambient-photo, none);
+    background-size: cover;
+    background-position: center;
+    filter: blur(36px) saturate(135%);
+    opacity: calc(var(--glass-ambient-opacity) * 0.72);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .desk-item > * {
+    position: relative;
+    z-index: 1;
   }
 
   .desk-mobile-detail {
@@ -1444,9 +1496,12 @@ dd {
 }
 
 .opinion-nl-card {
-  background-color: var(--bg);
-  border: 1px solid var(--line);
+  background-color: var(--glass-bg-elevated);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--glass-border);
   border-top: 4px solid var(--accent);
+  box-shadow: var(--glass-shadow);
   padding: 24px 22px;
   display: flex;
   flex-direction: column;
@@ -1663,13 +1718,37 @@ dd {
 }
 
 .desk-preview-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  background-color: var(--bg);
-  border: 1px solid var(--line);
+  background-color: var(--glass-bg);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  backdrop-filter: blur(22px) saturate(155%);
+  border: 1px solid var(--glass-border);
   border-top: 3px solid var(--accent);
+  box-shadow: var(--glass-shadow);
   padding: 18px;
+}
+
+.desk-preview-card::before {
+  content: "";
+  position: absolute;
+  inset: -32px;
+  background-image: var(--ambient-photo, none);
+  background-size: cover;
+  background-position: center;
+  filter: blur(42px) saturate(135%);
+  opacity: var(--glass-ambient-opacity);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 220ms ease;
+}
+
+.desk-preview-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .desk-preview-header {
@@ -1796,15 +1875,38 @@ dd {
   white-space: nowrap;
 }
 
-/* Visor de pantalla de bloqueo */
+/* Visor de pantalla de bloqueo (con Frosted Glass real sobre la filigrana naranja + reflejo del fondo) */
 .wallpaper-stage-card {
-  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
   border-top: 3px solid var(--accent);
-  background-color: var(--surface);
+  background-color: var(--glass-bg);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  backdrop-filter: blur(22px) saturate(155%);
+  box-shadow: var(--glass-shadow);
   padding: 24px 20px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.wallpaper-stage-card::before {
+  content: "";
+  position: absolute;
+  inset: -36px;
+  background-image: var(--ambient-photo, none);
+  background-size: cover;
+  background-position: center;
+  filter: blur(46px) saturate(140%);
+  opacity: var(--glass-ambient-opacity);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wallpaper-stage-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .phone-stage-frame {
@@ -1898,9 +2000,12 @@ dd {
 }
 
 .phone-notif {
-  background-color: rgba(20, 20, 19, 0.86);
+  background-color: rgba(20, 20, 19, 0.56);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
   color: #f7f6f2;
   padding: 9px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-left: 2px solid var(--accent);
   display: flex;
   flex-direction: column;
@@ -2418,9 +2523,12 @@ dd {
 }
 
 .newsletter-box {
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
   border-top: 4px solid var(--accent);
-  background-color: var(--surface);
+  background-color: var(--glass-bg-elevated);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  box-shadow: var(--glass-shadow);
   padding: 26px 22px;
   display: flex;
   flex-direction: column;
@@ -2527,21 +2635,23 @@ dd {
   align-items: center;
   gap: 10px;
   padding: 10px 14px;
-  background-color: var(--bg);
+  background-color: var(--glass-bg-elevated);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
   color: var(--fg);
-  border: 1px solid var(--fg);
+  border: 1px solid var(--glass-border);
   border-left: 4px solid var(--accent);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+  box-shadow: var(--glass-shadow);
   transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
 }
 
 [data-theme="dark"] .nl-dock-trigger {
-  background-color: var(--surface);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52);
+  background-color: var(--glass-bg-elevated);
+  box-shadow: var(--glass-shadow);
 }
 
 .nl-dock-trigger:hover {
@@ -2574,20 +2684,22 @@ dd {
 
 .nl-dock-panel {
   width: min(340px, calc(100vw - 32px));
-  background-color: var(--bg);
+  background-color: var(--glass-bg-elevated);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
   color: var(--fg);
-  border: 1px solid var(--fg);
+  border: 1px solid var(--glass-border);
   border-top: 3px solid var(--accent);
   padding: 18px 18px 14px;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--glass-shadow);
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
 [data-theme="dark"] .nl-dock-panel {
-  background-color: var(--surface);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.62);
+  background-color: var(--glass-bg-elevated);
+  box-shadow: var(--glass-shadow);
 }
 
 .nl-dock-panel[hidden] {
@@ -2959,6 +3071,18 @@ dd {
 @media (min-width: 768px) {
   .section {
     padding: 76px 36px;
+  }
+
+  #opinion[data-watermark]::before,
+  #mesa[data-watermark]::before,
+  #wallpapers[data-watermark]::before {
+    top: 96px;
+    right: 4px;
+  }
+
+  #newsletter[data-watermark]::before {
+    top: 20px;
+    right: 4px;
   }
 
   .section--hero {

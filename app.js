@@ -454,8 +454,12 @@
       `
       : "";
 
+    const ambientStyle = item.image
+      ? ` style="--ambient-photo:url('${escapeHTML(item.image)}')"`
+      : "";
+
     previewEl.innerHTML = `
-      <div class="desk-preview-card">
+      <div class="desk-preview-card"${ambientStyle}>
         ${renderPhotoBox({
           image: item.image,
           alt: item.imageAlt,
@@ -498,8 +502,11 @@
             </a>
           `
           : "";
+        const ambientStyle = item.image
+          ? ` style="--ambient-photo:url('${escapeHTML(item.image)}')"`
+          : "";
         return `
-          <div class="desk-item ${isSelected ? "is-selected" : ""}" role="listitem" data-desk-id="${escapeHTML(item.id)}">
+          <div class="desk-item ${isSelected ? "is-selected" : ""}" role="listitem" data-desk-id="${escapeHTML(item.id)}"${ambientStyle}>
             <div class="desk-row-shell">
               <button
                 type="button"
@@ -658,8 +665,12 @@
       `
       : "";
 
+    const ambientStyle = item.thumb || item.full
+      ? ` style="--ambient-photo:url('${escapeHTML(item.thumb || item.full)}')"`
+      : "";
+
     stageEl.innerHTML = `
-      <div class="wallpaper-stage-card">
+      <div class="wallpaper-stage-card"${ambientStyle}>
         <div class="phone-stage-frame">
           <div class="phone-mockup ${toneClass}">
             <img
