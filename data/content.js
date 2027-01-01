@@ -932,7 +932,8 @@ window.SITE_CONTENT = {
         price: "",
         oldPrice: "",
         badge: "",
-        image: "",
+        image: "assets/ofertas/deal-nothing-ear-3a.jpg",
+        imageFit: "contain",
         url: "https://link.amazon/B0edGZqC8"
       },
       {
@@ -943,7 +944,8 @@ window.SITE_CONTENT = {
         price: "",
         oldPrice: "",
         badge: "",
-        image: "",
+        image: "assets/ofertas/deal-oppo-watch-x3.jpg",
+        imageFit: "contain",
         url: "https://link.amazon/B0i1cvPSv"
       },
       {
@@ -954,7 +956,8 @@ window.SITE_CONTENT = {
         price: "",
         oldPrice: "",
         badge: "",
-        image: "",
+        image: "assets/ofertas/deal-lg-oled-c6-65.jpg",
+        imageFit: "contain",
         url: "https://link.amazon/B0f72k1jh"
       },
       {
@@ -965,7 +968,8 @@ window.SITE_CONTENT = {
         price: "",
         oldPrice: "",
         badge: "",
-        image: "",
+        image: "assets/ofertas/deal-apple-macbook-neo.jpg",
+        imageFit: "contain",
         url: "https://link.amazon/B0hU9Etan"
       },
       {
@@ -976,7 +980,8 @@ window.SITE_CONTENT = {
         price: "",
         oldPrice: "",
         badge: "",
-        image: "",
+        image: "assets/ofertas/deal-anker-100w.jpg",
+        imageFit: "contain",
         url: "https://link.amazon/B0aJk1Zb7"
       },
       {
@@ -987,7 +992,8 @@ window.SITE_CONTENT = {
         price: "",
         oldPrice: "",
         badge: "",
-        image: "",
+        image: "assets/ofertas/deal-philips-hue-play.jpg",
+        imageFit: "contain",
         url: "https://link.amazon/B0ijBBu2J"
       }
     ]
