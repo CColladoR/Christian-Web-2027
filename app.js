@@ -2026,6 +2026,14 @@
         keywords: "prensa media kit bio biografia fotos retratos ponencias marcas",
         href: "prensa/",
         external: false
+      },
+      {
+        group: "Página",
+        title: "Enlaces rápidos (Link in Bio)",
+        meta: "/links/ · Appstract, últimos análisis y contacto para marcas",
+        keywords: "links enlaces bio instagram tiktok youtube redes",
+        href: "links/",
+        external: false
       }
     );
 
