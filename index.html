@@ -65,7 +65,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -346,7 +346,7 @@
 
             <div class="opinion-nl-foot">
               <p id="opinion-nl-note" class="mono-meta"></p>
-              <a href="#newsletter" class="mono-meta mono-link">Ver todo sobre Appstract ↓</a>
+              <a href="appstract/" class="mono-meta mono-link">Ver todas las entregas de Appstract →</a>
             </div>
           </aside>
         </div>
@@ -483,13 +483,26 @@
       <section id="newsletter" class="section" data-watermark="VIII" aria-labelledby="newsletter-title">
         <div class="newsletter-grid">
           <div class="newsletter-copy">
-            <div class="section-head-left">
+            <div class="section-head-left newsletter-head-brand">
               <span class="section-roman" aria-hidden="true">VIII</span>
+              <img
+                src="assets/appstract/appstract-logo.jpg"
+                alt="Logotipo de Appstract"
+                class="appstract-logo-mark appstract-logo-mark--section"
+                width="42"
+                height="42"
+              />
               <h2 id="newsletter-title" class="section-title"><span>APPSTRACT</span></h2>
             </div>
 
             <p id="newsletter-subtitle" class="newsletter-subtitle"></p>
             <p id="newsletter-lead" class="newsletter-lead"></p>
+
+            <div class="newsletter-archive-cta">
+              <a href="appstract/" class="link-primary">
+                Leer todas las entregas en el archivo →
+              </a>
+            </div>
 
             <ol id="newsletter-pillars" class="newsletter-pillars"></ol>
           </div>
@@ -519,15 +532,20 @@
 
             <div class="newsletter-box-foot">
               <p id="newsletter-box-note" class="mono-meta"></p>
-              <a
-                id="newsletter-pub-link"
-                href="https://appstract.substack.com/p/coming-soon?utm_source=share&utm_medium=android&r=2nga6"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link-primary"
-              >
-                Ver Appstract en Substack ↗
-              </a>
+              <div class="newsletter-box-links">
+                <a href="appstract/" class="link-primary">
+                  Ver archivo de ediciones →
+                </a>
+                <a
+                  id="newsletter-pub-link"
+                  href="https://appstract.substack.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mono-meta mono-link"
+                >
+                  Abrir en Substack ↗
+                </a>
+              </div>
             </div>
           </aside>
         </div>
@@ -645,10 +663,10 @@
       </form>
       <p id="nl-dock-feedback" class="mono-meta nl-dock-feedback" aria-live="polite"></p>
       <div class="nl-dock-foot">
-        <a href="#newsletter" id="nl-dock-more" class="mono-meta mono-link">Ver detalles ↓</a>
+        <a href="appstract/" id="nl-dock-more" class="mono-meta mono-link">Ver ediciones →</a>
         <a
           id="nl-dock-substack"
-          href="https://appstract.substack.com/p/coming-soon?utm_source=share&utm_medium=android&r=2nga6"
+          href="https://appstract.substack.com/"
           target="_blank"
           rel="noopener noreferrer"
           class="mono-meta mono-link"
@@ -671,7 +689,7 @@
     </button>
   </div>
 
-  <script src="data/content.js?v=18"></script>
+  <script src="data/content.js?v=19"></script>
   <script src="app.js?v=15"></script>
 </body>
 </html>

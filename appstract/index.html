@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appstract — Archivo de ediciones · Christian Collado</title>
+  <meta
+    name="description"
+    content="Todas las entregas de Appstract, la newsletter mensual de Christian Collado sobre tecnología, ideas, proyectos, hardware y software."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Appstract — Una newsletter de Christian Collado" />
+  <meta
+    property="og:description"
+    content="Archivo de ediciones de Appstract. Reflexiones, proyectos y descubrimientos de hardware y software."
+  />
+  <meta property="og:url" content="https://christiancollado.xyz/appstract/" />
+  <meta
+    property="og:image"
+    content="https://christiancollado.xyz/assets/appstract/appstract-header.jpg"
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="color-scheme" content="light dark" />
+
+  <link rel="icon" type="image/jpeg" href="../assets/appstract/appstract-logo.jpg" />
+
+  <!-- Precarga de tipografías Timeless -->
+  <link
+    rel="preload"
+    href="../assets/fonts/TimelessSans-GroteskBold.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link
+    rel="preload"
+    href="../assets/fonts/TimelessSerif-TextRegular.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+
+  <!-- Sincroniza el tema claro/oscuro con la web principal antes de pintar -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("christian-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../styles.css?v=21" />
+</head>
+<body class="appstract-page">
+  <a class="skip-link" href="#ediciones">Saltar a las ediciones</a>
+
+  <div class="appstract-shell">
+    <!-- Cabecera editorial mínima -->
+    <header class="appstract-topbar">
+      <div class="appstract-topbar-left">
+        <a href="../" class="mono-meta mono-link appstract-back">← christiancollado.xyz</a>
+        <span class="appstract-topbar-sep" aria-hidden="true">/</span>
+        <div class="appstract-topbar-brand">
+          <img
+            src="../assets/appstract/appstract-logo.jpg"
+            alt="Logotipo de Appstract"
+            class="appstract-logo-mark appstract-logo-mark--sm"
+            width="24"
+            height="24"
+          />
+          <span class="appstract-topbar-name">APPSTRACT</span>
+        </div>
+      </div>
+
+      <div class="appstract-topbar-actions">
+        <a href="#suscripcion" class="mono-meta mono-link appstract-jump">Suscribirse ↓</a>
+        <button
+          type="button"
+          class="control-btn control-btn--theme"
+          data-action="toggle-theme"
+          aria-label="Cambiar entre modo claro y modo oscuro"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+            <path d="M8 2A6 6 0 0 1 8 14V2Z" fill="currentColor" />
+          </svg>
+          <span data-theme-label>Oscuro</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Portada con imagen de cabecera oficial de Appstract -->
+      <section class="appstract-hero" aria-labelledby="appstract-heading">
+        <figure class="appstract-cover">
+          <img
+            src="../assets/appstract/appstract-header.jpg"
+            alt="Appstract — Una newsletter de Christian Collado"
+            class="appstract-cover-img"
+            width="1920"
+            height="1080"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </figure>
+
+        <div class="appstract-hero-meta">
+          <div class="appstract-hero-title-group">
+            <img
+              src="../assets/appstract/appstract-logo.jpg"
+              alt=""
+              aria-hidden="true"
+              class="appstract-logo-mark appstract-logo-mark--lg"
+              width="52"
+              height="52"
+            />
+            <div>
+              <p class="mono-meta appstract-kicker">ARCHIVO OFICIAL · EDICIÓN MENSUAL</p>
+              <h1 id="appstract-heading" class="appstract-title">Todas las entregas de Appstract</h1>
+            </div>
+          </div>
+
+          <p id="appstract-lead" class="appstract-lead">
+            Reflexiones, ideas, proyectos en marcha y descubrimientos de hardware y software que merecen una lectura con calma.
+          </p>
+        </div>
+      </section>
+
+      <!-- Listado limpio de ediciones -->
+      <section id="ediciones" class="appstract-section" aria-labelledby="ediciones-heading">
+        <div class="appstract-section-head">
+          <h2 id="ediciones-heading" class="mono-heading">EDICIONES PUBLICADAS</h2>
+          <span id="appstract-count" class="mono-meta"></span>
+        </div>
+
+        <ol id="appstract-issues-list" class="appstract-issues-list"></ol>
+      </section>
+
+      <!-- Cuadro de suscripción inferior (Frosted Glass editorial) -->
+      <section
+        id="suscripcion"
+        class="appstract-sub-section"
+        data-watermark="A"
+        aria-labelledby="sub-heading"
+      >
+        <div class="appstract-sub-card">
+          <div class="appstract-sub-info">
+            <div class="appstract-sub-brand">
+              <img
+                src="../assets/appstract/appstract-logo.jpg"
+                alt="Logotipo de Appstract"
+                class="appstract-logo-mark appstract-logo-mark--md"
+                width="44"
+                height="44"
+              />
+              <div>
+                <p id="appstract-sub-cadence" class="mono-meta appstract-kicker">SUBSTACK · EDICIÓN MENSUAL · GRATUITA</p>
+                <h2 id="sub-heading" class="appstract-sub-headline">Suscríbete a Appstract</h2>
+              </div>
+            </div>
+            <p id="appstract-sub-desc" class="appstract-sub-desc">
+              Recibe cada nueva entrega una vez al mes directamente en tu correo. Sin ruido, sin relleno y te das de baja cuando quieras.
+            </p>
+            <a
+              id="appstract-sub-direct"
+              href="https://appstract.substack.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-primary"
+            >
+              Ir a appstract.substack.com ↗
+            </a>
+          </div>
+
+          <form id="appstract-sub-form" class="newsletter-form appstract-sub-form" novalidate>
+            <label for="appstract-sub-email" class="mono-meta newsletter-label">
+              Tu correo electrónico
+            </label>
+            <input
+              id="appstract-sub-email"
+              name="email"
+              type="email"
+              class="newsletter-input"
+              placeholder="nombre@correo.es"
+              autocomplete="email"
+              required
+            />
+            <button type="submit" class="action-solid newsletter-submit">
+              Suscribirme en Substack →
+            </button>
+            <p id="appstract-sub-feedback" class="mono-meta newsletter-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="appstract-footer">
+      <span class="mono-meta">CHRISTIAN COLLADO · APPSTRACT · 2027</span>
+      <div class="appstract-footer-links">
+        <a href="https://appstract.substack.com/" target="_blank" rel="noopener noreferrer" class="mono-meta mono-link">Substack ↗</a>
+        <a href="../" class="mono-meta mono-link">← Volver a la web</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../data/content.js?v=19"></script>
+  <script src="appstract.js?v=1"></script>
+</body>
+</html>

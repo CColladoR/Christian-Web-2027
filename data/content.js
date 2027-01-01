@@ -20,7 +20,7 @@ window.SITE_CONTENT = {
     colophonName: "CHRISTIAN COLLADO",
     editionLabel: "",
     location: "",
-    year: "2026"
+    year: "2027"
   },
 
   hero: {
@@ -795,10 +795,34 @@ window.SITE_CONTENT = {
     boxNote: "Un envío al mes. Sin relleno y te das de baja cuando quieras.",
     dockPitch:
       "Reflexiones, proyectos y descubrimientos de hardware y software. Un correo al mes.",
+    logo: "assets/appstract/appstract-logo.jpg",
+    headerImage: "assets/appstract/appstract-header.jpg",
+    archiveUrl: "appstract/",
     subscribeBaseUrl: "https://appstract.substack.com/subscribe",
-    publicationUrl:
-      "https://appstract.substack.com/p/coming-soon?utm_source=share&utm_medium=android&r=2nga6",
+    publicationUrl: "https://appstract.substack.com/",
     publicationLabel: "Ver Appstract en Substack",
+    /**
+     * Archivo de ediciones de Appstract (se muestran en /appstract/).
+     * Añade las entregas nuevas al principio del listado.
+     */
+    issues: [
+      {
+        number: "#01",
+        date: "01 ENE 2027",
+        title: "Appstract #01 — 1 de enero de 2027",
+        subtitle:
+          "Por qué por fin envío este correo, mi cambio de cámara y cuatro enlaces que dejé abiertos.",
+        url: "https://appstract.substack.com/p/appstract-01-1-de-enero-de-2027"
+      },
+      {
+        number: "#00",
+        date: "13 ABR 2023",
+        title: "Bienvenid@!",
+        subtitle:
+          "Esto es Appstract. Una newsletter mensual donde compartir reflexiones, ideas y recomendaciones que no compartiré en ningún otro lugar.",
+        url: "https://appstract.substack.com/p/coming-soon"
+      }
+    ],
     pillars: [
       {
         num: "01",
@@ -907,7 +931,7 @@ window.SITE_CONTENT = {
       {
         label: "Appstract",
         handle: "Newsletter mensual · Substack",
-        url: "https://appstract.substack.com/p/coming-soon?utm_source=share&utm_medium=android&r=2nga6"
+        url: "https://appstract.substack.com/"
       },
       {
         label: "Andro4all",
