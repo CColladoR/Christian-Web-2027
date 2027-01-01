@@ -255,6 +255,69 @@
     return parts;
   }
 
+  function parseSpanishDateMs(dateStr) {
+    const m = String(dateStr || "")
+      .trim()
+      .toUpperCase()
+      .match(/^(\d{1,2})\s+([A-Z]{3})\s+(\d{4})$/);
+    if (!m) return 0;
+    const months = {
+      ENE: 0, FEB: 1, MAR: 2, ABR: 3, MAY: 4, JUN: 5,
+      JUL: 6, AGO: 7, SEP: 8, OCT: 9, NOV: 10, DIC: 11
+    };
+    const monthIdx = months[m[2]];
+    if (monthIdx === undefined) return 0;
+    return new Date(Number(m[3]), monthIdx, Number(m[1]), 12, 0, 0).getTime();
+  }
+
+  /**
+   * Elige dinámicamente la pieza grande de apertura en Trabajo destacado:
+   * 1. Si hay una pieza publicada en los últimos 3 días, siempre abre portada la más reciente.
+   * 2. Pasados esos 3 días, rota automáticamente cada día entre las piezas recientes
+   *    con imagen del filtro activo para que el destacado nunca se quede estancado.
+   */
+  function pickDynamicLead(items) {
+    if (!items || items.length <= 1) return items[0];
+
+    const now = Date.now();
+    const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+
+    const dated = items
+      .map((item) => ({ item, ts: parseSpanishDateMs(item.date) }))
+      .filter((entry) => entry.ts > 0)
+      .sort((a, b) => b.ts - a.ts);
+
+    // 1. Novedad reciente (<= 3 días) con imagen: toma el foco principal automáticamente
+    const latestVisual = dated.find((entry) => entry.item.image) || dated[0];
+    if (
+      latestVisual &&
+      now - latestVisual.ts <= THREE_DAYS_MS &&
+      latestVisual.ts <= now + 86400000
+    ) {
+      return latestVisual.item;
+    }
+
+    // 2. Rotación diaria determinista entre las piezas más recientes con imagen
+    const visualPool = [];
+    const seenIds = new Set();
+    dated.forEach(({ item }) => {
+      if (item.image && !seenIds.has(item.id) && visualPool.length < 5) {
+        seenIds.add(item.id);
+        visualPool.push(item);
+      }
+    });
+    items.forEach((item) => {
+      if (item.image && !seenIds.has(item.id) && visualPool.length < 5) {
+        seenIds.add(item.id);
+        visualPool.push(item);
+      }
+    });
+
+    const pool = visualPool.length > 0 ? visualPool : items.slice(0, 5);
+    const daySeed = Math.floor(now / 86400000);
+    return pool[daySeed % pool.length];
+  }
+
   function renderWorkItems() {
     const listBox = document.getElementById("work-list");
     const moreWrap = document.getElementById("work-more-wrap");
@@ -278,13 +341,18 @@
       return;
     }
 
+    const dynamicLead = pickDynamicLead(filtered);
+    const ordered = dynamicLead
+      ? [dynamicLead, ...filtered.filter((item) => item !== dynamicLead)]
+      : filtered;
+
     const isUnfiltered = state.topic === "Todos" && state.format === "Todos";
     const limit = content.work.initialVisibleCount || 7;
     const isMobileView = window.innerWidth < 768;
     const visibleItems =
-      !isMobileView && isUnfiltered && !state.showAllWork && filtered.length > limit
-        ? filtered.slice(0, limit)
-        : filtered;
+      !isMobileView && isUnfiltered && !state.showAllWork && ordered.length > limit
+        ? ordered.slice(0, limit)
+        : ordered;
 
     const [lead, ...rest] = visibleItems;
     const leadExternal = isExternalUrl(lead.url);

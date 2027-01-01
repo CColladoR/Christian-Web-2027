@@ -96,12 +96,29 @@
     });
   }
 
+  function parseSpanishDateMs(dateStr) {
+    const m = String(dateStr || "")
+      .trim()
+      .toUpperCase()
+      .match(/^(\d{1,2})\s+([A-Z]{3})\s+(\d{4})$/);
+    if (!m) return 0;
+    const months = {
+      ENE: 0, FEB: 1, MAR: 2, ABR: 3, MAY: 4, JUN: 5,
+      JUL: 6, AGO: 7, SEP: 8, OCT: 9, NOV: 10, DIC: 11
+    };
+    const monthIdx = months[m[2]];
+    if (monthIdx === undefined) return 0;
+    return new Date(Number(m[3]), monthIdx, Number(m[1]), 12, 0, 0).getTime();
+  }
+
   function renderAudienceLinks() {
     const listEl = document.getElementById("links-audience-list");
     if (!listEl) return;
 
     const workItems = (content.work && content.work.items) || [];
-    const latestArticle = workItems.find((w) => w.format === "Artículo");
+    const latestArticle = workItems
+      .filter((w) => w.format === "Artículo")
+      .sort((a, b) => parseSpanishDateMs(b.date) - parseSpanishDateMs(a.date))[0];
     const latestOpinion =
       content.opinion && Array.isArray(content.opinion.items) && content.opinion.items[0];
     const deskCount = (content.desk && content.desk.items && content.desk.items.length) || 0;
@@ -145,27 +162,28 @@
 
     rows.push(
       {
-        num: String(rows.length + 1).padStart(2, "0"),
         kicker: `EN MI MESA · ${deskCount} PRODUCTOS CON ENLACE A AMAZON`,
         title: "Los dispositivos que uso cada día",
         href: "../#mesa",
         external: false
       },
       {
-        num: String(rows.length + 1).padStart(2, "0"),
         kicker: `DESCARGA GRATUITA · ${wpCount} FONDOS SIN COMPRESIÓN`,
         title: "Galería de Wallpapers para tu móvil",
         href: "../#wallpapers",
         external: false
       },
       {
-        num: String(rows.length + 1).padStart(2, "0"),
         kicker: `APPSTRACT · ${String(issuesCount).padStart(2, "0")} ENTREGAS PUBLICADAS`,
         title: "Ver archivo completo de la newsletter",
         href: "../appstract/",
         external: false
       }
     );
+
+    rows.forEach((row, idx) => {
+      row.num = String(idx + 1).padStart(2, "0");
+    });
 
     listEl.innerHTML = rows
       .map((row) => {

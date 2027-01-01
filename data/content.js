@@ -66,23 +66,8 @@ window.SITE_CONTENT = {
     items: [
       // SELECCIÓN DE APERTURA (mezcla de artículos, vídeos y lifestyle)
       {
-        id: "mov-honor-magic9-pro-max",
-        featured: true,
-        title:
-          "HONOR Magic9 Pro Max, análisis: 8.000 mAh, Face ID en Android y alma de cine ARRI en uno de los mejores móviles del año",
-        summary:
-          "HONOR está de vuelta un año más por todo lo alto, con un claro candidato a mejor smartphone de 2026.",
-        topic: "Móviles",
-        format: "Artículo",
-        outlet: "Andro4all",
-        date: "23 DIC 2026",
-        url: "https://www.larazon.es/tecnologia-consumo/analisis/honor-magic9-pro-max-analisis-8000-mah-face-id-android-alma-cine-arri-uno-mejores-moviles-ano_202612236b2a6ce0187d0d4959bd7db5.html",
-        image: "assets/work/mov-honor-magic9-pro-max.webp",
-        imageAlt: "Parte trasera del HONOR Magic9 Pro Max en color verde musgo"
-      },
-      {
         id: "mov-oppo-a7-pro-5g",
-        featured: false,
+        featured: true,
         title:
           "OPPO A7 Pro 5G, análisis: el gama media que se atreve a poner su mejor cámara mirando hacia ti",
         summary:
@@ -94,6 +79,21 @@ window.SITE_CONTENT = {
         url: "https://www.larazon.es/tecnologia-consumo/analisis/oppo-a7-pro-5g-analisis-gama-media-se-atreve-poner-su-mejor-camara-mirando-ti_202612306b34d559e379b114e4e8970e.html",
         image: "assets/work/mov-oppo-a7-pro-5g.jpg",
         imageAlt: "Parte trasera del OPPO A7 Pro 5G en color Shine Titanium"
+      },
+      {
+        id: "mov-honor-magic9-pro-max",
+        featured: false,
+        title:
+          "HONOR Magic9 Pro Max, análisis: 8.000 mAh, Face ID en Android y alma de cine ARRI en uno de los mejores móviles del año",
+        summary:
+          "HONOR está de vuelta un año más por todo lo alto, con un claro candidato a mejor smartphone de 2026.",
+        topic: "Móviles",
+        format: "Artículo",
+        outlet: "Andro4all",
+        date: "23 DIC 2026",
+        url: "https://www.larazon.es/tecnologia-consumo/analisis/honor-magic9-pro-max-analisis-8000-mah-face-id-android-alma-cine-arri-uno-mejores-moviles-ano_202612236b2a6ce0187d0d4959bd7db5.html",
+        image: "assets/work/mov-honor-magic9-pro-max.webp",
+        imageAlt: "Parte trasera del HONOR Magic9 Pro Max en color verde musgo"
       },
       {
         id: "mov-motorola-signature-27",
