@@ -2029,6 +2029,14 @@
       },
       {
         group: "Página",
+        title: "Ofertas recomendadas",
+        meta: "/ofertas/ · Selección personal de tecnología probada",
+        keywords: "ofertas chollos amazon recomendaciones comprar descuentos",
+        href: "ofertas/",
+        external: false
+      },
+      {
+        group: "Página",
         title: "Enlaces rápidos (Link in Bio)",
         meta: "/links/ · Appstract, últimos análisis y contacto para marcas",
         keywords: "links enlaces bio instagram tiktok youtube redes",
@@ -2090,6 +2098,20 @@
           deskId: item.id,
           href: "#mesa",
           external: false
+        });
+      });
+    }
+
+    // Ofertas recomendadas
+    if (content.deals && Array.isArray(content.deals.items)) {
+      content.deals.items.forEach((item) => {
+        index.push({
+          group: "Ofertas",
+          title: item.name,
+          meta: `${item.category} · Amazon afiliado`,
+          keywords: `${item.name} ${item.category} ${item.note || ""} ofertas amazon recomendado`,
+          href: item.url,
+          external: true
         });
       });
     }

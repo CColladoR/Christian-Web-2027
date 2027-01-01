@@ -105,6 +105,7 @@
     const latestOpinion =
       content.opinion && Array.isArray(content.opinion.items) && content.opinion.items[0];
     const deskCount = (content.desk && content.desk.items && content.desk.items.length) || 0;
+    const dealsCount = (content.deals && content.deals.items && content.deals.items.length) || 0;
     const wpCount =
       (content.wallpapers && content.wallpapers.items && content.wallpapers.items.length) || 0;
     const issuesCount =
@@ -112,9 +113,19 @@
 
     const rows = [];
 
-    if (latestArticle) {
+    if (dealsCount > 0) {
       rows.push({
         num: "01",
+        kicker: `SELECCIÓN PERSONAL · ${String(dealsCount).padStart(2, "0")} PRODUCTOS PROBADOS`,
+        title: "Ofertas recomendadas (solo lo que yo me compraría)",
+        href: "../ofertas/",
+        external: false
+      });
+    }
+
+    if (latestArticle) {
+      rows.push({
+        num: String(rows.length + 1).padStart(2, "0"),
         kicker: `ÚLTIMO ANÁLISIS · ${latestArticle.outlet.toUpperCase()} · ${latestArticle.date}`,
         title: latestArticle.title,
         href: latestArticle.url,
@@ -124,7 +135,7 @@
 
     if (latestOpinion) {
       rows.push({
-        num: "02",
+        num: String(rows.length + 1).padStart(2, "0"),
         kicker: `LA OPINIÓN DE CHRISTIAN · ${latestOpinion.date}`,
         title: latestOpinion.title,
         href: latestOpinion.url,
@@ -134,21 +145,21 @@
 
     rows.push(
       {
-        num: "03",
+        num: String(rows.length + 1).padStart(2, "0"),
         kicker: `EN MI MESA · ${deskCount} PRODUCTOS CON ENLACE A AMAZON`,
         title: "Los dispositivos que uso cada día",
         href: "../#mesa",
         external: false
       },
       {
-        num: "04",
+        num: String(rows.length + 1).padStart(2, "0"),
         kicker: `DESCARGA GRATUITA · ${wpCount} FONDOS SIN COMPRESIÓN`,
         title: "Galería de Wallpapers para tu móvil",
         href: "../#wallpapers",
         external: false
       },
       {
-        num: "05",
+        num: String(rows.length + 1).padStart(2, "0"),
         kicker: `APPSTRACT · ${String(issuesCount).padStart(2, "0")} ENTREGAS PUBLICADAS`,
         title: "Ver archivo completo de la newsletter",
         href: "../appstract/",

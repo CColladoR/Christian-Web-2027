@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ofertas recomendadas — Christian Collado</title>
+  <meta
+    name="description"
+    content="Selección personal de ofertas en tecnología probada y recomendada por Christian Collado. Sin relleno: solo productos que yo mismo me compraría."
+  />
+  <link rel="canonical" href="https://christiancollado.xyz/ofertas/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Ofertas recomendadas — Christian Collado" />
+  <meta
+    property="og:description"
+    content="No es una web de chollos: solo productos tecnológicos que he probado y que recomiendo de verdad."
+  />
+  <meta property="og:url" content="https://christiancollado.xyz/ofertas/" />
+  <meta property="og:image" content="https://christiancollado.xyz/assets/og-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="color-scheme" content="light dark" />
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141413'/%3E%3Crect y='27' width='32' height='5' fill='%23FF6B2B'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial Narrow, sans-serif' font-weight='700' font-size='19' fill='%23F7F6F2'%3EC%3C/text%3E%3C/svg%3E"
+  />
+
+  <link
+    rel="preload"
+    href="../assets/fonts/TimelessSans-GroteskBold.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link
+    rel="preload"
+    href="../assets/fonts/TimelessSerif-MediumItalic.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link
+    rel="preload"
+    href="../assets/fonts/TimelessSerif-TextRegular.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("christian-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../styles.css?v=24" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Ofertas recomendadas — Christian Collado",
+    "url": "https://christiancollado.xyz/ofertas/",
+    "inLanguage": "es-ES",
+    "description": "Selección personal de productos tecnológicos probados y recomendados por Christian Collado.",
+    "author": {
+      "@type": "Person",
+      "name": "Christian Collado",
+      "url": "https://christiancollado.xyz/"
+    }
+  }
+  </script>
+</head>
+<body class="appstract-page">
+  <a class="skip-link" href="#ofertas-lista">Saltar a la selección</a>
+
+  <div class="appstract-shell">
+    <header class="appstract-topbar">
+      <div class="appstract-topbar-left">
+        <a href="../" class="mono-meta mono-link appstract-back">← christiancollado.xyz</a>
+        <span class="appstract-topbar-sep" aria-hidden="true">/</span>
+        <span class="appstract-topbar-name">OFERTAS</span>
+      </div>
+
+      <div class="appstract-topbar-actions">
+        <a href="../links/" class="mono-meta mono-link appstract-jump">Links</a>
+        <a href="../appstract/" class="mono-meta mono-link appstract-jump">Appstract</a>
+        <button
+          type="button"
+          class="control-btn control-btn--theme"
+          data-action="toggle-theme"
+          aria-label="Cambiar entre modo claro y modo oscuro"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+            <path d="M8 2A6 6 0 0 1 8 14V2Z" fill="currentColor" />
+          </svg>
+          <span data-theme-label>Oscuro</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Apertura y compromiso editorial -->
+      <section class="deals-hero" data-watermark="%" aria-labelledby="deals-heading">
+        <div class="deals-hero-grid">
+          <div class="deals-hero-copy">
+            <p class="mono-meta appstract-kicker">SELECCIÓN PERSONAL · PROBADOS Y RECOMENDADOS</p>
+            <h1 id="deals-heading" class="deals-title">
+              No es una web de chollos.<br />
+              <span class="deals-title-accent">Solo lo que yo me compraría.</span>
+            </h1>
+            <p id="deals-intro" class="appstract-lead"></p>
+          </div>
+
+          <aside class="deals-pledge-card" aria-label="Compromiso editorial">
+            <span class="mono-meta appstract-kicker">COMPROMISO EDITORIAL</span>
+            <p id="deals-pledge" class="deals-pledge-text"></p>
+            <div class="deals-pledge-meta">
+              <span id="deals-updated" class="mono-meta"></span>
+              <span id="deals-count-badge" class="mono-meta"></span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Catálogo curado con filtros por categoría -->
+      <section id="ofertas-lista" class="appstract-section" aria-labelledby="deals-list-heading">
+        <div class="deals-controls">
+          <h2 id="deals-list-heading" class="mono-heading">SELECCIÓN ACTIVA</h2>
+          <div id="deals-filters" class="filter-group" role="group" aria-label="Filtrar por categoría"></div>
+        </div>
+
+        <p class="sr-only" id="deals-status" aria-live="polite"></p>
+        <ol id="deals-grid" class="deals-grid"></ol>
+
+        <p id="deals-disclosure" class="deals-disclosure"></p>
+      </section>
+
+      <!-- Invitación editorial a Appstract y En mi mesa -->
+      <section class="appstract-sub-section" data-watermark="A" aria-labelledby="deals-sub-heading">
+        <div class="appstract-sub-card">
+          <div class="appstract-sub-info">
+            <div class="appstract-sub-brand">
+              <img
+                src="../assets/appstract/appstract-logo.jpg"
+                alt="Logotipo de Appstract"
+                class="appstract-logo-mark appstract-logo-mark--md"
+                width="44"
+                height="44"
+              />
+              <div>
+                <p class="mono-meta appstract-kicker">APPSTRACT · EDICIÓN MENSUAL</p>
+                <h2 id="deals-sub-heading" class="appstract-sub-headline">Más hallazgos de hardware cada mes</h2>
+              </div>
+            </div>
+            <p class="appstract-sub-desc">
+              Si prefieres recibir mis descubrimientos de hardware, software y reflexiones una vez al mes sin ruido, suscríbete gratis a Appstract.
+            </p>
+            <div class="deals-sub-links">
+              <a href="../#mesa" class="link-primary">Ver también lo que hay en mi mesa →</a>
+              <a href="../appstract/" class="mono-meta mono-link">Archivo de Appstract →</a>
+            </div>
+          </div>
+
+          <form id="deals-nl-form" class="newsletter-form appstract-sub-form" novalidate>
+            <label for="deals-nl-email" class="mono-meta newsletter-label">
+              Tu correo electrónico
+            </label>
+            <input
+              id="deals-nl-email"
+              name="email"
+              type="email"
+              class="newsletter-input"
+              placeholder="nombre@correo.es"
+              autocomplete="email"
+              required
+            />
+            <button type="submit" class="action-solid newsletter-submit">
+              Suscribirme en Substack →
+            </button>
+            <p id="deals-nl-feedback" class="mono-meta newsletter-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="appstract-footer">
+      <span class="mono-meta">CHRISTIAN COLLADO · OFERTAS RECOMENDADAS · 2027</span>
+      <div class="appstract-footer-links">
+        <a href="../links/" class="mono-meta mono-link">Links →</a>
+        <a href="../" class="mono-meta mono-link">← Volver a la web</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../data/content.js?v=21"></script>
+  <script src="ofertas.js?v=1"></script>
+</body>
+</html>

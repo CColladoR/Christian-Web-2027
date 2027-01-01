@@ -909,6 +909,90 @@ window.SITE_CONTENT = {
       "Cuéntame qué tenéis en mente y vemos qué vía encaja mejor."
   },
 
+  deals: {
+    intro:
+      "Esta página es una selección personal y curada de productos tecnológicos que he probado y que recomiendo de verdad. No es un agregador de chollos ni una lista infinita: solo aparece lo que merece la pena.",
+    pledge:
+      "Me comprometo a no rellenar jamás esta página con productos que yo mismo no me compraría.",
+    updatedAt: "01 ENE 2027",
+    disclosure:
+      "Transparencia: los enlaces de esta página son enlaces de afiliado de Amazon. Si compras a través de ellos me ayudas a mantener la web sin ningún coste extra para ti. La selección es 100 % independiente.",
+    /**
+     * Campos opcionales por producto:
+     * - note: tu línea de opinión personal
+     * - price / oldPrice / badge: si quieres destacar una bajada puntual
+     * - image: foto real en assets/ofertas/... (con imageFit: "contain" si es PNG transparente)
+     */
+    items: [
+      {
+        id: "deal-nothing-ear-3a",
+        name: "Nothing Ear 3a",
+        category: "Audio",
+        note: "Auriculares inalámbricos · Selección personal probada y recomendada.",
+        price: "",
+        oldPrice: "",
+        badge: "",
+        image: "",
+        url: "https://link.amazon/B0edGZqC8"
+      },
+      {
+        id: "deal-oppo-watch-x3",
+        name: "OPPO Watch X3",
+        category: "Wearables",
+        note: "Reloj inteligente · Selección personal probada y recomendada.",
+        price: "",
+        oldPrice: "",
+        badge: "",
+        image: "",
+        url: "https://link.amazon/B0i1cvPSv"
+      },
+      {
+        id: "deal-lg-oled-c6-65",
+        name: "LG OLED C6 65\"",
+        category: "Televisores",
+        note: "Televisor OLED de 65 pulgadas · Selección personal probada y recomendada.",
+        price: "",
+        oldPrice: "",
+        badge: "",
+        image: "",
+        url: "https://link.amazon/B0f72k1jh"
+      },
+      {
+        id: "deal-apple-macbook-neo",
+        name: "Apple MacBook Neo",
+        category: "Portátiles",
+        note: "Portátil · Selección personal probada y recomendada.",
+        price: "",
+        oldPrice: "",
+        badge: "",
+        image: "",
+        url: "https://link.amazon/B0hU9Etan"
+      },
+      {
+        id: "deal-anker-100w",
+        name: "Cargador Anker de 100 W",
+        category: "Accesorios",
+        note: "Cargador compacto de 100 W · Selección personal probada y recomendada.",
+        price: "",
+        oldPrice: "",
+        badge: "",
+        image: "",
+        url: "https://link.amazon/B0aJk1Zb7"
+      },
+      {
+        id: "deal-philips-hue-play",
+        name: "Philips Hue Play",
+        category: "Hogar",
+        note: "Iluminación inteligente para escritorio y salón · Selección personal probada y recomendada.",
+        price: "",
+        oldPrice: "",
+        badge: "",
+        image: "",
+        url: "https://link.amazon/B0ijBBu2J"
+      }
+    ]
+  },
+
   press: {
     intro:
       "Todo lo necesario para presentaciones, ponencias, podcasts o propuestas comerciales: biografías listas para copiar, fotografías oficiales y contacto directo.",
