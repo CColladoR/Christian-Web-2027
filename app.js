@@ -139,6 +139,17 @@
       ctaSecondary.textContent = content.hero.secondaryCtaLabel;
     }
 
+    // Banda de estado editorial «Probando ahora» en portada
+    const testingEl = document.getElementById("hero-testing-now");
+    if (testingEl) {
+      const list = Array.isArray(content.hero.testingNow) ? content.hero.testingNow.filter(Boolean) : [];
+      if (list.length > 0) {
+        testingEl.innerHTML = `<span class="testing-dot" aria-hidden="true"></span>PROBANDO AHORA: <strong>${escapeHTML(list.join(" · "))}</strong>`;
+      } else {
+        testingEl.innerHTML = `SECCIÓN ACTIVA: <strong>I. PORTADA</strong>`;
+      }
+    }
+
     // Retrato real (o espacio técnico limpio)
     const portrait = content.hero.portrait;
     const figureEl = document.getElementById("hero-figure");
@@ -674,7 +685,7 @@
         <div class="phone-stage-frame">
           <div class="phone-mockup ${toneClass}">
             <img
-              src="${escapeHTML(item.full)}"
+              src="${escapeHTML(item.thumb || item.full)}"
               alt="Vista previa de ${escapeHTML(item.title)} en pantalla de bloqueo"
               class="phone-bg-img"
             />
@@ -1970,6 +1981,281 @@
   }
 
   /* ========================================================================
+     BUSCADOR EDITORIAL RÁPIDO (⌘K / CTRL+K)
+     ======================================================================== */
+  function setupCommandPalette() {
+    const modal = document.getElementById("cmdk-modal");
+    const input = document.getElementById("cmdk-input");
+    const resultsEl = document.getElementById("cmdk-results");
+    const countEl = document.getElementById("cmdk-count");
+    if (!modal || !input || !resultsEl) return;
+
+    function normalize(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    const index = [];
+
+    // Secciones y páginas dedicadas
+    SECTION_META.forEach((s) => {
+      index.push({
+        group: "Sección",
+        title: `${s.roman}. ${s.label}`,
+        meta: "Ir a la sección",
+        keywords: `${s.roman} ${s.label} ${s.id}`,
+        href: `#${s.id}`,
+        external: false
+      });
+    });
+    index.push(
+      {
+        group: "Página",
+        title: "Archivo completo de Appstract",
+        meta: "/appstract/ · Todas las ediciones",
+        keywords: "appstract newsletter archivo ediciones substack",
+        href: "appstract/",
+        external: false
+      },
+      {
+        group: "Página",
+        title: "Prensa y Media Kit",
+        meta: "/prensa/ · Biografías copiables y retratos oficiales",
+        keywords: "prensa media kit bio biografia fotos retratos ponencias marcas",
+        href: "prensa/",
+        external: false
+      }
+    );
+
+    // Opinión
+    if (content.opinion && Array.isArray(content.opinion.items)) {
+      content.opinion.items.forEach((item) => {
+        index.push({
+          group: "Opinión",
+          title: item.title,
+          meta: `${item.outlet} · ${item.date}`,
+          keywords: `${item.title} ${item.summary} ${item.quote || ""} opinion columna`,
+          href: item.url,
+          external: true
+        });
+      });
+    }
+
+    // Trabajo destacado
+    if (content.work && Array.isArray(content.work.items)) {
+      content.work.items.forEach((item) => {
+        index.push({
+          group: item.topic,
+          title: item.title,
+          meta: `${item.format} · ${item.outlet} · ${item.date}`,
+          keywords: `${item.title} ${item.summary} ${item.topic} ${item.format} ${item.outlet}`,
+          href: item.url,
+          external: isExternalUrl(item.url)
+        });
+      });
+    }
+
+    // Ediciones de Appstract
+    if (content.newsletter && Array.isArray(content.newsletter.issues)) {
+      content.newsletter.issues.forEach((issue) => {
+        index.push({
+          group: "Appstract",
+          title: issue.title,
+          meta: `${issue.number} · ${issue.date}`,
+          keywords: `${issue.title} ${issue.subtitle || ""} ${issue.number} appstract newsletter`,
+          href: issue.url,
+          external: true
+        });
+      });
+    }
+
+    // En mi mesa
+    if (content.desk && Array.isArray(content.desk.items)) {
+      content.desk.items.forEach((item) => {
+        index.push({
+          group: "En mi mesa",
+          title: item.device,
+          meta: `${item.role} · ${item.verdict}`,
+          keywords: `${item.device} ${item.role} ${item.verdict} equipo mesa amazon`,
+          deskId: item.id,
+          href: "#mesa",
+          external: false
+        });
+      });
+    }
+
+    // Wallpapers
+    if (content.wallpapers && Array.isArray(content.wallpapers.items)) {
+      content.wallpapers.items.forEach((w) => {
+        index.push({
+          group: "Wallpaper",
+          title: `${w.number} · ${w.title}`,
+          meta: `${w.category} · ${w.resolution}`,
+          keywords: `${w.title} ${w.category} wallpaper fondo pantalla`,
+          wallpaperId: w.id,
+          href: "#wallpapers",
+          external: false
+        });
+      });
+    }
+
+    let currentMatches = [];
+    let activeIdx = 0;
+
+    function openModal() {
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      input.value = "";
+      renderResults("");
+      setTimeout(() => input.focus(), 20);
+    }
+
+    function closeModal() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    function activateItem(item) {
+      if (!item) return;
+      closeModal();
+      if (item.deskId) {
+        state.selectedDeskId = item.deskId;
+        updateDeskSelection();
+      }
+      if (item.wallpaperId) {
+        state.selectedWallpaperId = item.wallpaperId;
+        const found = content.wallpapers.items.find((w) => w.id === item.wallpaperId);
+        if (found) state.wallpaperClockTone = found.clockTone;
+        state.wallpaperCategory = "Todos";
+        renderWallpaperFilters();
+        renderWallpapersList();
+      }
+      if (item.external) {
+        window.open(item.href, "_blank", "noopener,noreferrer");
+      } else if (item.href && item.href.startsWith("#")) {
+        const target = document.querySelector(item.href);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      } else if (item.href) {
+        window.location.href = item.href;
+      }
+    }
+
+    function renderResults(rawQuery) {
+      const q = normalize(rawQuery.trim());
+      if (!q) {
+        currentMatches = index.slice(0, 12);
+      } else {
+        const tokens = q.split(/\s+/).filter(Boolean);
+        currentMatches = index
+          .filter((entry) => {
+            const hay = normalize(`${entry.group} ${entry.title} ${entry.meta} ${entry.keywords}`);
+            return tokens.every((t) => hay.includes(t));
+          })
+          .slice(0, 14);
+      }
+
+      activeIdx = 0;
+      if (countEl) {
+        countEl.textContent =
+          currentMatches.length === 0
+            ? "0 RESULTADOS"
+            : `${String(currentMatches.length).padStart(2, "0")} ${currentMatches.length === 1 ? "RESULTADO" : "RESULTADOS"}`;
+      }
+
+      if (currentMatches.length === 0) {
+        resultsEl.innerHTML =
+          '<li class="cmdk-empty">No hay coincidencias. Prueba con «HONOR», «Sony», «Appstract», «coches» o «prensa».</li>';
+        return;
+      }
+
+      resultsEl.innerHTML = currentMatches
+        .map(
+          (item, idx) => `
+          <li role="option" aria-selected="${idx === activeIdx ? "true" : "false"}">
+            <button type="button" class="cmdk-item ${idx === activeIdx ? "is-active" : ""}" data-cmdk-idx="${idx}">
+              <span class="cmdk-badge">${escapeHTML(item.group)}</span>
+              <span class="cmdk-item-text">
+                <span class="cmdk-item-title">${escapeHTML(item.title)}</span>
+                <span class="cmdk-item-meta">${escapeHTML(item.meta)}</span>
+              </span>
+              <span class="cmdk-arrow" aria-hidden="true">${item.external ? "↗" : "→"}</span>
+            </button>
+          </li>
+        `
+        )
+        .join("");
+
+      resultsEl.querySelectorAll("[data-cmdk-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-cmdk-idx"));
+          activateItem(currentMatches[idx]);
+        });
+        btn.addEventListener("mouseenter", () => {
+          activeIdx = Number(btn.getAttribute("data-cmdk-idx"));
+          syncActiveRow();
+        });
+      });
+    }
+
+    function syncActiveRow() {
+      resultsEl.querySelectorAll("[data-cmdk-idx]").forEach((btn, idx) => {
+        const active = idx === activeIdx;
+        btn.classList.toggle("is-active", active);
+        if (btn.parentElement) btn.parentElement.setAttribute("aria-selected", String(active));
+        if (active) btn.scrollIntoView({ block: "nearest" });
+      });
+    }
+
+    document.querySelectorAll('[data-action="open-search"]').forEach((btn) => {
+      btn.addEventListener("click", openModal);
+    });
+
+    modal.querySelectorAll("[data-cmdk-close]").forEach((el) => {
+      el.addEventListener("click", closeModal);
+    });
+
+    input.addEventListener("input", () => renderResults(input.value));
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (currentMatches.length) {
+          activeIdx = (activeIdx + 1) % currentMatches.length;
+          syncActiveRow();
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (currentMatches.length) {
+          activeIdx = (activeIdx - 1 + currentMatches.length) % currentMatches.length;
+          syncActiveRow();
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (currentMatches[activeIdx]) activateItem(currentMatches[activeIdx]);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      const inField = tag === "INPUT" || tag === "TEXTAREA" || (e.target && e.target.isContentEditable);
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (modal.hidden) openModal();
+        else closeModal();
+      } else if (e.key === "/" && !inField && modal.hidden) {
+        e.preventDefault();
+        openModal();
+      } else if (e.key === "Escape" && !modal.hidden) {
+        closeModal();
+      }
+    });
+  }
+
+  /* ========================================================================
      ARRANQUE
      ======================================================================== */
   renderChromeAndHero();
@@ -1986,6 +2272,7 @@
   renderCollaborations();
   renderContact();
   setupGlobalControls();
+  setupCommandPalette();
   setupSectionTracking();
   setupMobileCarousels();
   setupHolidaySnow();

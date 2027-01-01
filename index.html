@@ -6,8 +6,9 @@
   <title>Christian Collado — Periodista tecnológico</title>
   <meta
     name="description"
-    content="Christian Collado, periodista tecnológico. Director de Andro4all en La Razón."
+    content="Christian Collado, periodista tecnológico. Director de Andro4all en La Razón y autor de Appstract."
   />
+  <link rel="canonical" href="https://christiancollado.xyz/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:title" content="Christian Collado — Periodista tecnológico" />
@@ -16,11 +17,12 @@
     content="Pruebo tecnología y te digo si merece la pena. Director de Andro4all en La Razón."
   />
   <meta property="og:url" content="https://christiancollado.xyz/" />
-  <meta
-    property="og:image"
-    content="https://christiancollado.xyz/assets/retrato-christian.jpg"
-  />
+  <meta property="og:image" content="https://christiancollado.xyz/assets/og-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Christian Collado — Periodista tecnológico" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://christiancollado.xyz/assets/og-card.jpg" />
   <meta name="color-scheme" content="light dark" />
 
   <!-- Favicon editorial mínimo -->
@@ -65,7 +67,46 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="styles.css?v=22" />
+
+  <!-- Datos estructurados Schema.org (Person + WebSite) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://christiancollado.xyz/#person",
+        "name": "Christian Collado",
+        "url": "https://christiancollado.xyz/",
+        "image": "https://christiancollado.xyz/assets/retrato-christian.jpg",
+        "email": "mailto:christiancolladoruiz@gmail.com",
+        "jobTitle": "Periodista tecnológico y director de Andro4all en La Razón",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Difoosion",
+          "url": "https://larazon.es/tecnologia-consumo/"
+        },
+        "sameAs": [
+          "https://www.larazon.es/autores/christian-collado/",
+          "https://larazon.es/tecnologia-consumo/",
+          "https://www.instagram.com/ccollado_r/",
+          "https://www.tiktok.com/@ccollador",
+          "https://www.youtube.com/@CColladoR",
+          "https://appstract.substack.com/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://christiancollado.xyz/#website",
+        "url": "https://christiancollado.xyz/",
+        "name": "Christian Collado — Periodista tecnológico",
+        "inLanguage": "es-ES",
+        "author": { "@id": "https://christiancollado.xyz/#person" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -164,6 +205,18 @@
       <div class="mobile-bar-actions">
         <button
           type="button"
+          class="control-btn control-btn--icon"
+          data-action="open-search"
+          aria-label="Buscar en la web"
+          title="Buscar (⌘K)"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.6" />
+            <path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+          </svg>
+        </button>
+        <button
+          type="button"
           class="control-btn"
           data-action="toggle-fast-read"
           aria-pressed="false"
@@ -202,6 +255,8 @@
         <li><a href="#newsletter" class="mobile-drawer-link" data-section="newsletter"><span>VIII</span> Appstract</a></li>
         <li><a href="#colaboraciones" class="mobile-drawer-link" data-section="colaboraciones"><span>IX</span> Colaboraciones</a></li>
         <li><a href="#contacto" class="mobile-drawer-link" data-section="contacto"><span>X</span> Contacto</a></li>
+        <li><a href="appstract/" class="mobile-drawer-link"><span>↗</span> Archivo Appstract</a></li>
+        <li><a href="prensa/" class="mobile-drawer-link"><span>↗</span> Prensa y Media Kit</a></li>
       </ol>
     </nav>
   </div>
@@ -215,10 +270,33 @@
           <span id="masthead-name">CHRISTIAN</span>
           <span class="masthead-slash" aria-hidden="true">/</span>
         </a>
+
+        <nav class="site-header-nav" aria-label="Accesos directos">
+          <a href="#trabajo" class="site-header-link">Trabajo</a>
+          <a href="#opinion" class="site-header-link">Opinión</a>
+          <a href="appstract/" class="site-header-link">Appstract</a>
+          <a href="prensa/" class="site-header-link">Prensa</a>
+          <a href="#contacto" class="site-header-link">Contacto</a>
+        </nav>
       </div>
 
       <div class="site-header-controls">
         <span class="masthead-date" id="masthead-date"></span>
+
+        <button
+          type="button"
+          class="control-btn control-btn--search"
+          data-action="open-search"
+          aria-label="Buscar en la web (Comando K)"
+          title="Buscar artículos, equipo, Appstract o secciones"
+        >
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.6" />
+            <path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+          </svg>
+          <span>Buscar</span>
+          <kbd class="kbd-hint" aria-hidden="true">⌘K</kbd>
+        </button>
 
         <button
           type="button"
@@ -267,7 +345,7 @@
         </div>
 
         <div class="hero-footer-strip">
-          <span class="mono-meta">SECCIÓN ACTIVA: <strong>I. PORTADA</strong></span>
+          <span class="mono-meta hero-testing-now" id="hero-testing-now"></span>
           <a href="#trabajo" class="mono-meta mono-link">SIGUIENTE: II. TRABAJO DESTACADO ↓</a>
         </div>
       </section>
@@ -572,7 +650,10 @@
           <div class="collab-right">
             <h3 class="mono-heading">FORMATOS DE TRABAJO</h3>
             <ol id="collab-formats" class="formats-list"></ol>
-            <p id="collab-mediakit" class="mediakit-note"></p>
+            <div class="collab-mediakit-bar">
+              <p id="collab-mediakit" class="mediakit-note"></p>
+              <a href="prensa/" class="link-primary">Dosier de prensa y Media Kit →</a>
+            </div>
           </div>
         </div>
       </section>
@@ -599,6 +680,9 @@
                 </button>
                 <a id="open-mail-btn" href="mailto:christiancolladoruiz@gmail.com" class="link-secondary">
                   Abrir cliente de correo →
+                </a>
+                <a href="prensa/" class="link-secondary">
+                  Prensa y Media Kit →
                 </a>
               </div>
               <p class="mono-meta" id="copy-feedback" aria-live="polite"></p>
@@ -689,7 +773,35 @@
     </button>
   </div>
 
-  <script src="data/content.js?v=19"></script>
-  <script src="app.js?v=15"></script>
+  <!-- Buscador editorial rápido (⌘K) -->
+  <div id="cmdk-modal" class="cmdk-modal" role="dialog" aria-modal="true" aria-label="Buscar en la web" hidden>
+    <div class="cmdk-backdrop" data-cmdk-close></div>
+    <div class="cmdk-dialog">
+      <div class="cmdk-head">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="cmdk-icon" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.6" />
+          <path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+        </svg>
+        <label for="cmdk-input" class="sr-only">Buscar artículos, aparatos, Appstract o secciones</label>
+        <input
+          id="cmdk-input"
+          type="search"
+          class="cmdk-input"
+          placeholder="Buscar análisis, coches, equipo, Appstract o secciones…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" class="control-btn cmdk-esc" data-cmdk-close aria-label="Cerrar buscador">ESC</button>
+      </div>
+      <ul id="cmdk-results" class="cmdk-results" role="listbox" aria-label="Resultados de búsqueda"></ul>
+      <div class="cmdk-foot">
+        <span class="mono-meta" id="cmdk-count"></span>
+        <span class="mono-meta cmdk-hints">↑↓ navegar · ↵ abrir · ESC cerrar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/content.js?v=20"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

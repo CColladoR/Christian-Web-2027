@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prensa y Media Kit — Christian Collado</title>
+  <meta
+    name="description"
+    content="Biografías copiables, retratos oficiales en alta resolución y datos de contacto de Christian Collado, periodista tecnológico y director de Andro4all en La Razón."
+  />
+  <link rel="canonical" href="https://christiancollado.xyz/prensa/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Prensa y Media Kit — Christian Collado" />
+  <meta
+    property="og:description"
+    content="Biografías oficiales, material gráfico descargable y vías de colaboración con Christian Collado."
+  />
+  <meta property="og:url" content="https://christiancollado.xyz/prensa/" />
+  <meta property="og:image" content="https://christiancollado.xyz/assets/og-card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="color-scheme" content="light dark" />
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141413'/%3E%3Crect y='27' width='32' height='5' fill='%23FF6B2B'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial Narrow, sans-serif' font-weight='700' font-size='19' fill='%23F7F6F2'%3EC%3C/text%3E%3C/svg%3E"
+  />
+
+  <link
+    rel="preload"
+    href="../assets/fonts/TimelessSans-GroteskBold.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link
+    rel="preload"
+    href="../assets/fonts/TimelessSerif-TextRegular.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("christian-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../styles.css?v=22" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "Prensa y Media Kit — Christian Collado",
+    "url": "https://christiancollado.xyz/prensa/",
+    "inLanguage": "es-ES",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Christian Collado",
+      "jobTitle": "Periodista tecnológico y director de Andro4all en La Razón",
+      "url": "https://christiancollado.xyz/",
+      "image": "https://christiancollado.xyz/assets/retrato-christian.jpg",
+      "email": "mailto:christiancolladoruiz@gmail.com"
+    }
+  }
+  </script>
+</head>
+<body class="appstract-page">
+  <a class="skip-link" href="#bios">Saltar al contenido</a>
+
+  <div class="appstract-shell">
+    <header class="appstract-topbar">
+      <div class="appstract-topbar-left">
+        <a href="../" class="mono-meta mono-link appstract-back">← christiancollado.xyz</a>
+        <span class="appstract-topbar-sep" aria-hidden="true">/</span>
+        <span class="appstract-topbar-name">PRENSA</span>
+      </div>
+
+      <div class="appstract-topbar-actions">
+        <a href="../appstract/" class="mono-meta mono-link appstract-jump">Appstract →</a>
+        <button
+          type="button"
+          class="control-btn control-btn--theme"
+          data-action="toggle-theme"
+          aria-label="Cambiar entre modo claro y modo oscuro"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+            <path d="M8 2A6 6 0 0 1 8 14V2Z" fill="currentColor" />
+          </svg>
+          <span data-theme-label>Oscuro</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="prensa-hero" data-watermark="PR">
+        <p class="mono-meta appstract-kicker">MEDIA KIT · MARCAS, EVENTOS Y PODCASTS</p>
+        <h1 class="prensa-title">Prensa y material oficial</h1>
+        <p id="prensa-intro" class="appstract-lead">
+          Todo lo necesario para presentaciones, ponencias, podcasts o propuestas comerciales: biografías listas para copiar, fotografías oficiales y contacto directo.
+        </p>
+
+        <dl id="prensa-facts" class="prensa-facts"></dl>
+      </section>
+
+      <!-- Biografías copiables en 1 clic -->
+      <section id="bios" class="appstract-section" aria-labelledby="bios-heading">
+        <div class="appstract-section-head">
+          <h2 id="bios-heading" class="mono-heading">BIOGRAFÍAS LISTAS PARA COPIAR</h2>
+          <span class="mono-meta">ESPAÑOL · 3.ª PERSONA</span>
+        </div>
+
+        <div id="prensa-bios" class="prensa-bios-grid"></div>
+      </section>
+
+      <!-- Fotografías y material gráfico descargable -->
+      <section id="fotos" class="appstract-section" aria-labelledby="fotos-heading">
+        <div class="appstract-section-head">
+          <h2 id="fotos-heading" class="mono-heading">FOTOGRAFÍAS Y MATERIAL GRÁFICO</h2>
+          <span class="mono-meta">USO EDITORIAL Y DE PRENSA</span>
+        </div>
+
+        <div id="prensa-assets" class="prensa-assets-grid"></div>
+      </section>
+
+      <!-- Vías de colaboración y contacto directo -->
+      <section id="contacto-prensa" class="appstract-sub-section" data-watermark="IX" aria-labelledby="prensa-contact-heading">
+        <div class="appstract-sub-card">
+          <div class="appstract-sub-info">
+            <p class="mono-meta appstract-kicker">CONTACTO DIRECTO · RESPUESTA EN MENOS DE 2 HORAS</p>
+            <h2 id="prensa-contact-heading" class="appstract-sub-headline">Propuestas, ponencias y préstamos</h2>
+            <p class="appstract-sub-desc">
+              Trabajo bajo dos vías claras: colaboraciones a título personal en mis perfiles (@ccollado_r, @ccollador, @CColladoR) o campañas editoriales y comerciales junto al equipo de Difoosion (Andro4all y Urban Tecno).
+            </p>
+            <div class="prensa-contact-links">
+              <a href="https://larazon.es/tecnologia-consumo/" target="_blank" rel="noopener noreferrer" class="mono-meta mono-link">Andro4all ↗</a>
+              <a href="https://www.instagram.com/ccollado_r/" target="_blank" rel="noopener noreferrer" class="mono-meta mono-link">Instagram ↗</a>
+              <a href="https://www.tiktok.com/@ccollador" target="_blank" rel="noopener noreferrer" class="mono-meta mono-link">TikTok ↗</a>
+              <a href="https://www.youtube.com/@CColladoR" target="_blank" rel="noopener noreferrer" class="mono-meta mono-link">YouTube ↗</a>
+            </div>
+          </div>
+
+          <div class="prensa-contact-box">
+            <a id="prensa-email-link" href="mailto:christiancolladoruiz@gmail.com" class="prensa-email">
+              christiancolladoruiz@gmail.com
+            </a>
+            <div class="prensa-contact-actions">
+              <button type="button" id="prensa-copy-email" class="action-solid">
+                Copiar correo
+              </button>
+              <a id="prensa-mailto" href="mailto:christiancolladoruiz@gmail.com" class="link-secondary">
+                Abrir correo →
+              </a>
+            </div>
+            <p id="prensa-copy-feedback" class="mono-meta" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="appstract-footer">
+      <span class="mono-meta">CHRISTIAN COLLADO · MEDIA KIT · 2027</span>
+      <div class="appstract-footer-links">
+        <a href="../appstract/" class="mono-meta mono-link">Appstract →</a>
+        <a href="../" class="mono-meta mono-link">← Volver a la web</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../data/content.js?v=20"></script>
+  <script src="prensa.js?v=1"></script>
+</body>
+</html>

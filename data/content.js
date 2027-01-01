@@ -42,6 +42,11 @@ window.SITE_CONTENT = {
     ],
     primaryCtaLabel: "Contacto y colaboraciones",
     secondaryCtaLabel: "Ver trabajo destacado",
+    /**
+     * Dispositivos o temas que estás probando actualmente (se muestran
+     * en una línea editorial discreta al pie de la portada).
+     */
+    testingNow: ["Sony ZV-E10", "Sigma 30 mm f/1.4", "Sonos Ace Ultra"],
     portrait: {
       image: "assets/retrato-christian.jpg",
       alt: "Retrato de Christian Collado, periodista tecnológico",
@@ -735,7 +740,7 @@ window.SITE_CONTENT = {
           "Primer vistazo y unboxing de los nuevos Sonos Ace Ultra, los auriculares buque insignia de Sonos.",
         date: "31 DIC 2026",
         url: "https://www.instagram.com/reel/DhnGL0tKXRu/",
-        poster: "",
+        poster: "assets/ig/ig-sonos-ace-ultra.jpg",
         video: ""
       },
       {
@@ -746,7 +751,7 @@ window.SITE_CONTENT = {
         caption: "Iluminación y personalización sencilla para integrar tecnología en casa.",
         date: "LIFESTYLE",
         url: "https://www.instagram.com/p/DgkyoFXsF4Q/",
-        poster: "",
+        poster: "assets/ig/ig-ikea-varmblixt.jpg",
         video: ""
       },
       {
@@ -757,7 +762,7 @@ window.SITE_CONTENT = {
         caption: "Selección de fondos de pantalla compartidos con la comunidad en Instagram.",
         date: "WALLPAPERS",
         url: "https://www.instagram.com/p/DhN5tyyAGPK/?img_index=1",
-        poster: "",
+        poster: "assets/ig/ig-free-wallpapers.jpg",
         video: ""
       },
       {
@@ -768,7 +773,7 @@ window.SITE_CONTENT = {
         caption: "Recomendaciones prácticas de tecnología de consumo por debajo de 100 euros.",
         date: "GUÍA",
         url: "https://www.instagram.com/p/DhAyRMygMnX/?img_index=1",
-        poster: "",
+        poster: "assets/ig/ig-ideas-100.jpg",
         video: ""
       },
       {
@@ -779,7 +784,7 @@ window.SITE_CONTENT = {
         caption: "Recopilación mensual de productos de tecnología para el hogar y el escritorio.",
         date: "DIC 2026",
         url: "https://www.instagram.com/p/DgdAZn-Ata3/?img_index=1",
-        poster: "",
+        poster: "assets/ig/ig-fav-home-tech.jpg",
         video: ""
       }
     ]
@@ -902,6 +907,57 @@ window.SITE_CONTENT = {
     ],
     mediaKitNote:
       "Cuéntame qué tenéis en mente y vemos qué vía encaja mejor."
+  },
+
+  press: {
+    intro:
+      "Todo lo necesario para presentaciones, ponencias, podcasts o propuestas comerciales: biografías listas para copiar, fotografías oficiales y contacto directo.",
+    facts: [
+      { label: "Cargo actual", value: "Director de Andro4all en La Razón" },
+      { label: "Empresa editorial", value: "Difoosion (Andro4all · Urban Tecno)" },
+      { label: "Newsletter", value: "Appstract (edición mensual en Substack)" },
+      { label: "Cobertura", value: "Móviles, coches, IA y tecnología lifestyle" }
+    ],
+    bios: [
+      {
+        kicker: "CORTA · 2 LÍNEAS",
+        title: "Para programas, podcasts y presentaciones rápidas",
+        text:
+          "Christian Collado es periodista tecnológico y director de Andro4all en La Razón. Analiza móviles, coches y tecnología de consumo desde el uso diario y escribe la newsletter mensual Appstract."
+      },
+      {
+        kicker: "EXTENSA · EDITORIAL",
+        title: "Para notas de prensa, mesas redondas y eventos",
+        text:
+          "Christian Collado es periodista especializado en tecnología de consumo y movilidad. Dirige Andro4all —la sección de Tecnología y Consumo de La Razón, parte del grupo Difoosion— y firma análisis en profundidad, entrevistas técnicas y columnas de opinión sobre telefonía, inteligencia artificial, motor y hogar conectado. Además, crea contenido en vídeo sobre producto y coches en sus canales propios y publica Appstract, una newsletter mensual sobre ideas, proyectos y hallazgos de hardware y software."
+      }
+    ],
+    assets: [
+      {
+        title: "Retrato oficial (vertical)",
+        specs: "JPG · ALTA RESOLUCIÓN · 4:5",
+        src: "assets/retrato-christian.jpg",
+        filename: "christian-collado-retrato.jpg",
+        alt: "Retrato oficial de Christian Collado",
+        ratio: "portrait"
+      },
+      {
+        title: "Tarjeta editorial 16:9",
+        specs: "JPG · 1200 × 630 PX",
+        src: "assets/og-card.jpg",
+        filename: "christian-collado-tarjeta-editorial.jpg",
+        alt: "Tarjeta editorial de Christian Collado",
+        ratio: "landscape"
+      },
+      {
+        title: "Logotipo oficial de Appstract",
+        specs: "JPG · 512 × 512 PX · 1:1",
+        src: "assets/appstract/appstract-logo.jpg",
+        filename: "appstract-logo.jpg",
+        alt: "Logotipo de la newsletter Appstract",
+        ratio: "square"
+      }
+    ]
   },
 
   contact: {
