@@ -381,6 +381,12 @@
 
     function update() {
       ticking = false;
+      if (window.innerWidth < 768) {
+        for (let i = 0; i < targets.length; i++) {
+          targets[i].style.setProperty("--wm-y", "0px");
+        }
+        return;
+      }
       const vh = window.innerHeight || 800;
       for (let i = 0; i < targets.length; i++) {
         const el = targets[i];

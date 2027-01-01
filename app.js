@@ -1342,18 +1342,32 @@
       }
     });
 
-    // Oculta el botón flotante automáticamente cuando la sección #newsletter está en pantalla
+    // Oculta el botón flotante automáticamente cuando #newsletter o el pie (.site-footer) están en pantalla
     const nlSection = document.getElementById("newsletter");
-    if (dock && nlSection && "IntersectionObserver" in window) {
+    const siteFooter = document.querySelector(".site-footer");
+    if (dock && (nlSection || siteFooter) && "IntersectionObserver" in window) {
+      let nlInView = false;
+      let footerInView = false;
+
+      const syncDockVisibility = () => {
+        const shouldHide = nlInView || footerInView;
+        dock.classList.toggle("is-section-visible", shouldHide);
+        if (shouldHide) setDockOpen(false);
+      };
+
       const obs = new IntersectionObserver(
         (entries) => {
-          const inView = entries.some((entry) => entry.isIntersecting);
-          dock.classList.toggle("is-section-visible", inView);
-          if (inView) setDockOpen(false);
+          entries.forEach((entry) => {
+            if (entry.target === nlSection) nlInView = entry.isIntersecting;
+            if (entry.target === siteFooter) footerInView = entry.isIntersecting;
+          });
+          syncDockVisibility();
         },
-        { threshold: 0.2 }
+        { threshold: 0.12 }
       );
-      obs.observe(nlSection);
+
+      if (nlSection) obs.observe(nlSection);
+      if (siteFooter) obs.observe(siteFooter);
     }
   }
 
@@ -1937,12 +1951,13 @@
     function resize() {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const isNarrow = width < 768;
+      dpr = isNarrow ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const targetCount = width < 640 ? 46 : width < 1100 ? 68 : 86;
+      const targetCount = isNarrow ? 24 : width < 1100 ? 64 : 86;
       if (flakes.length === 0) {
         flakes = Array.from({ length: targetCount }, () => createFlake(true));
       } else if (flakes.length < targetCount) {
